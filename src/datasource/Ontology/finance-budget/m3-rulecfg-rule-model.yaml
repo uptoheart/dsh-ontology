@@ -1,0 +1,6 @@
+model_type: RULE
+version: "1.0"
+domain: "预算控制规则配置"
+
+rules:
+  - { id: RULE-PUBLISH-CONFLICT, name: 发布冲突检查, ruleType: VALIDATION, description: 组织+模型重合不允许发布, inputParams: [{ name: conflictCount, type: Integer, sourceField: CtrlStrategy.conflictCount, required: true }], outputType: Boolean, expression: "conflictCount == 0", reusedBy: [CtrlStrategy_Publish] }

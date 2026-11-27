@@ -1,0 +1,18 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算控制基础配置",
+  "domain_abbr": "basecfg",
+  "project": "budget-basecfg",
+  "source_requirements": "../prd/基础配置-需求规格说明书-V1.md",
+  "framework": "ontology_modeling_framework_v9.md",
+  "model_files": [
+    "m1-basecfg-object-model.yaml",
+    "m2-basecfg-behavior-model.yaml",
+    "m3-basecfg-rule-model.yaml",
+    "m5-basecfg-actor-model.yaml",
+    "m6-basecfg-flow-model.yaml",
+    "m7-basecfg-report-model.yaml",
+    "mu-basecfg-ui-model.yaml"
+  ]
+}

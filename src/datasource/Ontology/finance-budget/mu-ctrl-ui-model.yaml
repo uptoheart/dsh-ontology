@@ -1,0 +1,256 @@
+# MU UI 模型元文件 - mu-ui-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §3.1 + 七模型建模基线 §7
+model_type: UI
+version: "1.0"
+domain: "预算控制"
+
+application:
+  name: 预算控制管理系统
+  menus:
+    - menuId: menu-control-config
+      name: 控制配置
+      children:
+        - menuId: menu-control-object
+          name: 控制对象维护
+          screenRef: frmControlObjectMaintain
+        - menuId: menu-control-model
+          name: 控制对象模型维护
+          screenRef: frmControlObjectModelMaintain
+        - menuId: menu-operation-type
+          name: 操作类型维护
+          screenRef: frmOperationTypeMaintain
+        - menuId: menu-data-object
+          name: 数据对象维护
+          screenRef: frmDataObjectMaintain
+    - menuId: menu-budget-exec
+      name: 预算执行
+      children:
+        - menuId: menu-budget-exec-init
+          name: 预算执行发起
+          screenRef: frmBudgetExecute
+        - menuId: menu-exec-request
+          name: 执行请求查询
+          screenRef: frmExecRequestQuery
+    - menuId: menu-ledger
+      name: 台账查询
+      children:
+        - menuId: menu-ledger-balance
+          name: 台账余额汇总
+          screenRef: frmLedgerBalance
+        - menuId: menu-ledger-drill
+          name: 台账明细穿透
+          screenRef: frmLedgerDrill
+
+screens:
+  # ══════════════════════════════════════════════════════════
+  # 控制对象维护（单表表单）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmControlObjectMaintain
+    name: 控制对象维护
+    screenType: SINGLE_TABLE_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 控制对象维护                                          │
+      │ 控制对象编码:[txtControlObjectId]  名称:[txtControlObjectName] │
+      │ 使用状态:(cboUseStatus)  说明:[txtaDescription]        │
+      ├──────────────────────────────────────────────────────┤
+      │ [btnSave 保存] [btnEnable 启用] [btnDisable 停用] [btnCancel 取消] │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtControlObjectId, type: TEXTBOX, label: 控制对象编码, io: I, required: true, dataBinding: ControlObject.controlObjectId }
+      - { id: txtControlObjectName, type: TEXTBOX, label: 控制对象名称, io: I, required: true, dataBinding: ControlObject.controlObjectName }
+      - { id: cboUseStatus, type: COMBO, label: 使用状态, io: I, required: true, dataBinding: ControlObject.useStatus }
+      - { id: txtaDescription, type: TEXTAREA, label: 说明, io: I, required: false, dataBinding: ControlObject.description }
+    actionPoints:
+      - { id: apCtrlObjSave, label: 保存, behaviorRef: CtrlObj_SaveAsDraft, elementRef: btnSave }
+      - { id: apCtrlObjToggle, label: 启用/停用, behaviorRef: CtrlObj_Toggle, elementRef: btnEnable }
+
+  # ══════════════════════════════════════════════════════════
+  # 控制对象模型维护（主从表：来源视图/生效条件/转换模板）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmControlObjectModelMaintain
+    name: 控制对象模型维护
+    screenType: MASTER_DETAIL_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 控制对象模型维护                                      │
+      │ 模型编码:[txtModelCode] 名称:[txtModelName] 控制对象:(pslControlObject) │
+      │ 预算模型:[txtBudgetModelId] 来源系统:[txtSourceSystemCode] 状态:(cboUseStatus) │
+      ├──────────────────────────────────────────────────────┤
+      │ 来源视图 @grdSourceView                                │
+      │ 生效条件 @grdEffectCondition                           │
+      │ 转换模板 @grdConvertTemplate                           │
+      ├──────────────────────────────────────────────────────┤
+      │ [btnSave 保存] [btnCancel 取消]                        │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtModelCode, type: TEXTBOX, label: 模型编码, io: I, required: true, dataBinding: ControlObjectModel.modelCode }
+      - { id: txtModelName, type: TEXTBOX, label: 模型名称, io: I, required: true, dataBinding: ControlObjectModel.modelName }
+      - { id: pslControlObject, type: POPUP_SELECT, label: 所属控制对象, io: I, required: true, dataBinding: ControlObjectModel.controlObjectId }
+      - { id: txtBudgetModelId, type: TEXTBOX, label: 预算模型编码, io: I, required: true, dataBinding: ControlObjectModel.budgetModelId }
+      - { id: txtSourceSystemCode, type: TEXTBOX, label: 来源业务系统编码, io: I, required: true, dataBinding: ControlObjectModel.sourceSystemCode }
+      - { id: cboUseStatus, type: COMBO, label: 使用状态, io: I, required: true, dataBinding: ControlObjectModel.useStatus }
+    actionPoints:
+      - { id: apCtrlModelSave, label: 保存, behaviorRef: CtrlModel_SaveConfig, elementRef: btnSave }
+
+  # ══════════════════════════════════════════════════════════
+  # 操作类型维护（单表）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmOperationTypeMaintain
+    name: 操作类型维护
+    screenType: SINGLE_TABLE_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 操作类型维护                                          │
+      │ 编码:[txtOperationTypeCode] 名称:[txtOperationTypeName] │
+      │ 管控动作:(cboControlAction) 需转换:[chkNeedConvert] 状态:(cboUseStatus) │
+      ├──────────────────────────────────────────────────────┤
+      │ [btnSave 保存] [btnCancel 取消]                        │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtOperationTypeCode, type: TEXTBOX, label: 操作类型编码, io: I, required: true, dataBinding: OperationType.operationTypeCode }
+      - { id: txtOperationTypeName, type: TEXTBOX, label: 操作类型名称, io: I, required: true, dataBinding: OperationType.operationTypeName }
+      - { id: cboControlAction, type: COMBO, label: 管控动作, io: I, required: true, dataBinding: OperationType.controlActionCode }
+      - { id: chkNeedConvert, type: CHECKBOX, label: 是否需要字段转换, io: I, required: true, dataBinding: OperationType.needConvert }
+      - { id: cboUseStatus, type: COMBO, label: 使用状态, io: I, required: true, dataBinding: OperationType.useStatus }
+    actionPoints:
+      - { id: apOpTypeMaintain, label: 保存, behaviorRef: OpType_Maintain, elementRef: btnSave }
+
+  # ══════════════════════════════════════════════════════════
+  # 数据对象维护（单表 + 字段从表）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmDataObjectMaintain
+    name: 数据对象维护
+    screenType: MASTER_DETAIL_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 数据对象维护                                          │
+      │ 编码:[txtDataObjectCode] 名称:[txtDataObjectName] 状态:(cboUseStatus) │
+      ├──────────────────────────────────────────────────────┤
+      │ 数据对象字段 @grdDataObjectField                       │
+      │ 字段编码 | 字段名称 | 字段标识 | 是否必填               │
+      ├──────────────────────────────────────────────────────┤
+      │ [btnSave 保存] [btnCancel 取消]                        │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtDataObjectCode, type: TEXTBOX, label: 数据对象编码, io: I, required: true, dataBinding: DataObject.dataObjectCode }
+      - { id: txtDataObjectName, type: TEXTBOX, label: 数据对象名称, io: I, required: true, dataBinding: DataObject.dataObjectName }
+      - { id: cboUseStatus, type: COMBO, label: 使用状态, io: I, required: true, dataBinding: DataObject.useStatus }
+    actionPoints:
+      - { id: apDataObjMaintain, label: 保存, behaviorRef: DataObj_Maintain, elementRef: btnSave }
+
+  # ══════════════════════════════════════════════════════════
+  # 执行请求查询（列表查询表单，3 列条件 + 结果表格分页）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmExecRequestQuery
+    name: 执行请求查询
+    screenType: LIST_QUERY_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 执行请求查询                                          │
+      │ 请求ID:[txtRequestId]  单据号:[txtBillCode]  单据ID:[txtFormId] │
+      │ 来源系统:[txtSourceSystem]  状态:(cboRequestStatus)     │
+      │ [btnSearch 查询] [btnReset 重置]                       │
+      ├──────────────────────────────────────────────────────┤
+      │ @grdExecRequest                                       │
+      │ 请求ID | 单据号 | 操作类型 | 状态 | 错误码 | 接收时间    │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtRequestId, type: TEXTBOX, label: 请求ID, io: I, required: false, dataBinding: ExecutionRequest.requestId }
+      - { id: txtBillCode, type: TEXTBOX, label: 单据号, io: I, required: false, dataBinding: ExecutionRequest.billCode }
+      - { id: txtFormId, type: TEXTBOX, label: 业务单据ID, io: I, required: false, dataBinding: ExecutionRequest.formId }
+      - { id: txtSourceSystem, type: TEXTBOX, label: 来源系统, io: I, required: false, dataBinding: ExecutionRequest.sourceSystemCode }
+      - { id: cboRequestStatus, type: COMBO, label: 状态, io: I, required: false, dataBinding: ExecutionRequest.requestStatus }
+    actionPoints:
+      - { id: apExecReqSearch, label: 查询, behaviorRef: ExecReq_Search, elementRef: btnSearch }
+
+  # ══════════════════════════════════════════════════════════
+  # 预算执行发起（手动发起入口，诊断/测试用）
+  # ════════════════════════════════════════════��═════════════
+  - screenId: frmBudgetExecute
+    name: 预算执行发起
+    screenType: SINGLE_TABLE_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 预算执行发起（开放接口入口 / 手动诊断执行）              │
+      │ 请求ID:[txtRequestId] 单据ID:[txtFormId] 单据号:[txtBillCode] │
+      │ 控制对象:[txtControlObjectCode] 操作类型:(cboOperationType)   │
+      │ 来源系统:[txtSourceSystem] 申请人:[txtApplicantUser]          │
+      │ 申请日期:{dtpApplicantDate}                                   │
+      │ headData:[txtaHeadData]  lineData:[txtaLineData]               │
+      ├──────────────────────────────────────────────────────┤
+      │ [btnExecute 执行] [btnCancel 重置]                     │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtRequestId, type: TEXTBOX, label: 请求ID, io: I, required: true, dataBinding: ExecutionRequest.requestId }
+      - { id: txtFormId, type: TEXTBOX, label: 业务单据ID, io: I, required: true, dataBinding: ExecutionRequest.formId }
+      - { id: txtBillCode, type: TEXTBOX, label: 业务单据号, io: I, required: true, dataBinding: ExecutionRequest.billCode }
+      - { id: txtControlObjectCode, type: TEXTBOX, label: 控制对象编码, io: I, required: true, dataBinding: ExecutionRequest.controlObjectCode }
+      - { id: cboOperationType, type: COMBO, label: 操作类型, io: I, required: true, dataBinding: ExecutionRequest.operationTypeCode }
+      - { id: txtSourceSystem, type: TEXTBOX, label: 来源系统, io: I, required: true, dataBinding: ExecutionRequest.sourceSystemCode }
+      - { id: txtApplicantUser, type: TEXTBOX, label: 申请人, io: I, required: true, dataBinding: ExecutionRequest.applicantUser }
+      - { id: dtpApplicantDate, type: DATEPICKER, label: 申请日期, io: I, required: true, dataBinding: ExecutionRequest.applicantDate }
+      - { id: txtaHeadData, type: TEXTAREA, label: 表头业务数据(JSON), io: I, required: false }
+      - { id: txtaLineData, type: TEXTAREA, label: 表行业务数据(JSON), io: I, required: false }
+    actionPoints:
+      - { id: apBudgetExecute, label: 执行预算, behaviorRef: Budget_Execute, elementRef: btnExecute }
+
+  # ══════════════════════════════════════════════════════════
+  # 台账余额汇总（列表查询表单）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmLedgerBalance
+    name: 台账余额汇总
+    screenType: LIST_QUERY_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 台账余额汇总                                          │
+      │ 预算模型:[txtBudgetModelId]  期间:[txtBudgetPeriod]  超预算:[chkOverBudget] │
+      │ [btnSearch 查询] [btnReset 重置]                       │
+      ├──────────────────────────────────────────────────────┤
+      │ @grdLedgerBalance                                     │
+      │ 维度哈希 | 占用金额合计 | 实际金额合计 | 可用金额 | 是否超预算 │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtBudgetModelId, type: TEXTBOX, label: 预算模型, io: I, required: true, dataBinding: BudgetLedgerEntry.budgetModelCode }
+      - { id: txtBudgetPeriod, type: TEXTBOX, label: 预算期间, io: I, required: true, dataBinding: BudgetLedgerEntry.budgetPeriod }
+      - { id: chkOverBudget, type: CHECKBOX, label: 仅超预算, io: I, required: false, dataBinding: null }
+    actionPoints:
+      - { id: apLedgerSearch, label: 查询, behaviorRef: Ledger_Search, elementRef: btnSearch }
+
+  # ══════════════════════════════════════════════════════════
+  # 台账明细穿透（列表查询表单）
+  # ══════════════════════════════════════════════════════════
+  - screenId: frmLedgerDrill
+    name: 台账明细穿透
+    screenType: LIST_QUERY_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────┐
+      │ 预算控制管理系统                           [btnLogout] │
+      ├──────────────────────────────────────────────────────┤
+      │ 台账明细穿透                                          │
+      │ 预算模型:[txtBudgetModelId]  维度哈希:[txtDimensionHash]  单据号:[txtBillCode] │
+      │ [btnSearch 查询] [btnReset 重置]                       │
+      ├──────────────────────────────────────────────────────┤
+      │ @grdLedgerDrill                                       │
+      │ 事实ID | 单据号 | 台账类型 | 占用金额 | 实际金额 | 期间 | 因果来源 | 记账时间 │
+      └──────────────────────────────────────────────────────┘
+    elements:
+      - { id: txtBudgetModelId, type: TEXTBOX, label: 预算模型, io: I, required: true, dataBinding: BudgetLedgerEntry.budgetModelCode }
+      - { id: txtDimensionHash, type: TEXTBOX, label: 维度哈希, io: I, required: true, dataBinding: BudgetLedgerEntry.dimensionHash }
+      - { id: txtBillCode, type: TEXTBOX, label: 单据号, io: I, required: false, dataBinding: BudgetLedgerEntry.subjectBillCode }
+    actionPoints:
+      - { id: apLedgerDrill, label: 查询, behaviorRef: Ledger_DrillDown, elementRef: btnSearch }

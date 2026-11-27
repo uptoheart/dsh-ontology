@@ -1,0 +1,6 @@
+model_type: FLOW
+version: "1.0"
+domain: "预算控制规则配置"
+
+flows: []
+# rulecfg 域无端到端协同流，策略→规则为关联引用关系

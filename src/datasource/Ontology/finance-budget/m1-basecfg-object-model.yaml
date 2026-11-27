@@ -1,0 +1,449 @@
+model_type: OBJECT
+version: '2.1'
+domain: 预算控制基础配置
+domain_prefix: fin_bud_basecfg
+dictionaries:
+- dictionaryId: DICT-USE-STATUS
+  name: 使用状态
+  types:
+  - typeCode: USE_STATUS
+    typeName: 使用状态
+    items:
+    - code: '0'
+      label: 启用
+      enabled: true
+      sortOrder: 1
+    - code: '1'
+      label: 停用
+      enabled: true
+      sortOrder: 2
+aggregates:
+- id: AGG-BUDORG-001
+  name: 预算组织
+  alias: BudOrg
+  aggregateType: AGGREGATE_ROOT
+  description: 预算编制/管控的组织单元，树形层级结构
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 主数据
+  - 树形
+  attributes:
+  - name: orgCode
+    label: 组织编码
+    type: String
+    required: true
+    unique: true
+  - name: orgName
+    label: 组织名称
+    type: String
+    required: true
+  - name: parentOrgId
+    label: 上级组织
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDORG-001
+    required: false
+  - name: depth
+    label: 层级深度
+    type: Integer
+    required: true
+    defaultValue: 0
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  tableName: budorg
+- id: AGG-ORGMAP-001
+  name: 预算组织映射
+  alias: OrgMap
+  aggregateType: AGGREGATE_ROOT
+  description: 业务系统组织→预算组织的映射关系
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 映射
+  attributes:
+  - name: orgMappingCode
+    label: 映射编码
+    type: String
+    required: true
+    unique: true
+  - name: orgMappingName
+    label: 映射名称
+    type: String
+    required: true
+    unique: true
+  - name: sourceDimId
+    label: 来源维度
+    type: String
+    required: true
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  entities:
+  - name: 组织映射对照值
+    alias: OrgMapValue
+    localId: valueId
+    description: 来源组织编码→目标预算组织的对照
+    cardinality: ZERO_OR_MORE
+    cascadeDelete: true
+    attributes:
+    - name: sourceValueCode
+      label: 来源值编码
+      type: String
+      required: true
+    - name: sourceValueName
+      label: 来源值名称
+      type: String
+      required: false
+    - name: targetOrgId
+      label: 目标预算组织
+      type: AggregateRootRef
+      targetAggregate: AGG-BUDORG-001
+      required: true
+    tableName: orgmap_value
+  tableName: orgmap
+- id: AGG-BUDACCT-001
+  name: 预算科目
+  alias: BudAcct
+  aggregateType: AGGREGATE_ROOT
+  description: 标准预算科目，树形层级结构
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 主数据
+  - 树形
+  attributes:
+  - name: accountCode
+    label: 科目编码
+    type: String
+    required: true
+    unique: true
+  - name: accountName
+    label: 科目名称
+    type: String
+    required: true
+  - name: parentAccountId
+    label: 上级科目
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDACCT-001
+    required: false
+  - name: depth
+    label: 层级深度
+    type: Integer
+    required: true
+    defaultValue: 0
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  tableName: budacct
+- id: AGG-ACCTMAP-001
+  name: 预算科目映射
+  alias: AcctMap
+  aggregateType: AGGREGATE_ROOT
+  description: 业务科目→预算科目的映射，按业务系统区分
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 映射
+  attributes:
+  - name: accountMappingCode
+    label: 映射编码
+    type: String
+    required: true
+    unique: true
+  - name: accountMappingName
+    label: 映射名称
+    type: String
+    required: true
+    unique: true
+  - name: sourceDimId
+    label: 来源维度
+    type: String
+    required: true
+  - name: systemId
+    label: 业务系统ID
+    type: String
+    required: true
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  entities:
+  - name: 科目映射对照值
+    alias: AcctMapValue
+    localId: valueId
+    description: 来源科目值→目标预算科目的对照
+    cardinality: ZERO_OR_MORE
+    cascadeDelete: true
+    attributes:
+    - name: sourceValueCode
+      label: 来源值编码
+      type: String
+      required: true
+    - name: sourceValueName
+      label: 来源值名称
+      type: String
+      required: false
+    - name: targetAccountId
+      label: 目标预算科目
+      type: AggregateRootRef
+      targetAggregate: AGG-BUDACCT-001
+      required: true
+    tableName: acctmap_value
+  tableName: acctmap
+- id: AGG-ORGACCT-001
+  name: 预算组织科目维护
+  alias: OrgAcct
+  aggregateType: AGGREGATE_ROOT
+  description: 预算组织与预算科目的对应关系
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 关联
+  attributes:
+  - name: orgId
+    label: 预算组织
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDORG-001
+    required: true
+  - name: accountId
+    label: 预算科目
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDACCT-001
+    required: true
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  invariants:
+  - name: 组织科目唯一
+    expression: UNIQUE(orgId, accountId)
+    violationMessage: 该组织科目组合已存在
+    enforcedAt: ON_CREATE
+  tableName: orgacct
+- id: AGG-BUDDIM-001
+  name: 预算维度
+  alias: BudDim
+  aggregateType: AGGREGATE_ROOT
+  description: 预算管控的维度定义（组织/科目/费用类型/项目等）
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 主数据
+  attributes:
+  - name: dimCode
+    label: 维度编码
+    type: String
+    required: true
+    unique: true
+  - name: dimName
+    label: 维度名称
+    type: String
+    required: true
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  tableName: buddim
+- id: AGG-DIMVAL-001
+  name: 预算维值
+  alias: DimVal
+  aggregateType: AGGREGATE_ROOT
+  description: 维度下的具体取值，树形层级结构，每个维度独立一颗树
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 主数据
+  - 树形
+  attributes:
+  - name: dimId
+    label: 所属维度
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDDIM-001
+    required: true
+  - name: dimValueCode
+    label: 维值编码
+    type: String
+    required: true
+  - name: dimValueName
+    label: 维值名称
+    type: String
+    required: true
+  - name: parentDimValueId
+    label: 上级维值
+    type: AggregateRootRef
+    targetAggregate: AGG-DIMVAL-001
+    required: false
+  - name: depth
+    label: 层级深度
+    type: Integer
+    required: true
+    defaultValue: 0
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  tableName: dimval
+- id: AGG-DMMAP-001
+  name: 预算维度映射
+  alias: DimMap
+  aggregateType: AGGREGATE_ROOT
+  description: 多个来源维度→单个目标维度的映射
+  lifecycle:
+  - 启用
+  - 停用
+  tags:
+  - 映射
+  attributes:
+  - name: dimMappingCode
+    label: 映射唯一标识
+    type: String
+    required: true
+    unique: true
+  - name: dimMappingName
+    label: 映射名称
+    type: String
+    required: true
+    unique: true
+  - name: targetDimId
+    label: 目标维度
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDDIM-001
+    required: true
+  - name: targetToSourceId
+    label: 来源→目标拼接
+    type: String
+    required: true
+    unique: true
+  - name: useStatus
+    label: 使用状态
+    type: DictionaryRef
+    dictionaryRef:
+      dictionaryId: DICT-USE-STATUS
+      typeCode: USE_STATUS
+    required: true
+    defaultValue: '0'
+  entities:
+  - name: 维度映射-维度关系
+    alias: DimMapDim
+    localId: relationId
+    description: 映射下的维度关系（source/target）
+    cardinality: ONE_OR_MORE
+    cascadeDelete: true
+    attributes:
+    - name: dimId
+      label: 维度
+      type: AggregateRootRef
+      targetAggregate: AGG-BUDDIM-001
+      required: true
+    - name: mappingType
+      label: 映射类型
+      type: Enum
+      enumValues:
+      - source
+      - target
+      required: true
+    tableName: dmmap_dim
+  tableName: dmmap
+- id: AGG-DIMVALMAP-001
+  name: 预算维值映射
+  alias: DimValMap
+  aggregateType: AGGREGATE_ROOT
+  description: 多个来源维值→单个目标维值的映射，可选按预算组织区分
+  lifecycle:
+  - 有效
+  - 已归档
+  tags:
+  - 映射
+  attributes:
+  - name: mappingId
+    label: 所属维度映射
+    type: AggregateRootRef
+    targetAggregate: AGG-DMMAP-001
+    required: true
+  - name: mappingDetailId
+    label: 映射分组ID
+    type: String
+    required: true
+  - name: dimId
+    label: 维度
+    type: AggregateRootRef
+    targetAggregate: AGG-BUDDIM-001
+    required: true
+  - name: dimValueId
+    label: 维值
+    type: AggregateRootRef
+    targetAggregate: AGG-DIMVAL-001
+    required: true
+  entities:
+  - name: 维值映射-组织关系
+    alias: DimValMapOrg
+    localId: orgRelationId
+    description: 映射分组的预算组织绑定（空→全局生效）
+    cardinality: ZERO_OR_ONE
+    cascadeDelete: true
+    attributes:
+    - name: orgId
+      label: 预算组织
+      type: AggregateRootRef
+      targetAggregate: AGG-BUDORG-001
+      required: true
+    tableName: dimvalmap_org
+  tableName: dimvalmap
+aggregate_associations:
+- id: ASSOC-DIMVAL-DIM
+  sourceAggregate: AGG-DIMVAL-001
+  targetAggregate: AGG-BUDDIM-001
+  associationType: DEPENDENCY
+  cardinality: MANY_TO_ONE
+  referenceField: dimId
+- id: ASSOC-DIMVAL-SELF
+  sourceAggregate: AGG-DIMVAL-001
+  targetAggregate: AGG-DIMVAL-001
+  associationType: REFERENCE
+  cardinality: ONE_TO_MANY
+  referenceField: parentDimValueId
+- id: ASSOC-DIMVALMAP-MAP
+  sourceAggregate: AGG-DIMVALMAP-001
+  targetAggregate: AGG-DMMAP-001
+  associationType: DEPENDENCY
+  cardinality: MANY_TO_ONE
+  referenceField: mappingId

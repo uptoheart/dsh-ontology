@@ -1,0 +1,8 @@
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算查询"
+
+behaviors:
+  - { id: Query_ExecSearch, name: 预算执行情况查询, ownerEntity: AGG-EXECUTION-REQUEST-001, behaviorType: QUERY, triggerType: USER_ACTION, queryReportRef: REP-EXEC-QUERY, requiredPermissions: [PERM-QUERY-EXEC-VIEW] }
+  - { id: Query_LedgerSearch, name: 预算台账查询, ownerEntity: AGG-BUDGET-LEDGER-ENTRY-001, behaviorType: QUERY, triggerType: USER_ACTION, queryReportRef: REP-LEDGER-QUERY, requiredPermissions: [PERM-QUERY-LEDGER-VIEW] }
+  - { id: Query_MergeRuleSearch, name: 预算合并规则查询, ownerEntity: AGG-CTRLRULE-001, behaviorType: QUERY, triggerType: USER_ACTION, queryReportRef: REP-MERGE-RULE, requiredPermissions: [PERM-QUERY-MERGE-VIEW] }

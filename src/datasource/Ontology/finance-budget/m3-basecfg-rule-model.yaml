@@ -1,0 +1,112 @@
+# M3 规则模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §3.3
+model_type: RULE
+version: "1.0"
+domain: "预算控制基础配置"
+
+rules:
+  - id: RULE-ORGMAP-EDIT-GUARD
+    name: 组织映射编辑互斥
+    ruleType: VALIDATION
+    description: 存在对照值时禁止编辑来源维度
+    inputParams:
+      - { name: valueCount, type: Integer, sourceField: OrgMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      valueCount == 0
+    reusedBy: [OrgMap_Update]
+
+  - id: RULE-ORGMAP-DELETE-GUARD
+    name: 组织映射删除前置
+    ruleType: VALIDATION
+    description: 启用状态或存在对照值时禁止删除
+    inputParams:
+      - { name: useStatus, type: Enum, sourceField: OrgMap.useStatus, required: true }
+      - { name: valueCount, type: Integer, sourceField: OrgMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      useStatus != '0' AND valueCount == 0
+    reusedBy: [OrgMap_Delete]
+
+  - id: RULE-ORGMAP-DISABLE-GUARD
+    name: 组织映射停用前置
+    ruleType: VALIDATION
+    description: 存在对照值时禁止停用
+    inputParams:
+      - { name: valueCount, type: Integer, sourceField: OrgMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      valueCount == 0
+    reusedBy: [OrgMap_Toggle]
+
+  - id: RULE-ACCTMAP-EDIT-GUARD
+    name: 科目映射编辑互斥
+    ruleType: VALIDATION
+    description: 存在对照值时禁止编辑来源维度
+    inputParams:
+      - { name: valueCount, type: Integer, sourceField: AcctMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      valueCount == 0
+    reusedBy: [AcctMap_Update]
+
+  - id: RULE-DIMMAP-VALIDATE
+    name: 维度映射完整性校验
+    ruleType: VALIDATION
+    description: 来源≥1、来源去重、来源≠目标、维度存在、来源组合→目标唯一
+    inputParams:
+      - { name: sourceIdList, type: 'String[]', sourceField: DimMap.sourceDimIds, required: true }
+      - { name: targetDimId, type: String, sourceField: DimMap.targetDimId, required: true }
+    outputType: Boolean
+    expression: |
+      sourceIdList.length >= 1 AND
+      sourceIdList.distinct().length == sourceIdList.length AND
+      !sourceIdList.contains(targetDimId)
+    reusedBy: [DimMap_Create]
+
+  - id: RULE-DIMMAP-EDIT-GUARD
+    name: 维度映射编辑限制
+    ruleType: VALIDATION
+    description: 被引用或有维值对照时，只允许改名称和说明
+    inputParams:
+      - { name: referenced, type: Boolean, sourceField: DimMap.referenced, required: true }
+      - { name: valueCount, type: Integer, sourceField: DimMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      !referenced AND valueCount == 0
+    reusedBy: [DimMap_Update]
+
+  - id: RULE-DIMMAP-DELETE-GUARD
+    name: 维度映射删除前置
+    ruleType: VALIDATION
+    description: 被字段转换引用或有维值对照时禁止删除
+    inputParams:
+      - { name: referenced, type: Boolean, sourceField: DimMap.referenced, required: true }
+      - { name: valueCount, type: Integer, sourceField: DimMap.valueCount, required: true }
+    outputType: Boolean
+    expression: |
+      !referenced AND valueCount == 0
+    reusedBy: [DimMap_Delete]
+
+  - id: RULE-DIMVALMAP-VALIDATE
+    name: 维值映射校验
+    ruleType: VALIDATION
+    description: 目标唯一、维度一致性、维值归属正确
+    inputParams:
+      - { name: targetCount, type: Integer, sourceField: DimValMap.targetDimValueCount, required: true }
+      - { name: dimensionConsistent, type: Boolean, sourceField: DimValMap.dimensionConsistent, required: true }
+    outputType: Boolean
+    expression: |
+      targetCount == 1 AND dimensionConsistent
+    reusedBy: [DimValMap_Create, DimValMap_Update]
+
+  - id: RULE-DIMVALMAP-UNIQUE
+    name: 维值映射组合唯一
+    ruleType: VALIDATION
+    description: 同一映射、同一预算组织下，来源维值组合已存在则拒绝
+    inputParams:
+      - { name: sourceCombinationExists, type: Boolean, sourceField: DimValMap.sourceCombinationExists, required: true }
+    outputType: Boolean
+    expression: |
+      !sourceCombinationExists
+    reusedBy: [DimValMap_Create]

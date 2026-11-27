@@ -1,0 +1,24 @@
+# M6 流程模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §3.2
+model_type: FLOW
+version: "1.0"
+domain: "预算控制基础配置"
+
+flows:
+  # ═══ 主数据导入流程（组织/科目导入） ═══
+  - id: FLOW-BASECFG-IMPORT-001
+    name: 主数据导入流程
+    flowType: COLLABORATION
+    description: Excel 主数据导入（预算组织/预算科目）
+    businessObjectRefs: [AGG-BUDORG-001, AGG-BUDACCT-001]
+    roleRefs: [ROLE-ADMIN]
+    trigger:
+      triggerType: MANUAL
+    startActivity: A01
+    endActivities: [A05]
+    activities:
+      - { activityId: A01, name: 开始, activityType: START, nextActivities: [A02] }
+      - { activityId: A02, name: 上传Excel模板, activityType: USER_TASK, roleRef: ROLE-ADMIN, behaviorRef: BudOrg_Import, nextActivities: [A03] }
+      - { activityId: A03, name: 校验编码唯一性, activityType: GATEWAY, branches: [{ branchName: 校验通过, conditionExpression: "valid == true", targetActivity: A04, isDefault: true }, { branchName: 校验失败, conditionExpression: "valid == false", targetActivity: A05, isDefault: false }] }
+      - { activityId: A04, name: 批量落库, activityType: SYSTEM_TASK, behaviorRef: BudOrg_Import, nextActivities: [A05] }
+      - { activityId: A05, name: 结束, activityType: END, nextActivities: [] }

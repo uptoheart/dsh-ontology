@@ -7010,5 +7010,18 @@
         }
       ]
     }
+  },
+  {
+    "id": "reference-example:ENTITY:销售订单的渠道来源",
+    "rawId": "销售订单的渠道来源",
+    "name": "销售订单的渠道来源",
+    "kind": "ENTITY",
+    "domain": "未知",
+    "sourceFile": "manual:batch",
+    "properties": {
+      "batchImportedAt": 1794541944532
+    },
+    "domainCategory": "core",
+    "canonicalId": "reference-example:ENTITY:销售订单的渠道来源"
   }
 ]

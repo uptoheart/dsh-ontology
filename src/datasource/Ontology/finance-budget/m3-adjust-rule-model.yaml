@@ -1,0 +1,6 @@
+model_type: RULE
+version: "1.0"
+domain: "预算调整"
+
+rules:
+  - { id: RULE-ADJUST-STATE, name: 调整单状态机, ruleType: VALIDATION, description: 仅草稿可删、审批中可审批, inputParams: [{ name: docStatus, type: Enum, sourceField: Adjust.docStatus, required: true }], outputType: Boolean, expression: "docStatus == 'DRAFT'", reusedBy: [Adjust_Submit] }

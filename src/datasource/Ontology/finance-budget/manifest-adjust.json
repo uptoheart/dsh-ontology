@@ -1,0 +1,16 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算调整",
+  "domain_abbr": "adjust",
+  "source_requirements": "../prd/预算调整-需求规格说明书-V1.md",
+  "model_files": [
+    "m1-adjust-object-model.yaml",
+    "m2-adjust-behavior-model.yaml",
+    "m3-adjust-rule-model.yaml",
+    "m5-adjust-actor-model.yaml",
+    "m6-adjust-flow-model.yaml",
+    "m7-adjust-report-model.yaml",
+    "mu-adjust-ui-model.yaml"
+  ]
+}

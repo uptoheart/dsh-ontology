@@ -1,0 +1,55 @@
+# M2 行为模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §3
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算控制基础配置"
+
+behaviors:
+  # ═══ 预算组织 ═══
+  - { id: BudOrg_Create, name: 新增预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [组织编码唯一], postconditions: [创建组织节点], requiredPermissions: [PERM-BASECFG-ORG-EDIT], syncTriggers: [] }
+  - { id: BudOrg_Update, name: 编辑预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [组织存在], postconditions: [更新组织], requiredPermissions: [PERM-BASECFG-ORG-EDIT], syncTriggers: [] }
+  - { id: BudOrg_Delete, name: 删除预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [无下级且未被引用], postconditions: [逻辑删除], requiredPermissions: [PERM-BASECFG-ORG-EDIT], syncTriggers: [] }
+  - { id: BudOrg_Toggle, name: 启停预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: COMMAND, triggerType: USER_ACTION, postconditions: [更新状态], requiredPermissions: [PERM-BASECFG-ORG-EDIT], syncTriggers: [] }
+  - { id: BudOrg_Import, name: 导入预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [编码唯一], postconditions: [批量新增], requiredPermissions: [PERM-BASECFG-ORG-EDIT], syncTriggers: [] }
+  - { id: BudOrg_Export, name: 导出预算组织, ownerEntity: AGG-BUDORG-001, behaviorType: QUERY, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ORG-VIEW], syncTriggers: [] }
+
+  # ═══ 预算组织映射 ═══
+  - { id: OrgMap_Create, name: 新增组织映射, ownerEntity: AGG-ORGMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [名称唯一], postconditions: [创建映射], requiredPermissions: [PERM-BASECFG-ORGMAP-EDIT], syncTriggers: [] }
+  - { id: OrgMap_Update, name: 编辑组织映射, ownerEntity: AGG-ORGMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-ORGMAP-EDIT-GUARD], postconditions: [更新映射], requiredPermissions: [PERM-BASECFG-ORGMAP-EDIT], syncTriggers: [] }
+  - { id: OrgMap_Delete, name: 删除组织映射, ownerEntity: AGG-ORGMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-ORGMAP-DELETE-GUARD], requiredPermissions: [PERM-BASECFG-ORGMAP-EDIT], syncTriggers: [] }
+  - { id: OrgMap_Toggle, name: 启停组织映射, ownerEntity: AGG-ORGMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-ORGMAP-DISABLE-GUARD], requiredPermissions: [PERM-BASECFG-ORGMAP-EDIT], syncTriggers: [] }
+  - { id: OrgMapValue_Maintain, name: 维护组织映射对照值, ownerEntity: AGG-ORGMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, postconditions: [增删改对照值], requiredPermissions: [PERM-BASECFG-ORGMAP-EDIT], syncTriggers: [] }
+
+  # ═══ 预算科目 ═══
+  - { id: BudAcct_Create, name: 新增预算科目, ownerEntity: AGG-BUDACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [科目编码唯一], requiredPermissions: [PERM-BASECFG-ACCT-EDIT], syncTriggers: [] }
+  - { id: BudAcct_Update, name: 编辑预算科目, ownerEntity: AGG-BUDACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ACCT-EDIT], syncTriggers: [] }
+  - { id: BudAcct_Delete, name: 删除预算科目, ownerEntity: AGG-BUDACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ACCT-EDIT], syncTriggers: [] }
+  - { id: BudAcct_Toggle, name: 启停预算科目, ownerEntity: AGG-BUDACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ACCT-EDIT], syncTriggers: [] }
+
+  # ═══ 预算科目映射 ═══
+  - { id: AcctMap_Create, name: 新增科目映射, ownerEntity: AGG-ACCTMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [名称唯一, 系统内来源维度唯一], requiredPermissions: [PERM-BASECFG-ACCTMAP-EDIT], syncTriggers: [] }
+  - { id: AcctMap_Update, name: 编辑科目映射, ownerEntity: AGG-ACCTMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-ACCTMAP-EDIT-GUARD], requiredPermissions: [PERM-BASECFG-ACCTMAP-EDIT], syncTriggers: [] }
+  - { id: AcctMap_Delete, name: 删除科目映射, ownerEntity: AGG-ACCTMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ACCTMAP-EDIT], syncTriggers: [] }
+  - { id: AcctMapValue_Maintain, name: 维护科目映射对照值, ownerEntity: AGG-ACCTMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ACCTMAP-EDIT], syncTriggers: [] }
+
+  # ═══ 预算组织科目维护 ═══
+  - { id: OrgAcct_Create, name: 新增组织科目, ownerEntity: AGG-ORGACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [组织科目组合唯一], requiredPermissions: [PERM-BASECFG-ORGACCT-EDIT], syncTriggers: [] }
+  - { id: OrgAcct_Delete, name: 删除组织科目, ownerEntity: AGG-ORGACCT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-ORGACCT-EDIT], syncTriggers: [] }
+
+  # ═══ 预算维度 / 维值 ═══
+  - { id: BudDim_Create, name: 新增预算维度, ownerEntity: AGG-BUDDIM-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [维度编码唯一], requiredPermissions: [PERM-BASECFG-DIM-EDIT], syncTriggers: [] }
+  - { id: BudDim_Update, name: 编辑预算维度, ownerEntity: AGG-BUDDIM-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-DIM-EDIT], syncTriggers: [] }
+  - { id: BudDim_Delete, name: 删除预算维度, ownerEntity: AGG-BUDDIM-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [无维值], requiredPermissions: [PERM-BASECFG-DIM-EDIT], syncTriggers: [] }
+  - { id: DimVal_Create, name: 新增预算维值, ownerEntity: AGG-DIMVAL-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [维值编码在维度内唯一], requiredPermissions: [PERM-BASECFG-DIMVAL-EDIT], syncTriggers: [] }
+  - { id: DimVal_Update, name: 编辑预算维值, ownerEntity: AGG-DIMVAL-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-DIMVAL-EDIT], syncTriggers: [] }
+  - { id: DimVal_Delete, name: 删除预算维值, ownerEntity: AGG-DIMVAL-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [无下级], requiredPermissions: [PERM-BASECFG-DIMVAL-EDIT], syncTriggers: [] }
+
+  # ═══ 预算维度映射 ═══
+  - { id: DimMap_Create, name: 新增维度映射, ownerEntity: AGG-DMMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-DIMMAP-VALIDATE], requiredPermissions: [PERM-BASECFG-DIMMAP-EDIT], syncTriggers: [] }
+  - { id: DimMap_Update, name: 编辑维度映射, ownerEntity: AGG-DMMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-DIMMAP-EDIT-GUARD], requiredPermissions: [PERM-BASECFG-DIMMAP-EDIT], syncTriggers: [] }
+  - { id: DimMap_Delete, name: 删除维度映射, ownerEntity: AGG-DMMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-DIMMAP-DELETE-GUARD], requiredPermissions: [PERM-BASECFG-DIMMAP-EDIT], syncTriggers: [] }
+
+  # ═══ 预算维值映射 ═══
+  - { id: DimValMap_Create, name: 新增维值映射, ownerEntity: AGG-DIMVALMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-DIMVALMAP-VALIDATE, RULE-DIMVALMAP-UNIQUE], requiredPermissions: [PERM-BASECFG-DIMVALMAP-EDIT], syncTriggers: [] }
+  - { id: DimValMap_Update, name: 编辑维值映射, ownerEntity: AGG-DIMVALMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-DIMVALMAP-VALIDATE], requiredPermissions: [PERM-BASECFG-DIMVALMAP-EDIT], syncTriggers: [] }
+  - { id: DimValMap_Delete, name: 删除维值映射, ownerEntity: AGG-DIMVALMAP-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-BASECFG-DIMVALMAP-EDIT], syncTriggers: [] }

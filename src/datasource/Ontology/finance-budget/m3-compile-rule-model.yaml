@@ -1,0 +1,6 @@
+model_type: RULE
+version: "1.0"
+domain: "预算编制"
+
+rules:
+  - { id: RULE-COMPILE-UNIQUE, name: 编制数据唯一性, ruleType: VALIDATION, description: 模型+组织+年度+期间唯一, inputParams: [{ name: duplicateCount, type: Integer, sourceField: Compile.duplicateCount, required: true }], outputType: Boolean, expression: "duplicateCount == 0", reusedBy: [Compile_Import] }

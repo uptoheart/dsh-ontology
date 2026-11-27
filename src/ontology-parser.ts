@@ -139,20 +139,42 @@ async function walkForManifest(dir: string, out: DiscoveredSuite[]): Promise<voi
   }
 }
 
-export async function parseSuite(disc: DiscoveredSuite): Promise<SuiteData> {
+export interface SuiteParseResult {
+  suite: SuiteData
+  fileErrors: Array<{ file: string; error: string }>
+}
+
+/** 同步版本，避免 parseSuite 里 await 异步调用 */
+function relPathSync(p: string, base: string): string {
+  try { return p.replace(base, '').replace(/^\\/, '').replace(/^\//, '') } catch { return p }
+}
+
+export async function parseSuite(disc: DiscoveredSuite): Promise<SuiteParseResult> {
   const { suiteId, dir, manifest, maxMtime, fileCount } = disc
   const domain = String(manifest.domain ?? '')
   const sourceFileList = (manifest.model_files ?? []) as string[]
 
   const entities: OntologyEntity[] = []
   const relations: OntologyRelation[] = []
+  const fileErrors: SuiteParseResult['fileErrors'] = []
 
   for (const file of sourceFileList) {
     const yamlPath = join(dir, file)
     let content: string
-    try { content = await readFile(yamlPath, 'utf-8') } catch { continue }
-    const raw = yaml.load(content) as Record<string, unknown>
-    if (!raw || typeof raw !== 'object') continue
+    try { content = await readFile(yamlPath, 'utf-8') } catch { fileErrors.push({ file, error: `无法读取文件：${join(dir, file)}` }); continue }
+
+    let raw: Record<string, unknown>
+    try {
+      raw = yaml.load(content) as Record<string, unknown>
+    } catch (err: any) {
+      // YAML 解析失败：收集错误，继续处理其他文件
+      const reason = err?.reason || err?.message || String(err)
+      const mark = err?.mark ? `（第 ${err.mark.line + 1} 行，第 ${err.mark.column + 1} 列）` : ''
+      fileErrors.push({ file, error: `YAML 语法错误：${reason}${mark}` })
+      continue
+    }
+    if (!raw || typeof raw !== 'object') { fileErrors.push({ file, error: '解析结果为空或非对象' }); continue }
+
     const modelType = String(raw.model_type ?? '')
     const fileDomain = String(raw.domain ?? domain)
 
@@ -174,7 +196,7 @@ export async function parseSuite(disc: DiscoveredSuite): Promise<SuiteData> {
     domain,
     project: manifest.project as string | undefined,
     sourceRequirements: manifest.source_requirements as string | undefined,
-    sourceDir: relPath(dir, resolveDatasourceRootSync()),
+    sourceDir: relPathSync(dir, resolveDatasourceRootSync()),
     importTime: Date.now(),
     sourceMtime: maxMtime,
     sourceFileCount: fileCount,
@@ -189,7 +211,7 @@ export async function parseSuite(disc: DiscoveredSuite): Promise<SuiteData> {
     customRelations: [],
   }
 
-  return { entities, relations, meta, annotations }
+  return { suite: { entities, relations, meta, annotations }, fileErrors }
 }
 
 // ─────────────── M1 对象模型 ───────────────
@@ -233,6 +255,8 @@ function parseM1(
     entities.push(de)
   }
 
+  // aggregate_associations（方法论 v9 标准字段名）
+  const seenRefKeys = new Set<string>()
   const assoc = (raw.aggregate_associations as any[]) ?? []
   for (const a of assoc) {
     if (!a?.sourceAggregate || !a?.targetAggregate) continue
@@ -240,6 +264,31 @@ function parseM1(
     const toRaw = `${suiteId}:AGGREGATE_ROOT:${a.targetAggregate}`
     const label = a.sourceRole ?? a.associationType
     relations.push(buildRelation(fromRaw, toRaw, 'REFERENCE', label))
+    seenRefKeys.add(`${fromRaw}|${toRaw}`)
+  }
+
+  // 属性级 AggregateRootRef 扫描：递归遍历聚合根 + 全部子实体，
+  // 把 type=AggregateRootRef 且带 targetAggregate 的属性拼出跨聚合 REFERENCE 关系
+  const scanAttrRefs = (node: any, srcId: string) => {
+    for (const attr of (node.attributes as any[]) ?? []) {
+      if (attr?.type !== 'AggregateRootRef') continue
+      const tgt: string = attr.targetAggregate
+      if (!tgt) continue
+      const tgtId = `${suiteId}:AGGREGATE_ROOT:${tgt}`
+      const key = `${srcId}|${tgtId}`
+      if (seenRefKeys.has(key)) continue
+      seenRefKeys.add(key)
+      relations.push(buildRelation(srcId, tgtId, 'REFERENCE', attr.label ?? attr.name ?? '引用'))
+    }
+    for (const sub of (node.entities as any[]) ?? []) {
+      const subId = `${suiteId}:ENTITY:${node.id}::${sub.name}`
+      scanAttrRefs(sub, subId)
+    }
+  }
+  for (const agg of aggs) {
+    if (!agg?.id) continue
+    const aggId = `${suiteId}:AGGREGATE_ROOT:${agg.id}`
+    scanAttrRefs(agg, aggId)
   }
 }
 
@@ -526,19 +575,20 @@ function relPath(p: string, base: string): string {
 
 import { statSync } from 'node:fs'
 
-/** 同步版本，避免 parseSuite 里 await 异步调用 */
+/** 同步版本，避免 parseSuite 里 await 异步调用
+ *  所有套件统一放在 src/datasource/Ontology/ 子目录下 */
 export function resolveDatasourceRootSync(): string {
   let dir = __dirname
   for (let i = 0; i < 10; i++) {
     try {
       const st = statSync(join(dir, 'package.json'))
-      if (st.isFile()) return join(dir, 'src', 'datasource')
+      if (st.isFile()) return join(dir, 'src', 'datasource', 'Ontology')
     } catch { /* ignore */ }
     const parent = dirname(dir)
     if (parent === dir) break
     dir = parent
   }
-  return join(__dirname, 'datasource')
+  return join(__dirname, 'datasource', 'Ontology')
 }
 
 /** 异步版本，供 server.ts / datastore.ts 使用 */

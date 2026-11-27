@@ -1,0 +1,19 @@
+model_type: FLOW
+version: "1.0"
+domain: "预算编制"
+
+flows:
+  - id: FLOW-COMPILE-IMPORT-001
+    name: 预算编制导入流程
+    flowType: COLLABORATION
+    description: 上传Excel/接口同步 → 校验 → 落库 → 记录日志
+    businessObjectRefs: [AGG-COMPILE-001]
+    roleRefs: [ROLE-ADMIN]
+    trigger: { triggerType: MANUAL }
+    startActivity: A01
+    endActivities: [A04]
+    activities:
+      - { activityId: A01, name: 开始, activityType: START, nextActivities: [A02] }
+      - { activityId: A02, name: 上传/同步, activityType: USER_TASK, roleRef: ROLE-ADMIN, behaviorRef: Compile_Import, nextActivities: [A03] }
+      - { activityId: A03, name: 校验落库, activityType: SYSTEM_TASK, behaviorRef: Compile_Import, nextActivities: [A04] }
+      - { activityId: A04, name: 结束, activityType: END, nextActivities: [] }

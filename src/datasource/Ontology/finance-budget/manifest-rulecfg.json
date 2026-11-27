@@ -1,0 +1,16 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "规则配置",
+  "domain_abbr": "rulecfg",
+  "source_requirements": "../prd/规则配置-需求规格说明书-V1.md",
+  "model_files": [
+    "m1-rulecfg-object-model.yaml",
+    "m2-rulecfg-behavior-model.yaml",
+    "m3-rulecfg-rule-model.yaml",
+    "m5-rulecfg-actor-model.yaml",
+    "m6-rulecfg-flow-model.yaml",
+    "m7-rulecfg-report-model.yaml",
+    "mu-rulecfg-ui-model.yaml"
+  ]
+}

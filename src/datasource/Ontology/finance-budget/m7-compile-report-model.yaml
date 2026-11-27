@@ -1,0 +1,7 @@
+model_type: REPORT
+version: "1.0"
+domain: "预算编制"
+
+query_reports:
+  - { id: REP-COMPILE-LIST, name: 预算编制数据查询, objectType: LIST_QUERY, behaviorRef: Compile_Import, sourceObjects: [{ objectRef: AGG-COMPILE-001, alias: c, primary: true }] }
+  - { id: REP-IMPORTLOG-LIST, name: 导入日志查询, objectType: LIST_QUERY, behaviorRef: Compile_SyncImport, sourceObjects: [{ objectRef: AGG-IMPORTLOG-001, alias: l, primary: true }] }

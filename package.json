@@ -37,7 +37,7 @@
     "scripts": {
         "build": "tsc -p tsconfig.json && node scripts/wrap-client.mjs && node scripts/build-ui.mjs",
         "typecheck": "tsc -p tsconfig.json --noEmit",
-        "dev": "pnpm run build && concurrently -n tsc,wrap,ui -c blue,green,yellow \"tsc -p tsconfig.json -w\" \"chokidar dist/client.js -c \\\"node scripts/wrap-client.mjs\\\"\" \"chokidar \\\"src/ui/**/*\\\" -c \\\"node scripts/build-ui.mjs\\\"\"",
+        "dev": "node scripts/dev.mjs",
         "test": "vitest",
         "test:run": "vitest run",
         "test:coverage": "vitest run --coverage"
@@ -56,5 +56,6 @@
     },
     "dependencies": {
         "js-yaml": "^5.4.3"
-    }
+    },
+    "packageManager": "pnpm@10.5.2+sha512.da9dc28cd3ff40d0592188235ab25d3202add8a207afbedc682220e4a0029ffbff4562102b9e6e46b4e3f9e8bd53e6d05de48544b0c57d4b0179e22c76d1199b"
 }

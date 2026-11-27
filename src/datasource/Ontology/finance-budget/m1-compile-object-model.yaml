@@ -1,0 +1,102 @@
+model_type: OBJECT
+version: '2.1'
+domain: 预算编制
+domain_prefix: fin_bud_compile
+aggregates:
+- id: AGG-COMPILE-001
+  name: 预算编制
+  alias: Compile
+  aggregateType: AGGREGATE_ROOT
+  description: 预算编制数据（编制数，进入预算数口径）
+  lifecycle:
+  - 草稿
+  - 生效
+  tags:
+  - 预算编制
+  attributes:
+  - name: compileNo
+    label: 编制编号
+    type: String
+    required: true
+    unique: true
+  - name: modelId
+    label: 预算模型
+    type: AggregateRootRef
+    targetAggregate: AGG-COMPILE-001
+    required: true
+  - name: orgId
+    label: 预算组织
+    type: String
+    required: true
+  - name: budgetYear
+    label: 预算年度
+    type: String
+    required: true
+  - name: budgetPeriod
+    label: 预算期间
+    type: String
+    required: false
+  - name: compileAmount
+    label: 编制金额
+    type: Decimal
+    required: false
+  - name: compileQuantity
+    label: 编制数量
+    type: Decimal
+    required: false
+  - name: compileStatus
+    label: 编制状态
+    type: Enum
+    enumValues:
+    - DRAFT
+    - APPROVED
+    required: true
+    defaultValue: DRAFT
+  invariants:
+  - name: 编制数据唯一
+    expression: UNIQUE(modelId, orgId, budgetYear, budgetPeriod)
+    violationMessage: 该模型组织年度期间已有编制数据
+    enforcedAt: ON_CREATE
+  tableName: compile
+- id: AGG-IMPORTLOG-001
+  name: 导入日志
+  alias: ImportLog
+  aggregateType: AGGREGATE_ROOT
+  description: 预算导入批次日志
+  lifecycle:
+  - 处理中
+  - 完成
+  attributes:
+  - name: batchId
+    label: 批次号
+    type: String
+    required: true
+    unique: true
+  - name: importType
+    label: 导入类型
+    type: Enum
+    enumValues:
+    - MANUAL
+    - SYNC
+    required: true
+  - name: importStatus
+    label: 导入状态
+    type: Enum
+    enumValues:
+    - PROCESSING
+    - SUCCESS
+    - FAILED
+    required: true
+  - name: totalCount
+    label: 总行数
+    type: Integer
+    required: false
+  - name: successCount
+    label: 成功数
+    type: Integer
+    required: false
+  - name: failCount
+    label: 失败数
+    type: Integer
+    required: false
+  tableName: import_log

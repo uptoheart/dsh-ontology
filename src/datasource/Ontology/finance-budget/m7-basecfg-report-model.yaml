@@ -1,0 +1,70 @@
+# M7 查询报表模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §3.2
+model_type: REPORT
+version: "1.0"
+domain: "预算控制基础配置"
+
+query_reports:
+  - id: REP-BUDORG-TREE
+    name: 预算组织树查询
+    alias: budOrgTree
+    objectType: LIST_QUERY
+    description: 树形查询预算组织
+    behaviorRef: BudOrg_Export
+    sourceObjects:
+      - { objectRef: AGG-BUDORG-001, alias: org, primary: true }
+    parameters:
+      - { name: orgCode, label: 组织编码, dataType: String, required: false, allowedOperators: [LIKE], sourceField: org.orgCode }
+      - { name: orgName, label: 组织名称, dataType: String, required: false, allowedOperators: [LIKE], sourceField: org.orgName }
+      - { name: useStatus, label: 使用状态, dataType: Enum, required: false, allowedOperators: [EQ], sourceField: org.useStatus }
+
+  - id: REP-ORGMAP-LIST
+    name: 组织映射查询
+    alias: orgMapList
+    objectType: LIST_QUERY
+    description: 分页查询组织映射
+    behaviorRef: OrgMap_Create
+    sourceObjects:
+      - { objectRef: AGG-ORGMAP-001, alias: m, primary: true }
+      - { objectRef: AGG-BUDDIM-001, alias: d, primary: false }
+    joins:
+      - { joinId: J01, joinType: LEFT, leftSource: m, rightSource: d, conditionExpression: "m.sourceDimId == d.dimCode" }
+    parameters:
+      - { name: orgMappingKeyword, label: 映射名/编码, dataType: String, required: false, allowedOperators: [LIKE], sourceField: m.orgMappingName }
+      - { name: useStatus, label: 使用状态, dataType: Enum, required: false, allowedOperators: [EQ], sourceField: m.useStatus }
+
+  - id: REP-BUDACCT-TREE
+    name: 预算科目树查询
+    alias: budAcctTree
+    objectType: LIST_QUERY
+    description: 树形查询预算科目
+    behaviorRef: BudAcct_Update
+    sourceObjects:
+      - { objectRef: AGG-BUDACCT-001, alias: a, primary: true }
+    parameters:
+      - { name: accountCode, label: 科目编码, dataType: String, required: false, allowedOperators: [LIKE], sourceField: a.accountCode }
+      - { name: accountName, label: 科目名称, dataType: String, required: false, allowedOperators: [LIKE], sourceField: a.accountName }
+
+  - id: REP-DIMVAL-TREE
+    name: 预算维值树查询
+    alias: dimValTree
+    objectType: LIST_QUERY
+    description: 按维度树形查询维值
+    behaviorRef: DimVal_Create
+    sourceObjects:
+      - { objectRef: AGG-DIMVAL-001, alias: v, primary: true }
+    parameters:
+      - { name: dimId, label: 维度, dataType: String, required: true, allowedOperators: [EQ], sourceField: v.dimId }
+      - { name: dimValueName, label: 维值名称, dataType: String, required: false, allowedOperators: [LIKE], sourceField: v.dimValueName }
+
+  - id: REP-DIMMAP-LIST
+    name: 维度映射查询
+    alias: dimMapList
+    objectType: LIST_QUERY
+    description: 分页查询维度映射
+    behaviorRef: DimMap_Create
+    sourceObjects:
+      - { objectRef: AGG-DMMAP-001, alias: m, primary: true }
+    parameters:
+      - { name: dimMappingName, label: 映射名称, dataType: String, required: false, allowedOperators: [LIKE], sourceField: m.dimMappingName }
+      - { name: targetDimId, label: 目标维度, dataType: String, required: false, allowedOperators: [EQ], sourceField: m.targetDimId }

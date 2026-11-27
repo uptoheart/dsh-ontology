@@ -1,0 +1,20 @@
+model_type: UI
+version: "1.0"
+domain: "预算控制规则配置"
+
+application:
+  name: 预算管控系统
+  menus:
+    - menuId: menu-rulecfg
+      name: 规则配置
+      children:
+        - { menuId: menu-budcat, name: 预算类别, screenRef: frmBudCat }
+        - { menuId: menu-budmodel, name: 预算模型, screenRef: frmBudModel }
+        - { menuId: menu-strategy, name: 预算控制策略, screenRef: frmCtrlStrategy }
+        - { menuId: menu-rule, name: 预算控制规则, screenRef: frmCtrlRule }
+
+screens:
+  - { screenId: frmBudCat, name: 预算类别, screenType: SINGLE_TABLE_FORM }
+  - { screenId: frmBudModel, name: 预算模型, screenType: SINGLE_TABLE_FORM }
+  - { screenId: frmCtrlStrategy, name: 预算控制策略, screenType: MASTER_DETAIL_FORM }
+  - { screenId: frmCtrlRule, name: 预算控制规则, screenType: SINGLE_TABLE_FORM }

@@ -1,0 +1,14 @@
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算控制规则配置"
+
+behaviors:
+  - { id: BudCat_Create, name: 新增预算类别, ownerEntity: AGG-BUDCAT-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [编码唯一], requiredPermissions: [PERM-RULECFG-CAT-EDIT] }
+  - { id: BudCat_Update, name: 编辑预算类别, ownerEntity: AGG-BUDCAT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-RULECFG-CAT-EDIT] }
+  - { id: BudCat_Toggle, name: 启停预算类别, ownerEntity: AGG-BUDCAT-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-RULECFG-CAT-EDIT] }
+  - { id: BudModel_Create, name: 新增预算模型, ownerEntity: AGG-BUDMODEL-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [编码唯一, 类别启用], requiredPermissions: [PERM-RULECFG-MODEL-EDIT] }
+  - { id: BudModel_Update, name: 编辑预算模型, ownerEntity: AGG-BUDMODEL-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-RULECFG-MODEL-EDIT] }
+  - { id: CtrlStrategy_Create, name: 新增控制策略, ownerEntity: AGG-CTRLSTRATEGY-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-RULECFG-STRATEGY-EDIT] }
+  - { id: CtrlStrategy_Publish, name: 发布控制策略, ownerEntity: AGG-CTRLSTRATEGY-001, behaviorType: COMMAND, triggerType: USER_ACTION, appliedRules: [RULE-PUBLISH-CONFLICT], postconditions: [策略+规则锁定], requiredPermissions: [PERM-RULECFG-STRATEGY-EDIT] }
+  - { id: CtrlStrategy_Unpublish, name: 取消发布, ownerEntity: AGG-CTRLSTRATEGY-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-RULECFG-STRATEGY-EDIT] }
+  - { id: CtrlRule_Create, name: 新增控制规则, ownerEntity: AGG-CTRLRULE-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [策略未发布], requiredPermissions: [PERM-RULECFG-RULE-EDIT] }

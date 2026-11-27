@@ -1,0 +1,18 @@
+model_type: UI
+version: "1.0"
+domain: "预算编制"
+
+application:
+  name: 预算管控系统
+  menus:
+    - menuId: menu-compile
+      name: 预算编制
+      children:
+        - { menuId: menu-compile-maintain, name: 预算编制管理, screenRef: frmCompile }
+        - { menuId: menu-compile-manual, name: 预算手工导入, screenRef: frmManualImport }
+        - { menuId: menu-compile-sync, name: 预算同步导入, screenRef: frmSyncImport }
+
+screens:
+  - { screenId: frmCompile, name: 预算编制管理, screenType: LIST_QUERY_FORM }
+  - { screenId: frmManualImport, name: 预算手工导入, screenType: IMPORT_FORM }
+  - { screenId: frmSyncImport, name: 预算同步导入, screenType: IMPORT_FORM }

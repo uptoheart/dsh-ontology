@@ -1,0 +1,99 @@
+# M6 流程模型元文件 - m6-flow-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §2.3 + 七模型建模基线 §5
+model_type: FLOW
+version: "1.0"
+domain: "预算控制"
+
+flows:
+  # ══════════════════════════════════════════════════════════
+  # PROC-01 预算执行全流程（COLLABORATION 协同流）
+  # ══════════════════════════════════════════════════════════
+  - id: FLOW-BUDGET-EXEC-001
+    name: 预算执行全流程
+    flowType: COLLABORATION
+    description: 从业务系统提交执行请求到台账落库、成功指针推进的端到端同步协同流程。基础参数校验、配置校验与场景筛选作为 Budget_Execute 行为内部前置步骤，不在此展开为独立活动。
+    businessObjectRefs:
+      - AGG-EXECUTION-REQUEST-001
+      - AGG-CONTROL-OBJECT-MODEL-001
+      - AGG-BUDGET-LEDGER-ENTRY-001
+      - AGG-BILL-STATE-001
+    roleRefs:
+      - ROLE-OPERATOR
+      - ROLE-SYSTEM
+    trigger:
+      triggerType: MANUAL
+    preconditions:
+      - "requestId/formId/billCode/orgCode 非空"
+      - "行数不超过 50"
+    postconditions:
+      - "台账流水已写入且 ledgerStatus=VALID"
+      - "单据状态成功指针已推进（成功时）或拒绝终态已补记（拒绝时）"
+    startActivity: A01
+    endActivities: [A09, A10]
+    activities:
+      - activityId: A01
+        name: 开始
+        activityType: START
+        nextActivities: [A02]
+      - activityId: A02
+        name: 预算执行（校验+场景+匹配+转换+占位）
+        activityType: SYSTEM_TASK
+        behaviorRef: Budget_Execute
+        description: 依次执行基础参数校验→动态配置校验→场景筛选→模型匹配(Model_Match)→字段转换(Field_Convert)→幂等占位(ExecReq_Reserve)。内部子步骤在本 activity 内顺序完成。
+        nextActivities: [A03]
+      - activityId: A03
+        name: 幂等结果判断
+        activityType: GATEWAY
+        branches:
+          - branchName: 已成功同哈希（幂等回放）
+            ruleRef: RULE-IDEMPOTENT-RESOLVE
+            targetActivity: A09
+            isDefault: false
+          - branchName: 新请求或可重试，继续执行
+            conditionExpression: null
+            targetActivity: A04
+            isDefault: true
+      - activityId: A04
+        name: 调用预算引擎扣减
+        activityType: SYSTEM_TASK
+        behaviorRef: Budget_DeductEngine
+        description: 按预算模型分组组装 FormVo，调用外部预算引擎执行扣减并解析结果
+        nextActivities: [A05]
+      - activityId: A05
+        name: 引擎结果判断
+        activityType: GATEWAY
+        branches:
+          - branchName: 全部通过
+            conditionExpression: "engineResult.allPassed == true"
+            targetActivity: A06
+            isDefault: false
+          - branchName: 存在拒绝明细
+            conditionExpression: "engineResult.allPassed == false"
+            targetActivity: A08
+            isDefault: true
+      - activityId: A06
+        name: 台账落库
+        activityType: SYSTEM_TASK
+        behaviorRef: Ledger_Record
+        description: 生成台账流水，写入 occupyAmount/actualAmount 有符号变动、dimensionHash 维度哈希、factId 事实ID
+        nextActivities: [A07]
+      - activityId: A07
+        name: 推进单据成功指针
+        activityType: SYSTEM_TASK
+        behaviorRef: BillState_Advance
+        description: 更新单据 BillState.latestSuccessExecRequestId 为当前执行请求ID
+        nextActivities: [A09]
+      - activityId: A08
+        name: 独立事务补记拒绝终态
+        activityType: SYSTEM_TASK
+        behaviorRef: ExecReq_RecordFailure
+        description: 在独立 REQUIRES_NEW 事务中更新 ExecRequest.requestStatus=REJECT，并同步触发 Ledger_Release 按操作类型的驳回释放动作生成本请求占用的反向释放流水
+        nextActivities: [A10]
+      - activityId: A09
+        name: 成功结束
+        activityType: END
+        nextActivities: []
+      - activityId: A10
+        name: 拒绝结束
+        activityType: END
+        nextActivities: []

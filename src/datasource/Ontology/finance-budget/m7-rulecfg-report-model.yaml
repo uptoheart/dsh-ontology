@@ -1,0 +1,9 @@
+model_type: REPORT
+version: "1.0"
+domain: "预算控制规则配置"
+
+query_reports:
+  - { id: REP-BUDCAT-LIST, name: 预算类别查询, objectType: LIST_QUERY, behaviorRef: BudCat_Create, sourceObjects: [{ objectRef: AGG-BUDCAT-001, alias: c, primary: true }] }
+  - { id: REP-BUDMODEL-LIST, name: 预算模型查询, objectType: LIST_QUERY, behaviorRef: BudModel_Create, sourceObjects: [{ objectRef: AGG-BUDMODEL-001, alias: m, primary: true }] }
+  - { id: REP-STRATEGY-LIST, name: 控制策略查询, objectType: LIST_QUERY, behaviorRef: CtrlStrategy_Create, sourceObjects: [{ objectRef: AGG-CTRLSTRATEGY-001, alias: s, primary: true }] }
+  - { id: REP-RULE-LIST, name: 控制规则查询, objectType: LIST_QUERY, behaviorRef: CtrlRule_Create, sourceObjects: [{ objectRef: AGG-CTRLRULE-001, alias: r, primary: true }] }

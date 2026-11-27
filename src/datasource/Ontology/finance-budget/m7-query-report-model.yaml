@@ -1,0 +1,34 @@
+model_type: REPORT
+version: "1.0"
+domain: "预算查询"
+
+query_reports:
+  - id: REP-EXEC-QUERY
+    name: 预算执行情况查询
+    alias: execQuery
+    objectType: AGGREGATION
+    description: 预算执行情况汇总查询（按维度分组）
+    behaviorRef: Query_ExecSearch
+    sourceObjects:
+      - { objectRef: AGG-EXECUTION-REQUEST-001, alias: r, primary: true }
+      - { objectRef: AGG-BUDGET-LEDGER-ENTRY-001, alias: l, primary: false }
+    joins:
+      - { joinId: J01, joinType: LEFT, leftSource: l, rightSource: r, conditionExpression: "l.execRequestId == r.id" }
+
+  - id: REP-LEDGER-QUERY
+    name: 预算台账查询
+    alias: ledgerQuery
+    objectType: LIST_QUERY
+    description: 台账明细穿透查询
+    behaviorRef: Query_LedgerSearch
+    sourceObjects:
+      - { objectRef: AGG-BUDGET-LEDGER-ENTRY-001, alias: l, primary: true }
+
+  - id: REP-MERGE-RULE
+    name: 预算合并规则查询
+    alias: mergeRule
+    objectType: LIST_QUERY
+    description: 预算合并规则查询
+    behaviorRef: Query_MergeRuleSearch
+    sourceObjects:
+      - { objectRef: AGG-CTRLRULE-001, alias: r, primary: true }

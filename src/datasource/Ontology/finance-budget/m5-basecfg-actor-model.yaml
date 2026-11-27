@@ -1,0 +1,50 @@
+# M5 主体模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §1.6
+model_type: ACTOR
+version: "1.0"
+domain: "预算控制基础配置"
+
+actors:
+  - { actorId: ACTOR-ADMIN, name: 预算管理员, actorType: HUMAN, roles: [ROLE-ADMIN] }
+  - { actorId: ACTOR-AUDITOR, name: 审计员, actorType: HUMAN, roles: [ROLE-AUDITOR] }
+  - { actorId: ACTOR-SYSTEM, name: 系统自动执行主体, actorType: SYSTEM, roles: [ROLE-SYSTEM] }
+
+roles:
+  - roleId: ROLE-ADMIN
+    name: 预算管理员
+    permissions:
+      - PERM-BASECFG-ORG-VIEW
+      - PERM-BASECFG-ORG-EDIT
+      - PERM-BASECFG-ORGMAP-VIEW
+      - PERM-BASECFG-ORGMAP-EDIT
+      - PERM-BASECFG-ACCT-VIEW
+      - PERM-BASECFG-ACCT-EDIT
+      - PERM-BASECFG-ACCTMAP-VIEW
+      - PERM-BASECFG-ACCTMAP-EDIT
+      - PERM-BASECFG-ORGACCT-VIEW
+      - PERM-BASECFG-ORGACCT-EDIT
+      - PERM-BASECFG-DIM-VIEW
+      - PERM-BASECFG-DIM-EDIT
+      - PERM-BASECFG-DIMVAL-VIEW
+      - PERM-BASECFG-DIMVAL-EDIT
+      - PERM-BASECFG-DIMMAP-VIEW
+      - PERM-BASECFG-DIMMAP-EDIT
+      - PERM-BASECFG-DIMVALMAP-VIEW
+      - PERM-BASECFG-DIMVALMAP-EDIT
+
+  - roleId: ROLE-AUDITOR
+    name: 审计员
+    permissions:
+      - PERM-BASECFG-ORG-VIEW
+      - PERM-BASECFG-ORGMAP-VIEW
+      - PERM-BASECFG-ACCT-VIEW
+      - PERM-BASECFG-ACCTMAP-VIEW
+      - PERM-BASECFG-ORGACCT-VIEW
+      - PERM-BASECFG-DIM-VIEW
+      - PERM-BASECFG-DIMVAL-VIEW
+      - PERM-BASECFG-DIMMAP-VIEW
+      - PERM-BASECFG-DIMVALMAP-VIEW
+
+  - roleId: ROLE-SYSTEM
+    name: 系统
+    permissions: []

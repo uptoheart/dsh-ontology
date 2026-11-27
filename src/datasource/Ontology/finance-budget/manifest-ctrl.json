@@ -1,0 +1,17 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算控制",
+  "domain_abbr": "ctrl",
+  "source_requirements": "../prd/预算控制-需求规格说明书-V1.md",
+  "framework": "ontology_modeling_framework_v9.md",
+  "model_files": [
+    "m1-ctrl-object-model.yaml",
+    "m2-ctrl-behavior-model.yaml",
+    "m3-ctrl-rule-model.yaml",
+    "m5-ctrl-actor-model.yaml",
+    "m6-ctrl-flow-model.yaml",
+    "m7-ctrl-report-model.yaml",
+    "mu-ctrl-ui-model.yaml"
+  ]
+}

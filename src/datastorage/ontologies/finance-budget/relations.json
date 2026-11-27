@@ -1,0 +1,2655 @@
+[
+  {
+    "id": "finance-budget:BEHAVIOR:Adjust_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:BEHAVIOR:Adjust_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Adjust_Submit::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:BEHAVIOR:Adjust_Submit",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Adjust_Approve::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:BEHAVIOR:Adjust_Approve",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Adjust_Reject::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:BEHAVIOR:Adjust_Reject",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-ADJUST-STATE::RULE_USED_BY::finance-budget:BEHAVIOR:Adjust_Submit",
+    "from": "finance-budget:RULE:RULE-ADJUST-STATE",
+    "to": "finance-budget:BEHAVIOR:Adjust_Submit",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:ACTOR:ACTOR-ADMIN::HAS_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:ACTOR:ACTOR-ADMIN",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "HAS_ROLE",
+    "label": "拥有角色"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-ADJUST-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-ADJUST-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-ADJUST-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-ADJUST-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "FLOW_ROLE",
+    "label": "涉及角色"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:P01",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ACTIVITY:P01",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P01::ACTIVITY_NEXT::finance-budget:ACTIVITY:P02",
+    "from": "finance-budget:ACTIVITY:P01",
+    "to": "finance-budget:ACTIVITY:P02",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:P02",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ACTIVITY:P02",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P02::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Adjust_Approve",
+    "from": "finance-budget:ACTIVITY:P02",
+    "to": "finance-budget:BEHAVIOR:Adjust_Approve",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P02::ACTIVITY_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:ACTIVITY:P02",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "ACTIVITY_ROLE",
+    "label": "参与角色"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P02::ACTIVITY_NEXT::finance-budget:ACTIVITY:P03",
+    "from": "finance-budget:ACTIVITY:P02",
+    "to": "finance-budget:ACTIVITY:P03",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:P03",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ACTIVITY:P03",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P03::ACTIVITY_NEXT::finance-budget:ACTIVITY:P04",
+    "from": "finance-budget:ACTIVITY:P03",
+    "to": "finance-budget:ACTIVITY:P04",
+    "type": "ACTIVITY_NEXT",
+    "label": "通过"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:P03::ACTIVITY_NEXT::finance-budget:ACTIVITY:P05",
+    "from": "finance-budget:ACTIVITY:P03",
+    "to": "finance-budget:ACTIVITY:P05",
+    "type": "ACTIVITY_NEXT",
+    "label": "退回"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:P04",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ACTIVITY:P04",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:P05",
+    "from": "finance-budget:FLOW:FLOW-ADJUST-APPROVAL-001",
+    "to": "finance-budget:ACTIVITY:P05",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-ADJUST-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Adjust_Create",
+    "from": "finance-budget:REPORT:REP-ADJUST-LIST",
+    "to": "finance-budget:BEHAVIOR:Adjust_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-ADJUST-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "from": "finance-budget:REPORT:REP-ADJUST-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ADJUST-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "a"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-adjust-maintain::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-adjust",
+    "from": "finance-budget:UI_MENU:menu-adjust-maintain",
+    "to": "finance-budget:UI_MENU:menu-adjust",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-adjust-maintain::MENU_SCREEN::finance-budget:UI_SCREEN:frmAdjust",
+    "from": "finance-budget:UI_MENU:menu-adjust-maintain",
+    "to": "finance-budget:UI_SCREEN:frmAdjust",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-execadjust::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-adjust",
+    "from": "finance-budget:UI_MENU:menu-execadjust",
+    "to": "finance-budget:UI_MENU:menu-adjust",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-execadjust::MENU_SCREEN::finance-budget:UI_SCREEN:frmExecAdjust",
+    "from": "finance-budget:UI_MENU:menu-execadjust",
+    "to": "finance-budget:UI_SCREEN:frmExecAdjust",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-ORGMAP-001::组织映射对照值::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:ENTITY:AGG-ORGMAP-001::组织映射对照值",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-ACCTMAP-001::科目映射对照值::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "from": "finance-budget:ENTITY:AGG-ACCTMAP-001::科目映射对照值",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-DMMAP-001::维度映射-维度关系::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:ENTITY:AGG-DMMAP-001::维度映射-维度关系",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-DIMVALMAP-001::维值映射-组织关系::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "from": "finance-budget:ENTITY:AGG-DIMVALMAP-001::维值映射-组织关系",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "REFERENCE",
+    "label": "DEPENDENCY"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "REFERENCE",
+    "label": "REFERENCE"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "REFERENCE",
+    "label": "DEPENDENCY"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "REFERENCE",
+    "label": "上级组织"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-ORGMAP-001::组织映射对照值::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:ENTITY:AGG-ORGMAP-001::组织映射对照值",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "REFERENCE",
+    "label": "目标预算组织"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "REFERENCE",
+    "label": "上级科目"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-ACCTMAP-001::科目映射对照值::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:ENTITY:AGG-ACCTMAP-001::科目映射对照值",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "REFERENCE",
+    "label": "目标预算科目"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "REFERENCE",
+    "label": "预算组织"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "REFERENCE",
+    "label": "预算科目"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "REFERENCE",
+    "label": "目标维度"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-DMMAP-001::维度映射-维度关系::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:ENTITY:AGG-DMMAP-001::维度映射-维度关系",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "REFERENCE",
+    "label": "维度"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "REFERENCE",
+    "label": "维度"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "REFERENCE",
+    "label": "维值"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-DIMVALMAP-001::维值映射-组织关系::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:ENTITY:AGG-DIMVALMAP-001::维值映射-组织关系",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "REFERENCE",
+    "label": "预算组织"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Toggle::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Toggle",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Import::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Import",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudOrg_Export::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:BEHAVIOR:BudOrg_Export",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Update::USES_RULE::finance-budget:RULE:RULE-ORGMAP-EDIT-GUARD",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Update",
+    "to": "finance-budget:RULE:RULE-ORGMAP-EDIT-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Delete::USES_RULE::finance-budget:RULE:RULE-ORGMAP-DELETE-GUARD",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Delete",
+    "to": "finance-budget:RULE:RULE-ORGMAP-DELETE-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Toggle::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Toggle",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMap_Toggle::USES_RULE::finance-budget:RULE:RULE-ORGMAP-DISABLE-GUARD",
+    "from": "finance-budget:BEHAVIOR:OrgMap_Toggle",
+    "to": "finance-budget:RULE:RULE-ORGMAP-DISABLE-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgMapValue_Maintain::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:BEHAVIOR:OrgMapValue_Maintain",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudAcct_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:BEHAVIOR:BudAcct_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudAcct_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:BEHAVIOR:BudAcct_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudAcct_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:BEHAVIOR:BudAcct_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudAcct_Toggle::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:BEHAVIOR:BudAcct_Toggle",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:AcctMap_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "from": "finance-budget:BEHAVIOR:AcctMap_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:AcctMap_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "from": "finance-budget:BEHAVIOR:AcctMap_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:AcctMap_Update::USES_RULE::finance-budget:RULE:RULE-ACCTMAP-EDIT-GUARD",
+    "from": "finance-budget:BEHAVIOR:AcctMap_Update",
+    "to": "finance-budget:RULE:RULE-ACCTMAP-EDIT-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:AcctMap_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "from": "finance-budget:BEHAVIOR:AcctMap_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:AcctMapValue_Maintain::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "from": "finance-budget:BEHAVIOR:AcctMapValue_Maintain",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ACCTMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgAcct_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "from": "finance-budget:BEHAVIOR:OrgAcct_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OrgAcct_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "from": "finance-budget:BEHAVIOR:OrgAcct_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGACCT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudDim_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:BEHAVIOR:BudDim_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudDim_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:BEHAVIOR:BudDim_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudDim_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:BEHAVIOR:BudDim_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimVal_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:BEHAVIOR:DimVal_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimVal_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:BEHAVIOR:DimVal_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimVal_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:BEHAVIOR:DimVal_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimMap_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Create::USES_RULE::finance-budget:RULE:RULE-DIMMAP-VALIDATE",
+    "from": "finance-budget:BEHAVIOR:DimMap_Create",
+    "to": "finance-budget:RULE:RULE-DIMMAP-VALIDATE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimMap_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Update::USES_RULE::finance-budget:RULE:RULE-DIMMAP-EDIT-GUARD",
+    "from": "finance-budget:BEHAVIOR:DimMap_Update",
+    "to": "finance-budget:RULE:RULE-DIMMAP-EDIT-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimMap_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimMap_Delete::USES_RULE::finance-budget:RULE:RULE-DIMMAP-DELETE-GUARD",
+    "from": "finance-budget:BEHAVIOR:DimMap_Delete",
+    "to": "finance-budget:RULE:RULE-DIMMAP-DELETE-GUARD",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Create::USES_RULE::finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Create",
+    "to": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Create::USES_RULE::finance-budget:RULE:RULE-DIMVALMAP-UNIQUE",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Create",
+    "to": "finance-budget:RULE:RULE-DIMVALMAP-UNIQUE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Update::USES_RULE::finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Update",
+    "to": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DimValMap_Delete::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "from": "finance-budget:BEHAVIOR:DimValMap_Delete",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVALMAP-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-ORGMAP-EDIT-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:OrgMap_Update",
+    "from": "finance-budget:RULE:RULE-ORGMAP-EDIT-GUARD",
+    "to": "finance-budget:BEHAVIOR:OrgMap_Update",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-ORGMAP-DELETE-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:OrgMap_Delete",
+    "from": "finance-budget:RULE:RULE-ORGMAP-DELETE-GUARD",
+    "to": "finance-budget:BEHAVIOR:OrgMap_Delete",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-ORGMAP-DISABLE-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:OrgMap_Toggle",
+    "from": "finance-budget:RULE:RULE-ORGMAP-DISABLE-GUARD",
+    "to": "finance-budget:BEHAVIOR:OrgMap_Toggle",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-ACCTMAP-EDIT-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:AcctMap_Update",
+    "from": "finance-budget:RULE:RULE-ACCTMAP-EDIT-GUARD",
+    "to": "finance-budget:BEHAVIOR:AcctMap_Update",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMMAP-VALIDATE::RULE_USED_BY::finance-budget:BEHAVIOR:DimMap_Create",
+    "from": "finance-budget:RULE:RULE-DIMMAP-VALIDATE",
+    "to": "finance-budget:BEHAVIOR:DimMap_Create",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMMAP-EDIT-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:DimMap_Update",
+    "from": "finance-budget:RULE:RULE-DIMMAP-EDIT-GUARD",
+    "to": "finance-budget:BEHAVIOR:DimMap_Update",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMMAP-DELETE-GUARD::RULE_USED_BY::finance-budget:BEHAVIOR:DimMap_Delete",
+    "from": "finance-budget:RULE:RULE-DIMMAP-DELETE-GUARD",
+    "to": "finance-budget:BEHAVIOR:DimMap_Delete",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE::RULE_USED_BY::finance-budget:BEHAVIOR:DimValMap_Create",
+    "from": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "to": "finance-budget:BEHAVIOR:DimValMap_Create",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE::RULE_USED_BY::finance-budget:BEHAVIOR:DimValMap_Update",
+    "from": "finance-budget:RULE:RULE-DIMVALMAP-VALIDATE",
+    "to": "finance-budget:BEHAVIOR:DimValMap_Update",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMVALMAP-UNIQUE::RULE_USED_BY::finance-budget:BEHAVIOR:DimValMap_Create",
+    "from": "finance-budget:RULE:RULE-DIMVALMAP-UNIQUE",
+    "to": "finance-budget:BEHAVIOR:DimValMap_Create",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:ACTOR:ACTOR-AUDITOR::HAS_ROLE::finance-budget:ROLE:ROLE-AUDITOR",
+    "from": "finance-budget:ACTOR:ACTOR-AUDITOR",
+    "to": "finance-budget:ROLE:ROLE-AUDITOR",
+    "type": "HAS_ROLE",
+    "label": "拥有角色"
+  },
+  {
+    "id": "finance-budget:ACTOR:ACTOR-SYSTEM::HAS_ROLE::finance-budget:ROLE:ROLE-SYSTEM",
+    "from": "finance-budget:ACTOR:ACTOR-SYSTEM",
+    "to": "finance-budget:ROLE:ROLE-SYSTEM",
+    "type": "HAS_ROLE",
+    "label": "拥有角色"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORG-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORG-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORG-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORG-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCT-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCT-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCT-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCT-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIM-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIM-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIM-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIM-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORG-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORG-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCT-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCT-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ACCTMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-ORGACCT-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIM-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIM-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVAL-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-BASECFG-DIMVALMAP-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "FLOW_ROLE",
+    "label": "涉及角色"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A01",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A01",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A01::ACTIVITY_NEXT::finance-budget:ACTIVITY:A02",
+    "from": "finance-budget:ACTIVITY:A01",
+    "to": "finance-budget:ACTIVITY:A02",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A02",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A02",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A02::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:BudOrg_Import",
+    "from": "finance-budget:ACTIVITY:A02",
+    "to": "finance-budget:BEHAVIOR:BudOrg_Import",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A02::ACTIVITY_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:ACTIVITY:A02",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "ACTIVITY_ROLE",
+    "label": "参与角色"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A02::ACTIVITY_NEXT::finance-budget:ACTIVITY:A03",
+    "from": "finance-budget:ACTIVITY:A02",
+    "to": "finance-budget:ACTIVITY:A03",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A03",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A03",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A03::ACTIVITY_NEXT::finance-budget:ACTIVITY:A04",
+    "from": "finance-budget:ACTIVITY:A03",
+    "to": "finance-budget:ACTIVITY:A04",
+    "type": "ACTIVITY_NEXT",
+    "label": "校验通过"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A03::ACTIVITY_NEXT::finance-budget:ACTIVITY:A05",
+    "from": "finance-budget:ACTIVITY:A03",
+    "to": "finance-budget:ACTIVITY:A05",
+    "type": "ACTIVITY_NEXT",
+    "label": "校验失败"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A04",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A04",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A04::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:BudOrg_Import",
+    "from": "finance-budget:ACTIVITY:A04",
+    "to": "finance-budget:BEHAVIOR:BudOrg_Import",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A04::ACTIVITY_NEXT::finance-budget:ACTIVITY:A05",
+    "from": "finance-budget:ACTIVITY:A04",
+    "to": "finance-budget:ACTIVITY:A05",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A05",
+    "from": "finance-budget:FLOW:FLOW-BASECFG-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A05",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDORG-TREE::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:BudOrg_Export",
+    "from": "finance-budget:REPORT:REP-BUDORG-TREE",
+    "to": "finance-budget:BEHAVIOR:BudOrg_Export",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDORG-TREE::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "from": "finance-budget:REPORT:REP-BUDORG-TREE",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDORG-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "org"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-ORGMAP-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:OrgMap_Create",
+    "from": "finance-budget:REPORT:REP-ORGMAP-LIST",
+    "to": "finance-budget:BEHAVIOR:OrgMap_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-ORGMAP-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "from": "finance-budget:REPORT:REP-ORGMAP-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-ORGMAP-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "m"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-ORGMAP-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "from": "finance-budget:REPORT:REP-ORGMAP-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDDIM-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "d"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDACCT-TREE::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:BudAcct_Update",
+    "from": "finance-budget:REPORT:REP-BUDACCT-TREE",
+    "to": "finance-budget:BEHAVIOR:BudAcct_Update",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDACCT-TREE::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "from": "finance-budget:REPORT:REP-BUDACCT-TREE",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDACCT-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "a"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-DIMVAL-TREE::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:DimVal_Create",
+    "from": "finance-budget:REPORT:REP-DIMVAL-TREE",
+    "to": "finance-budget:BEHAVIOR:DimVal_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-DIMVAL-TREE::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "from": "finance-budget:REPORT:REP-DIMVAL-TREE",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DIMVAL-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "v"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-DIMMAP-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:DimMap_Create",
+    "from": "finance-budget:REPORT:REP-DIMMAP-LIST",
+    "to": "finance-budget:BEHAVIOR:DimMap_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-DIMMAP-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "from": "finance-budget:REPORT:REP-DIMMAP-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DMMAP-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "m"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budorg::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-budorg",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budorg::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudOrg",
+    "from": "finance-budget:UI_MENU:menu-budorg",
+    "to": "finance-budget:UI_SCREEN:frmBudOrg",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-orgmap::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-orgmap",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-orgmap::MENU_SCREEN::finance-budget:UI_SCREEN:frmOrgMap",
+    "from": "finance-budget:UI_MENU:menu-orgmap",
+    "to": "finance-budget:UI_SCREEN:frmOrgMap",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budacct::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-budacct",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budacct::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudAcct",
+    "from": "finance-budget:UI_MENU:menu-budacct",
+    "to": "finance-budget:UI_SCREEN:frmBudAcct",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-acctmap::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-acctmap",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-acctmap::MENU_SCREEN::finance-budget:UI_SCREEN:frmAcctMap",
+    "from": "finance-budget:UI_MENU:menu-acctmap",
+    "to": "finance-budget:UI_SCREEN:frmAcctMap",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-orgacct::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-orgacct",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-orgacct::MENU_SCREEN::finance-budget:UI_SCREEN:frmOrgAcct",
+    "from": "finance-budget:UI_MENU:menu-orgacct",
+    "to": "finance-budget:UI_SCREEN:frmOrgAcct",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dim::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-basecfg",
+    "from": "finance-budget:UI_MENU:menu-dim",
+    "to": "finance-budget:UI_MENU:menu-basecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-buddim::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-dim",
+    "from": "finance-budget:UI_MENU:menu-buddim",
+    "to": "finance-budget:UI_MENU:menu-dim",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-buddim::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudDim",
+    "from": "finance-budget:UI_MENU:menu-buddim",
+    "to": "finance-budget:UI_SCREEN:frmBudDim",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimval::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-dim",
+    "from": "finance-budget:UI_MENU:menu-dimval",
+    "to": "finance-budget:UI_MENU:menu-dim",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimval::MENU_SCREEN::finance-budget:UI_SCREEN:frmDimVal",
+    "from": "finance-budget:UI_MENU:menu-dimval",
+    "to": "finance-budget:UI_SCREEN:frmDimVal",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimmapp::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-dim",
+    "from": "finance-budget:UI_MENU:menu-dimmapp",
+    "to": "finance-budget:UI_MENU:menu-dim",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimmapp::MENU_SCREEN::finance-budget:UI_SCREEN:frmDimMap",
+    "from": "finance-budget:UI_MENU:menu-dimmapp",
+    "to": "finance-budget:UI_SCREEN:frmDimMap",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimvalmap::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-dim",
+    "from": "finance-budget:UI_MENU:menu-dimvalmap",
+    "to": "finance-budget:UI_MENU:menu-dim",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-dimvalmap::MENU_SCREEN::finance-budget:UI_SCREEN:frmDimValMap",
+    "from": "finance-budget:UI_MENU:menu-dimvalmap",
+    "to": "finance-budget:UI_SCREEN:frmDimValMap",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "type": "REFERENCE",
+    "label": "预算模型"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Compile_Import::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "from": "finance-budget:BEHAVIOR:Compile_Import",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Compile_SyncImport::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "from": "finance-budget:BEHAVIOR:Compile_SyncImport",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-COMPILE-UNIQUE::RULE_USED_BY::finance-budget:BEHAVIOR:Compile_Import",
+    "from": "finance-budget:RULE:RULE-COMPILE-UNIQUE",
+    "to": "finance-budget:BEHAVIOR:Compile_Import",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-COMPILE-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-COMPILE-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-COMPILE-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-COMPILE-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_ROLE::finance-budget:ROLE:ROLE-ADMIN",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:ROLE:ROLE-ADMIN",
+    "type": "FLOW_ROLE",
+    "label": "涉及角色"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A01",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A01",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A02",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A02",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A02::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Compile_Import",
+    "from": "finance-budget:ACTIVITY:A02",
+    "to": "finance-budget:BEHAVIOR:Compile_Import",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A03",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A03",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A03::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Compile_Import",
+    "from": "finance-budget:ACTIVITY:A03",
+    "to": "finance-budget:BEHAVIOR:Compile_Import",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A04",
+    "from": "finance-budget:FLOW:FLOW-COMPILE-IMPORT-001",
+    "to": "finance-budget:ACTIVITY:A04",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-COMPILE-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Compile_Import",
+    "from": "finance-budget:REPORT:REP-COMPILE-LIST",
+    "to": "finance-budget:BEHAVIOR:Compile_Import",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-COMPILE-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "from": "finance-budget:REPORT:REP-COMPILE-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-COMPILE-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "c"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-IMPORTLOG-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Compile_SyncImport",
+    "from": "finance-budget:REPORT:REP-IMPORTLOG-LIST",
+    "to": "finance-budget:BEHAVIOR:Compile_SyncImport",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-IMPORTLOG-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-IMPORTLOG-001",
+    "from": "finance-budget:REPORT:REP-IMPORTLOG-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-IMPORTLOG-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "l"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-maintain::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-compile",
+    "from": "finance-budget:UI_MENU:menu-compile-maintain",
+    "to": "finance-budget:UI_MENU:menu-compile",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-maintain::MENU_SCREEN::finance-budget:UI_SCREEN:frmCompile",
+    "from": "finance-budget:UI_MENU:menu-compile-maintain",
+    "to": "finance-budget:UI_SCREEN:frmCompile",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-manual::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-compile",
+    "from": "finance-budget:UI_MENU:menu-compile-manual",
+    "to": "finance-budget:UI_MENU:menu-compile",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-manual::MENU_SCREEN::finance-budget:UI_SCREEN:frmManualImport",
+    "from": "finance-budget:UI_MENU:menu-compile-manual",
+    "to": "finance-budget:UI_SCREEN:frmManualImport",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-sync::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-compile",
+    "from": "finance-budget:UI_MENU:menu-compile-sync",
+    "to": "finance-budget:UI_MENU:menu-compile",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-compile-sync::MENU_SCREEN::finance-budget:UI_SCREEN:frmSyncImport",
+    "from": "finance-budget:UI_MENU:menu-compile-sync",
+    "to": "finance-budget:UI_SCREEN:frmSyncImport",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-001::控制对象数据对象::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-001::控制对象数据对象",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型来源视图::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型来源视图",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型生效条件::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型生效条件",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::字段转换模板::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::字段转换模板",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-DATA-OBJECT-001::数据对象字段::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "from": "finance-budget:ENTITY:AGG-DATA-OBJECT-001::数据对象字段",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-OPERATION-TYPE-001",
+    "from": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-OPERATION-TYPE-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-SOURCE-VIEW-JOIN-001::连接条件::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "from": "finance-budget:ENTITY:AGG-SOURCE-VIEW-JOIN-001::连接条件",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "type": "REFERENCE",
+    "label": "has joins"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REFERENCE",
+    "label": "produces"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REFERENCE",
+    "label": "causes"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "REFERENCE",
+    "label": "pointsTo"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-001::控制对象数据对象::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-001::控制对象数据对象",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "type": "REFERENCE",
+    "label": "数据对象"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "type": "REFERENCE",
+    "label": "所属控制对象"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型来源视图::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "from": "finance-budget:ENTITY:AGG-CONTROL-OBJECT-MODEL-001::模型来源视图",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "type": "REFERENCE",
+    "label": "主数据对象"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "from": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "type": "REFERENCE",
+    "label": "控制对象"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:ENTITY:AGG-OPERATION-TYPE-001::操作类型适用范围",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "REFERENCE",
+    "label": "控制对象模型"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "REFERENCE",
+    "label": "产生本流水的执行请求"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "REFERENCE",
+    "label": "所属模型"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "type": "REFERENCE",
+    "label": "右侧数据对象"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-SOURCE-VIEW-JOIN-001::连接条件::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "from": "finance-budget:ENTITY:AGG-SOURCE-VIEW-JOIN-001::连接条件",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-SOURCE-VIEW-JOIN-001",
+    "type": "REFERENCE",
+    "label": "所属连接（兼容列）"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlObj_SaveAsDraft::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "from": "finance-budget:BEHAVIOR:CtrlObj_SaveAsDraft",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlObj_Toggle::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "from": "finance-budget:BEHAVIOR:CtrlObj_Toggle",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlModel_SaveConfig::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:BEHAVIOR:CtrlModel_SaveConfig",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Budget_Execute::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:Budget_Execute",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Budget_Execute::USES_RULE::finance-budget:RULE:RULE-IDEMPOTENT-RESOLVE",
+    "from": "finance-budget:BEHAVIOR:Budget_Execute",
+    "to": "finance-budget:RULE:RULE-IDEMPOTENT-RESOLVE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Budget_Execute::USES_RULE::finance-budget:RULE:RULE-CANONICAL-HASH",
+    "from": "finance-budget:BEHAVIOR:Budget_Execute",
+    "to": "finance-budget:RULE:RULE-CANONICAL-HASH",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Budget_Execute::TRIGGERS_BEHAVIOR::finance-budget:BEHAVIOR:BillState_Advance",
+    "from": "finance-budget:BEHAVIOR:Budget_Execute",
+    "to": "finance-budget:BEHAVIOR:BillState_Advance",
+    "type": "TRIGGERS_BEHAVIOR",
+    "label": "执行成功后同步推进单据最新成功指针"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_Reserve::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:ExecReq_Reserve",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_Reserve::USES_RULE::finance-budget:RULE:RULE-CANONICAL-HASH",
+    "from": "finance-budget:BEHAVIOR:ExecReq_Reserve",
+    "to": "finance-budget:RULE:RULE-CANONICAL-HASH",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Model_Match::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:BEHAVIOR:Model_Match",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Model_Match::USES_RULE::finance-budget:RULE:RULE-EFFECT-CONDITION-MATCH",
+    "from": "finance-budget:BEHAVIOR:Model_Match",
+    "to": "finance-budget:RULE:RULE-EFFECT-CONDITION-MATCH",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Field_Convert::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:BEHAVIOR:Field_Convert",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Record::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:BEHAVIOR:Ledger_Record",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Record::USES_RULE::finance-budget:RULE:RULE-DIMENSION-HASH",
+    "from": "finance-budget:BEHAVIOR:Ledger_Record",
+    "to": "finance-budget:RULE:RULE-DIMENSION-HASH",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BillState_Advance::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001",
+    "from": "finance-budget:BEHAVIOR:BillState_Advance",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_RecordFailure::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:ExecReq_RecordFailure",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_RecordFailure::TRIGGERS_BEHAVIOR::finance-budget:BEHAVIOR:Ledger_Release",
+    "from": "finance-budget:BEHAVIOR:ExecReq_RecordFailure",
+    "to": "finance-budget:BEHAVIOR:Ledger_Release",
+    "type": "TRIGGERS_BEHAVIOR",
+    "label": "拒绝终态落定后同步释放本请求产生的占用流水"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Release::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:BEHAVIOR:Ledger_Release",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Release::USES_RULE::finance-budget:RULE:RULE-DIMENSION-HASH",
+    "from": "finance-budget:BEHAVIOR:Ledger_Release",
+    "to": "finance-budget:RULE:RULE-DIMENSION-HASH",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Budget_DeductEngine::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:Budget_DeductEngine",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Search::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:BEHAVIOR:Ledger_Search",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Search::USES_RULE::finance-budget:RULE:RULE-LEDGER-BALANCE",
+    "from": "finance-budget:BEHAVIOR:Ledger_Search",
+    "to": "finance-budget:RULE:RULE-LEDGER-BALANCE",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_Search::REPORT_BEHAVIOR::finance-budget:REPORT:REP-LEDGER-BALANCE",
+    "from": "finance-budget:BEHAVIOR:Ledger_Search",
+    "to": "finance-budget:REPORT:REP-LEDGER-BALANCE",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_DrillDown::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:BEHAVIOR:Ledger_DrillDown",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Ledger_DrillDown::REPORT_BEHAVIOR::finance-budget:REPORT:REP-LEDGER-DRILL",
+    "from": "finance-budget:BEHAVIOR:Ledger_DrillDown",
+    "to": "finance-budget:REPORT:REP-LEDGER-DRILL",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_Search::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:ExecReq_Search",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:ExecReq_Search::REPORT_BEHAVIOR::finance-budget:REPORT:REP-EXEC-REQUEST",
+    "from": "finance-budget:BEHAVIOR:ExecReq_Search",
+    "to": "finance-budget:REPORT:REP-EXEC-REQUEST",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:OpType_Maintain::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-OPERATION-TYPE-001",
+    "from": "finance-budget:BEHAVIOR:OpType_Maintain",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-OPERATION-TYPE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:DataObj_Maintain::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "from": "finance-budget:BEHAVIOR:DataObj_Maintain",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-DATA-OBJECT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-IDEMPOTENT-RESOLVE::RULE_USED_BY::finance-budget:BEHAVIOR:Budget_Execute",
+    "from": "finance-budget:RULE:RULE-IDEMPOTENT-RESOLVE",
+    "to": "finance-budget:BEHAVIOR:Budget_Execute",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-EFFECT-CONDITION-MATCH::RULE_USED_BY::finance-budget:BEHAVIOR:Model_Match",
+    "from": "finance-budget:RULE:RULE-EFFECT-CONDITION-MATCH",
+    "to": "finance-budget:BEHAVIOR:Model_Match",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-LEDGER-BALANCE::RULE_USED_BY::finance-budget:BEHAVIOR:Ledger_Search",
+    "from": "finance-budget:RULE:RULE-LEDGER-BALANCE",
+    "to": "finance-budget:BEHAVIOR:Ledger_Search",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-DIMENSION-HASH::RULE_USED_BY::finance-budget:BEHAVIOR:Ledger_Record",
+    "from": "finance-budget:RULE:RULE-DIMENSION-HASH",
+    "to": "finance-budget:BEHAVIOR:Ledger_Record",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-CANONICAL-HASH::RULE_USED_BY::finance-budget:BEHAVIOR:ExecReq_Reserve",
+    "from": "finance-budget:RULE:RULE-CANONICAL-HASH",
+    "to": "finance-budget:BEHAVIOR:ExecReq_Reserve",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-CANONICAL-HASH::RULE_USED_BY::finance-budget:BEHAVIOR:Budget_Execute",
+    "from": "finance-budget:RULE:RULE-CANONICAL-HASH",
+    "to": "finance-budget:BEHAVIOR:Budget_Execute",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:ACTOR:ACTOR-OPERATOR::HAS_ROLE::finance-budget:ROLE:ROLE-OPERATOR",
+    "from": "finance-budget:ACTOR:ACTOR-OPERATOR",
+    "to": "finance-budget:ROLE:ROLE-OPERATOR",
+    "type": "HAS_ROLE",
+    "label": "拥有角色"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-CONTROL-OBJECT-CREATE",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-CONTROL-OBJECT-CREATE",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-CONTROL-OBJECT-TOGGLE",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-CONTROL-OBJECT-TOGGLE",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-CONTROL-MODEL-CONFIG",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-CONTROL-MODEL-CONFIG",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-EXEC-REQUEST-QUERY",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-EXEC-REQUEST-QUERY",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-OPERATOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-BUDGET-EXECUTE",
+    "from": "finance-budget:ROLE:ROLE-OPERATOR",
+    "to": "finance-budget:PERMISSION:PERM-BUDGET-EXECUTE",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-OPERATOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "from": "finance-budget:ROLE:ROLE-OPERATOR",
+    "to": "finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-LEDGER-QUERY",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-EXEC-REQUEST-QUERY",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-EXEC-REQUEST-QUERY",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-SYSTEM::HAS_PERMISSION::finance-budget:PERMISSION:PERM-SYSTEM-INTERNAL",
+    "from": "finance-budget:ROLE:ROLE-SYSTEM",
+    "to": "finance-budget:PERMISSION:PERM-SYSTEM-INTERNAL",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CONTROL-OBJECT-MODEL-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_BUSINESS_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BILL-STATE-001",
+    "type": "FLOW_BUSINESS_OBJECT",
+    "label": "操作对象"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_ROLE::finance-budget:ROLE:ROLE-OPERATOR",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ROLE:ROLE-OPERATOR",
+    "type": "FLOW_ROLE",
+    "label": "涉及角色"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_ROLE::finance-budget:ROLE:ROLE-SYSTEM",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ROLE:ROLE-SYSTEM",
+    "type": "FLOW_ROLE",
+    "label": "涉及角色"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A01",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A01",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A02",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A02",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A02::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Budget_Execute",
+    "from": "finance-budget:ACTIVITY:A02",
+    "to": "finance-budget:BEHAVIOR:Budget_Execute",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A03",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A03",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A03::ACTIVITY_NEXT::finance-budget:ACTIVITY:A09",
+    "from": "finance-budget:ACTIVITY:A03",
+    "to": "finance-budget:ACTIVITY:A09",
+    "type": "ACTIVITY_NEXT",
+    "label": "已成功同哈希（幂等回放）"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A04",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A04",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A04::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Budget_DeductEngine",
+    "from": "finance-budget:ACTIVITY:A04",
+    "to": "finance-budget:BEHAVIOR:Budget_DeductEngine",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A05",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A05",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A05::ACTIVITY_NEXT::finance-budget:ACTIVITY:A06",
+    "from": "finance-budget:ACTIVITY:A05",
+    "to": "finance-budget:ACTIVITY:A06",
+    "type": "ACTIVITY_NEXT",
+    "label": "全部通过"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A05::ACTIVITY_NEXT::finance-budget:ACTIVITY:A08",
+    "from": "finance-budget:ACTIVITY:A05",
+    "to": "finance-budget:ACTIVITY:A08",
+    "type": "ACTIVITY_NEXT",
+    "label": "存在拒绝明细"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A06",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A06",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A06::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:Ledger_Record",
+    "from": "finance-budget:ACTIVITY:A06",
+    "to": "finance-budget:BEHAVIOR:Ledger_Record",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A06::ACTIVITY_NEXT::finance-budget:ACTIVITY:A07",
+    "from": "finance-budget:ACTIVITY:A06",
+    "to": "finance-budget:ACTIVITY:A07",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A07",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A07",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A07::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:BillState_Advance",
+    "from": "finance-budget:ACTIVITY:A07",
+    "to": "finance-budget:BEHAVIOR:BillState_Advance",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A07::ACTIVITY_NEXT::finance-budget:ACTIVITY:A09",
+    "from": "finance-budget:ACTIVITY:A07",
+    "to": "finance-budget:ACTIVITY:A09",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A08",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A08",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A08::ACTIVITY_CALLS_BEHAVIOR::finance-budget:BEHAVIOR:ExecReq_RecordFailure",
+    "from": "finance-budget:ACTIVITY:A08",
+    "to": "finance-budget:BEHAVIOR:ExecReq_RecordFailure",
+    "type": "ACTIVITY_CALLS_BEHAVIOR",
+    "label": "执行行为"
+  },
+  {
+    "id": "finance-budget:ACTIVITY:A08::ACTIVITY_NEXT::finance-budget:ACTIVITY:A10",
+    "from": "finance-budget:ACTIVITY:A08",
+    "to": "finance-budget:ACTIVITY:A10",
+    "type": "ACTIVITY_NEXT",
+    "label": "下一步"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A09",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A09",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001::FLOW_CONTAINS_ACTIVITY::finance-budget:ACTIVITY:A10",
+    "from": "finance-budget:FLOW:FLOW-BUDGET-EXEC-001",
+    "to": "finance-budget:ACTIVITY:A10",
+    "type": "FLOW_CONTAINS_ACTIVITY",
+    "label": "包含活动"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-BALANCE::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Ledger_Search",
+    "from": "finance-budget:REPORT:REP-LEDGER-BALANCE",
+    "to": "finance-budget:BEHAVIOR:Ledger_Search",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-BALANCE::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:REPORT:REP-LEDGER-BALANCE",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "ledger"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-DRILL::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Ledger_DrillDown",
+    "from": "finance-budget:REPORT:REP-LEDGER-DRILL",
+    "to": "finance-budget:BEHAVIOR:Ledger_DrillDown",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-DRILL::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:REPORT:REP-LEDGER-DRILL",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "ledger"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-DRILL::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:REPORT:REP-LEDGER-DRILL",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "execReq"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-EXEC-REQUEST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:ExecReq_Search",
+    "from": "finance-budget:REPORT:REP-EXEC-REQUEST",
+    "to": "finance-budget:BEHAVIOR:ExecReq_Search",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-EXEC-REQUEST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:REPORT:REP-EXEC-REQUEST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "execReq"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-control-object::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-control-config",
+    "from": "finance-budget:UI_MENU:menu-control-object",
+    "to": "finance-budget:UI_MENU:menu-control-config",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-control-object::MENU_SCREEN::finance-budget:UI_SCREEN:frmControlObjectMaintain",
+    "from": "finance-budget:UI_MENU:menu-control-object",
+    "to": "finance-budget:UI_SCREEN:frmControlObjectMaintain",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-control-model::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-control-config",
+    "from": "finance-budget:UI_MENU:menu-control-model",
+    "to": "finance-budget:UI_MENU:menu-control-config",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-control-model::MENU_SCREEN::finance-budget:UI_SCREEN:frmControlObjectModelMaintain",
+    "from": "finance-budget:UI_MENU:menu-control-model",
+    "to": "finance-budget:UI_SCREEN:frmControlObjectModelMaintain",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-operation-type::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-control-config",
+    "from": "finance-budget:UI_MENU:menu-operation-type",
+    "to": "finance-budget:UI_MENU:menu-control-config",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-operation-type::MENU_SCREEN::finance-budget:UI_SCREEN:frmOperationTypeMaintain",
+    "from": "finance-budget:UI_MENU:menu-operation-type",
+    "to": "finance-budget:UI_SCREEN:frmOperationTypeMaintain",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-data-object::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-control-config",
+    "from": "finance-budget:UI_MENU:menu-data-object",
+    "to": "finance-budget:UI_MENU:menu-control-config",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-data-object::MENU_SCREEN::finance-budget:UI_SCREEN:frmDataObjectMaintain",
+    "from": "finance-budget:UI_MENU:menu-data-object",
+    "to": "finance-budget:UI_SCREEN:frmDataObjectMaintain",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budget-exec-init::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-budget-exec",
+    "from": "finance-budget:UI_MENU:menu-budget-exec-init",
+    "to": "finance-budget:UI_MENU:menu-budget-exec",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budget-exec-init::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudgetExecute",
+    "from": "finance-budget:UI_MENU:menu-budget-exec-init",
+    "to": "finance-budget:UI_SCREEN:frmBudgetExecute",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-exec-request::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-budget-exec",
+    "from": "finance-budget:UI_MENU:menu-exec-request",
+    "to": "finance-budget:UI_MENU:menu-budget-exec",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-exec-request::MENU_SCREEN::finance-budget:UI_SCREEN:frmExecRequestQuery",
+    "from": "finance-budget:UI_MENU:menu-exec-request",
+    "to": "finance-budget:UI_SCREEN:frmExecRequestQuery",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-balance::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-ledger",
+    "from": "finance-budget:UI_MENU:menu-ledger-balance",
+    "to": "finance-budget:UI_MENU:menu-ledger",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-balance::MENU_SCREEN::finance-budget:UI_SCREEN:frmLedgerBalance",
+    "from": "finance-budget:UI_MENU:menu-ledger-balance",
+    "to": "finance-budget:UI_SCREEN:frmLedgerBalance",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-drill::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-ledger",
+    "from": "finance-budget:UI_MENU:menu-ledger-drill",
+    "to": "finance-budget:UI_MENU:menu-ledger",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-drill::MENU_SCREEN::finance-budget:UI_SCREEN:frmLedgerDrill",
+    "from": "finance-budget:UI_MENU:menu-ledger-drill",
+    "to": "finance-budget:UI_SCREEN:frmLedgerDrill",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_ExecSearch::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:BEHAVIOR:Query_ExecSearch",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_ExecSearch::REPORT_BEHAVIOR::finance-budget:REPORT:REP-EXEC-QUERY",
+    "from": "finance-budget:BEHAVIOR:Query_ExecSearch",
+    "to": "finance-budget:REPORT:REP-EXEC-QUERY",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_LedgerSearch::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:BEHAVIOR:Query_LedgerSearch",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_LedgerSearch::REPORT_BEHAVIOR::finance-budget:REPORT:REP-LEDGER-QUERY",
+    "from": "finance-budget:BEHAVIOR:Query_LedgerSearch",
+    "to": "finance-budget:REPORT:REP-LEDGER-QUERY",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_MergeRuleSearch::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "from": "finance-budget:BEHAVIOR:Query_MergeRuleSearch",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:Query_MergeRuleSearch::REPORT_BEHAVIOR::finance-budget:REPORT:REP-MERGE-RULE",
+    "from": "finance-budget:BEHAVIOR:Query_MergeRuleSearch",
+    "to": "finance-budget:REPORT:REP-MERGE-RULE",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应查询"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-OPERATOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-QUERY-EXEC-VIEW",
+    "from": "finance-budget:ROLE:ROLE-OPERATOR",
+    "to": "finance-budget:PERMISSION:PERM-QUERY-EXEC-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-OPERATOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-QUERY-LEDGER-VIEW",
+    "from": "finance-budget:ROLE:ROLE-OPERATOR",
+    "to": "finance-budget:PERMISSION:PERM-QUERY-LEDGER-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-QUERY-EXEC-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-QUERY-EXEC-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-QUERY-LEDGER-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-QUERY-LEDGER-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-AUDITOR::HAS_PERMISSION::finance-budget:PERMISSION:PERM-QUERY-MERGE-VIEW",
+    "from": "finance-budget:ROLE:ROLE-AUDITOR",
+    "to": "finance-budget:PERMISSION:PERM-QUERY-MERGE-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-EXEC-QUERY::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Query_ExecSearch",
+    "from": "finance-budget:REPORT:REP-EXEC-QUERY",
+    "to": "finance-budget:BEHAVIOR:Query_ExecSearch",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-EXEC-QUERY::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "from": "finance-budget:REPORT:REP-EXEC-QUERY",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-EXECUTION-REQUEST-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "r"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-EXEC-QUERY::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:REPORT:REP-EXEC-QUERY",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "l"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-QUERY::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Query_LedgerSearch",
+    "from": "finance-budget:REPORT:REP-LEDGER-QUERY",
+    "to": "finance-budget:BEHAVIOR:Query_LedgerSearch",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-LEDGER-QUERY::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "from": "finance-budget:REPORT:REP-LEDGER-QUERY",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDGET-LEDGER-ENTRY-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "l"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-MERGE-RULE::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:Query_MergeRuleSearch",
+    "from": "finance-budget:REPORT:REP-MERGE-RULE",
+    "to": "finance-budget:BEHAVIOR:Query_MergeRuleSearch",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-MERGE-RULE::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "from": "finance-budget:REPORT:REP-MERGE-RULE",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "r"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-merge-rule::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-query",
+    "from": "finance-budget:UI_MENU:menu-merge-rule",
+    "to": "finance-budget:UI_MENU:menu-query",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-merge-rule::MENU_SCREEN::finance-budget:UI_SCREEN:frmMergeRuleQuery",
+    "from": "finance-budget:UI_MENU:menu-merge-rule",
+    "to": "finance-budget:UI_SCREEN:frmMergeRuleQuery",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-exec-query::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-query",
+    "from": "finance-budget:UI_MENU:menu-exec-query",
+    "to": "finance-budget:UI_MENU:menu-query",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-exec-query::MENU_SCREEN::finance-budget:UI_SCREEN:frmExecQuery",
+    "from": "finance-budget:UI_MENU:menu-exec-query",
+    "to": "finance-budget:UI_SCREEN:frmExecQuery",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-query::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-query",
+    "from": "finance-budget:UI_MENU:menu-ledger-query",
+    "to": "finance-budget:UI_MENU:menu-query",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-ledger-query::MENU_SCREEN::finance-budget:UI_SCREEN:frmLedgerQuery",
+    "from": "finance-budget:UI_MENU:menu-ledger-query",
+    "to": "finance-budget:UI_SCREEN:frmLedgerQuery",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:ENTITY:AGG-BUDMODEL-001::模型维度关系::AGGREGATE_OWN_ENTITY::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:ENTITY:AGG-BUDMODEL-001::模型维度关系",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "AGGREGATE_OWN_ENTITY",
+    "label": "属于"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "REFERENCE",
+    "label": "REFERENCE"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "REFERENCE",
+    "label": "REFERENCE"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "type": "REFERENCE",
+    "label": "REFERENCE"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "type": "REFERENCE",
+    "label": "所属预算类别"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "REFERENCE",
+    "label": "适用预算模型"
+  },
+  {
+    "id": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001::REFERENCE::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "REFERENCE",
+    "label": "所属控制策略"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudCat_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "from": "finance-budget:BEHAVIOR:BudCat_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudCat_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "from": "finance-budget:BEHAVIOR:BudCat_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudCat_Toggle::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "from": "finance-budget:BEHAVIOR:BudCat_Toggle",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudModel_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:BEHAVIOR:BudModel_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:BudModel_Update::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:BEHAVIOR:BudModel_Update",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlStrategy_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:BEHAVIOR:CtrlStrategy_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlStrategy_Publish::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:BEHAVIOR:CtrlStrategy_Publish",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlStrategy_Publish::USES_RULE::finance-budget:RULE:RULE-PUBLISH-CONFLICT",
+    "from": "finance-budget:BEHAVIOR:CtrlStrategy_Publish",
+    "to": "finance-budget:RULE:RULE-PUBLISH-CONFLICT",
+    "type": "USES_RULE",
+    "label": "使用"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlStrategy_Unpublish::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:BEHAVIOR:CtrlStrategy_Unpublish",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:BEHAVIOR:CtrlRule_Create::OWNED_BY::finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "from": "finance-budget:BEHAVIOR:CtrlRule_Create",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "type": "OWNED_BY",
+    "label": "归属"
+  },
+  {
+    "id": "finance-budget:RULE:RULE-PUBLISH-CONFLICT::RULE_USED_BY::finance-budget:BEHAVIOR:CtrlStrategy_Publish",
+    "from": "finance-budget:RULE:RULE-PUBLISH-CONFLICT",
+    "to": "finance-budget:BEHAVIOR:CtrlStrategy_Publish",
+    "type": "RULE_USED_BY",
+    "label": "被使用"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-CAT-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-CAT-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-CAT-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-CAT-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-MODEL-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-MODEL-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-MODEL-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-MODEL-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-STRATEGY-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-STRATEGY-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-STRATEGY-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-STRATEGY-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-RULE-VIEW",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-RULE-VIEW",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:ROLE:ROLE-ADMIN::HAS_PERMISSION::finance-budget:PERMISSION:PERM-RULECFG-RULE-EDIT",
+    "from": "finance-budget:ROLE:ROLE-ADMIN",
+    "to": "finance-budget:PERMISSION:PERM-RULECFG-RULE-EDIT",
+    "type": "HAS_PERMISSION",
+    "label": "拥有权限"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDCAT-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:BudCat_Create",
+    "from": "finance-budget:REPORT:REP-BUDCAT-LIST",
+    "to": "finance-budget:BEHAVIOR:BudCat_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDCAT-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "from": "finance-budget:REPORT:REP-BUDCAT-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDCAT-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "c"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDMODEL-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:BudModel_Create",
+    "from": "finance-budget:REPORT:REP-BUDMODEL-LIST",
+    "to": "finance-budget:BEHAVIOR:BudModel_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-BUDMODEL-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "from": "finance-budget:REPORT:REP-BUDMODEL-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-BUDMODEL-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "m"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-STRATEGY-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:CtrlStrategy_Create",
+    "from": "finance-budget:REPORT:REP-STRATEGY-LIST",
+    "to": "finance-budget:BEHAVIOR:CtrlStrategy_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-STRATEGY-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "from": "finance-budget:REPORT:REP-STRATEGY-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLSTRATEGY-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "s"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-RULE-LIST::REPORT_BEHAVIOR::finance-budget:BEHAVIOR:CtrlRule_Create",
+    "from": "finance-budget:REPORT:REP-RULE-LIST",
+    "to": "finance-budget:BEHAVIOR:CtrlRule_Create",
+    "type": "REPORT_BEHAVIOR",
+    "label": "对应行为"
+  },
+  {
+    "id": "finance-budget:REPORT:REP-RULE-LIST::REPORT_SOURCE_OBJECT::finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "from": "finance-budget:REPORT:REP-RULE-LIST",
+    "to": "finance-budget:AGGREGATE_ROOT:AGG-CTRLRULE-001",
+    "type": "REPORT_SOURCE_OBJECT",
+    "label": "r"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budcat::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-rulecfg",
+    "from": "finance-budget:UI_MENU:menu-budcat",
+    "to": "finance-budget:UI_MENU:menu-rulecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budcat::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudCat",
+    "from": "finance-budget:UI_MENU:menu-budcat",
+    "to": "finance-budget:UI_SCREEN:frmBudCat",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budmodel::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-rulecfg",
+    "from": "finance-budget:UI_MENU:menu-budmodel",
+    "to": "finance-budget:UI_MENU:menu-rulecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-budmodel::MENU_SCREEN::finance-budget:UI_SCREEN:frmBudModel",
+    "from": "finance-budget:UI_MENU:menu-budmodel",
+    "to": "finance-budget:UI_SCREEN:frmBudModel",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-strategy::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-rulecfg",
+    "from": "finance-budget:UI_MENU:menu-strategy",
+    "to": "finance-budget:UI_MENU:menu-rulecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-strategy::MENU_SCREEN::finance-budget:UI_SCREEN:frmCtrlStrategy",
+    "from": "finance-budget:UI_MENU:menu-strategy",
+    "to": "finance-budget:UI_SCREEN:frmCtrlStrategy",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-rule::MENU_CONTAINS_MENU::finance-budget:UI_MENU:menu-rulecfg",
+    "from": "finance-budget:UI_MENU:menu-rule",
+    "to": "finance-budget:UI_MENU:menu-rulecfg",
+    "type": "MENU_CONTAINS_MENU",
+    "label": "子菜单"
+  },
+  {
+    "id": "finance-budget:UI_MENU:menu-rule::MENU_SCREEN::finance-budget:UI_SCREEN:frmCtrlRule",
+    "from": "finance-budget:UI_MENU:menu-rule",
+    "to": "finance-budget:UI_SCREEN:frmCtrlRule",
+    "type": "MENU_SCREEN",
+    "label": "对应页面"
+  }
+]

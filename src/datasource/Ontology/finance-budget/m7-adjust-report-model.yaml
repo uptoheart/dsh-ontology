@@ -1,0 +1,6 @@
+model_type: REPORT
+version: "1.0"
+domain: "预算调整"
+
+query_reports:
+  - { id: REP-ADJUST-LIST, name: 预算调整单查询, objectType: LIST_QUERY, behaviorRef: Adjust_Create, sourceObjects: [{ objectRef: AGG-ADJUST-001, alias: a, primary: true }] }

@@ -1,0 +1,57 @@
+# M5 主体模型元文件 - m5-actor-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §1.6 + 七模型建模基线 §4
+model_type: ACTOR
+version: "1.0"
+domain: "预算控制"
+
+actors:
+  - actorId: ACTOR-ADMIN
+    name: 预算管理员
+    actorType: HUMAN
+    roles:
+      - ROLE-ADMIN
+
+  - actorId: ACTOR-OPERATOR
+    name: 业务操作员
+    actorType: HUMAN
+    roles:
+      - ROLE-OPERATOR
+
+  - actorId: ACTOR-AUDITOR
+    name: 审计员
+    actorType: HUMAN
+    roles:
+      - ROLE-AUDITOR
+
+  - actorId: ACTOR-SYSTEM
+    name: 系统自动执行主体
+    actorType: SYSTEM
+    roles:
+      - ROLE-SYSTEM
+
+roles:
+  - roleId: ROLE-ADMIN
+    name: 预算管理员
+    permissions:
+      - PERM-CONTROL-OBJECT-CREATE
+      - PERM-CONTROL-OBJECT-TOGGLE
+      - PERM-CONTROL-MODEL-CONFIG
+      - PERM-LEDGER-QUERY
+      - PERM-EXEC-REQUEST-QUERY
+
+  - roleId: ROLE-OPERATOR
+    name: 业务操作员
+    permissions:
+      - PERM-BUDGET-EXECUTE
+      - PERM-LEDGER-QUERY
+
+  - roleId: ROLE-AUDITOR
+    name: 审计员
+    permissions:
+      - PERM-LEDGER-QUERY
+      - PERM-EXEC-REQUEST-QUERY
+
+  - roleId: ROLE-SYSTEM
+    name: 系统自动执行
+    permissions:
+      - PERM-SYSTEM-INTERNAL

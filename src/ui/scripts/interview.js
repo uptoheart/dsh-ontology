@@ -261,7 +261,7 @@ function renderIvProjectLine() {
       → <span class="mono">ACTIVITY_OPERATES_OBJECT</span>（derivedFrom: <span class="mono">${esc(src)}</span>）`;
   } else if (!state.currentSuiteId) {
     el.className = 'iv-project';
-    el.textContent = '📥 未分配桶模式：记录先存入桶中，认领进套件并绑定实体后才会投影参与关系。';
+    el.textContent = '📥 未选择套件：记录先存入临时区，建套件后可认领并绑定实体。';
   } else {
     el.className = 'iv-project';
     el.textContent = '勾选 ② 并选择对象与操作后，保存即自动投影为参与关系（读取时推导，重导入不丢失）。';
@@ -294,7 +294,7 @@ $('#ivSave') && $('#ivSave').addEventListener('click', async () => {
     renderIvRightList();
     ivLoadEvidence(true);
     const proj = saved.answers.hasObject?.value && saved.answers.hasObject.entityId && saved.answers.hasObject.op;
-    toast(proj ? '已保存，参与关系已自动投影' : (state.currentSuiteId ? '已保存访谈记录' : '已保存到未分配桶（建套件后可认领）'), 'ok');
+    toast(proj ? '已保存，参与关系已自动投影' : (state.currentSuiteId ? '已保存访谈记录' : '已保存到临时区（建套件后可认领）'), 'ok');
   } catch (err) {
     toast('保存失败：' + err.message, 'err');
   } finally { btn.disabled = false; }
@@ -406,13 +406,13 @@ function renderIvRightList() {
   if (!list.length && !ua.length) {
     const hint = state.currentSuiteId
       ? '暂无访谈记录<br>从左侧选择 L3/L4 节点开始四问'
-      : '未分配桶为空<br>从左侧选择 L3/L4 节点开始四问，记录将存入桶中';
+      : '临时区为空<br>从左侧选择 L3/L4 节点开始四问，记录将存入临时区';
     box.innerHTML = `<div class="empty-hint" style="height:160px"><div><div class="big">🎤</div>${hint}</div></div>`;
     return;
   }
   let html = list.map(r => ivItemHtml(r, false)).join('');
   if (ua.length) {
-    html += `<div class="iv-ua-sep"><span>📥 未分配桶 · ${ua.length} 条（进场期记录）</span>
+    html += `<div class="iv-ua-sep"><span>📥 临时区 · ${ua.length} 条（进场期记录）</span>
       <button class="btn" id="ivClaimAll" title="把桶内全部记录认领进当前套件">全部认领</button></div>`
       + ua.map(r => ivItemHtml(r, true)).join('');
   }

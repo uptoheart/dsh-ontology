@@ -495,7 +495,7 @@ function makePanelIcon(): ReactFC {
     if (!React) return null
     return React.createElement(
       'span',
-      { className: 'dsh-ont-pglyph' },
+      { className: 'dsh-ont-pglyph', 'data-dsh-plugin': PLUGIN_ID },
       React.createElement(
         'svg',
         { width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
@@ -549,8 +549,8 @@ const PROBE_INTERVAL_MS = 350
  * 官方注册被 harness 注销时，legacy 条目自动可见，确保插件不会从侧边栏消失。
  */
 function mountPanelCompat(ctx: MountContextFace): () => void {
-  // 始终先挂载 legacy 条目（自愈式，MutationObserver 会在被移除时重新注入）
-  const legacyDisposer = mountLegacy()
+  // 先挂载 legacy 条目作为兜底（自愈式，MutationObserver 会在被移除时重新注入）
+  let legacyDisposer: (() => void) | undefined = mountLegacy()
 
   // 尝试官方路径注册
   let upgraded: (() => void) | undefined
@@ -563,27 +563,21 @@ function mountPanelCompat(ctx: MountContextFace): () => void {
     if (dispose === undefined) return false
     upgraded = dispose
     officialActive = true
+    // 官方路径成功：立即清掉 legacy（它的 MutationObserver 会不断自愈导致双条目）
+    if (legacyDisposer) {
+      legacyDisposer()
+      legacyDisposer = undefined
+      console.info('[dsh-ontology] → legacy removed (official path active)')
+    }
     return true
   }
 
   // 首次尝试
   if (tryOfficial()) {
-    console.info('[dsh-ontology] → using OFFICIAL path (legacy kept as fallback)')
+    console.info('[dsh-ontology] → using OFFICIAL path')
   } else {
     console.info('[dsh-ontology] → using LEGACY path (probing official...)')
   }
-
-  // 官方条目可见性同步：官方条目存在时隐藏 legacy 条目，官方被移除时 legacy 自动显示
-  const syncLegacyVisibility = (): void => {
-    const officialEntry = document.querySelector('[data-dsh-plugin="dsh-ontology"]:not([data-dsh-ontology-entry])')
-    const legacyEntry = document.querySelector<HTMLElement>('[data-dsh-ontology-entry]')
-    if (legacyEntry) {
-      legacyEntry.style.display = officialEntry ? 'none' : ''
-    }
-  }
-  const visObserver = new MutationObserver(syncLegacyVisibility)
-  visObserver.observe(document.body, { childList: true, subtree: true })
-  syncLegacyVisibility()
 
   // 探测：后续轮次尝试升级到官方路径
   let round = 0
@@ -592,8 +586,7 @@ function mountPanelCompat(ctx: MountContextFace): () => void {
     round++
     if (tryOfficial()) {
       clearInterval(timer)
-      syncLegacyVisibility()
-      console.info('[dsh-ontology] → UPGRADED to official (legacy kept as fallback)')
+      console.info('[dsh-ontology] → UPGRADED to official (legacy removed)')
       return
     }
     if (round >= PROBE_ROUNDS) clearInterval(timer)
@@ -601,9 +594,8 @@ function mountPanelCompat(ctx: MountContextFace): () => void {
 
   return () => {
     clearInterval(timer)
-    visObserver.disconnect()
     upgraded?.()
-    legacyDisposer()
+    legacyDisposer?.()
   }
 }
 

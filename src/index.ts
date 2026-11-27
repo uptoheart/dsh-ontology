@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { startServer, setDshCtx } from './server.js'
+import { setAiCtx } from './ai.js'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { appendFileSync } from 'node:fs'
@@ -16,6 +17,7 @@ export const inject: string[] = []
 
 export async function apply(ctx: Context) {
   setDshCtx(ctx as unknown as Record<string, unknown>)
+  setAiCtx(ctx as unknown as Record<string, unknown>)
 
   try {
     const { url } = await startServer()

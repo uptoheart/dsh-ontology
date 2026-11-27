@@ -1,0 +1,17 @@
+{
+  "suiteId": "finance-budget",
+  "domain": "预算调整",
+  "project": "finance-budget",
+  "sourceDir": "finance-budget",
+  "importTime": 1795765252137,
+  "sourceMtime": 1794799662483.2349,
+  "sourceFileCount": 43,
+  "entityCount": 298,
+  "relationCount": 379,
+  "appId": "pcf",
+  "frameworkId": "hw-style-pcf",
+  "frameworks": [
+    "hw-style-pcf"
+  ],
+  "activeFrameworkId": "hw-style-pcf"
+}

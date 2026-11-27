@@ -1,0 +1,74 @@
+/* 右栏：大模型生成对话面板 */
+.gen-panel {
+  position: fixed;
+  top: 96px; right: 0; bottom: 0;
+  width: 400px; max-width: 92vw;
+  display: flex; flex-direction: column;
+  background: var(--panel, var(--surface));
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, .18);
+  transform: translateX(100%);
+  transition: transform .2s ease;
+  z-index: 60;
+}
+.gen-panel.show { transform: translateX(0); }
+.gen-head {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.gen-title { font-size: 12.5px; font-weight: 600; }
+.gen-model {
+  flex: 1; margin-left: 8px;
+  font-size: 10.5px; color: var(--text-dim);
+  font-family: var(--mono);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: right;
+}
+.gen-icon {
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  border-radius: 6px; width: 24px; height: 24px; cursor: pointer; font-size: 12px;
+  line-height: 1; padding: 0;
+}
+.gen-icon:hover { color: var(--text); border-color: var(--border-h); }
+
+.gen-log {
+  flex: 1; overflow-y: auto; padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.gen-tip {
+  font-size: 11.5px; line-height: 1.7; color: var(--text-dim);
+  border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px;
+}
+.gen-msg {
+  font-size: 12px; line-height: 1.7; border-radius: 10px; padding: 9px 12px;
+  white-space: pre-wrap; word-break: break-word;
+}
+.gen-msg.user { align-self: flex-end; max-width: 86%; background: var(--hover); border: 1px solid var(--border-h); }
+.gen-msg.assistant { align-self: flex-start; max-width: 94%; background: var(--surface); border: 1px solid var(--border); }
+.gen-msg.error { align-self: flex-start; max-width: 94%; border: 1px solid var(--st-gap); color: var(--st-gap); background: color-mix(in oklab, var(--st-gap) 10%, var(--surface)); }
+.gen-msg.loading { align-self: flex-start; color: var(--text-dim); font-style: italic; animation: genPulse 1.2s ease-in-out infinite; }
+@keyframes genPulse { 0%,100% { opacity: 1 } 50% { opacity: .55 } }
+.gen-msg .gm-meta { display: block; margin-top: 6px; font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+.gen-msg .gm-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+.gen-compose {
+  border-top: 1px solid var(--border); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+}
+.gen-compose textarea {
+  width: 100%; resize: none; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  font-size: 12px; line-height: 1.5; outline: none; font-family: inherit;
+  box-sizing: border-box;
+}
+.gen-compose textarea:focus { border-color: var(--border-h); }
+.gen-compose-foot { display: flex; align-items: center; gap: 8px; }
+.gen-model-select {
+  flex: 1; min-width: 0; height: 30px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0 6px; font-size: 11px; outline: none;
+  cursor: pointer;
+}
+.gen-model-select:hover { border-color: var(--border-h); }
+.gen-compose .btn { flex-shrink: 0; height: 30px; padding: 0 14px; }

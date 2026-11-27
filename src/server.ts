@@ -12,12 +12,15 @@ import {
   deriveFlowRelations, deriveInterviewRelations,
   listInterviews, saveInterview, deleteInterview,
   buildGlobalOntology, assembleGlobalGraph,
+  createEmptySuite, uploadSuiteDatasource,
+  deleteSuite, deleteEntity,
 } from './datastore.js'
 import { resolveDatasourceRoot, discoverSuites } from './ontology-parser.js'
 import {
   getBuiltinFramework, deriveOntologyCode, deriveApqcCode, parseApqcCode,
   registerFramework, validateFrameworkDefinition,
 } from './builtin-frameworks.js'
+import { getLlmStatus, listModelCatalog, generateSuite, aiLog } from './ai.js'
 import { getDomainDictionary } from './domain/standard-domains.js'
 import { reconcileSuite, applyDomainMappings } from './domain/reconcile.js'
 import { getRegisteredRoutes } from './kernel/route-registry.js'
@@ -55,8 +58,15 @@ function matchRoute(method: string, path: string): { handler: Handler; params: R
     { method: 'GET', pattern: /^\/api\/apps$/,                          handler: apiListApps },
     { method: 'GET', pattern: /^\/api\/suites$/,                        handler: apiListSuites },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)$/,               handler: apiGetSuite },
+    { method: 'DELETE', pattern: /^\/api\/suites\/([^/]+)\/entities\/([^/]+)$/, handler: apiDeleteEntity },
+    { method: 'DELETE', pattern: /^\/api\/suites\/([^/]+)$/,            handler: apiDeleteSuite },
     { method: 'POST', pattern: /^\/api\/suites\/import$/,               handler: apiImportSuites },
     { method: 'POST', pattern: /^\/api\/suites\/import-package$/,       handler: apiImportPackage },
+    { method: 'POST', pattern: /^\/api\/suites\/create$/,              handler: apiCreateSuite },
+    { method: 'POST', pattern: /^\/api\/suites\/upload$/,             handler: apiUploadSuite },
+    { method: 'GET', pattern: /^\/api\/ai\/status$/,                   handler: apiGetLlmStatus },
+    { method: 'GET', pattern: /^\/api\/ai\/models$/,                   handler: apiListModels },
+    { method: 'POST', pattern: /^\/api\/suites\/generate$/,            handler: apiGenerateSuite },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/package$/,      handler: apiExportPackage },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/entities$/,     handler: apiListEntities },
     { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/entities\/batch$/, handler: apiBatchEntities },
@@ -165,6 +175,11 @@ export async function startServer(port = 17320): Promise<{ url: string; close: (
 // ─────────────── Handler 实现 ───────────────
 
 async function serveHtml(_req: IncomingMessage, res: ServerResponse): Promise<void> {
+  // 每次请求都读磁盘，避免 UI 改动必须重启插件；读取失败时退回启动时缓存
+  try {
+    HTML = readFileSync(resolve(__dirname, 'ui.html'), 'utf-8')
+  } catch { /* 使用缓存 */ }
+  res.setHeader('Cache-Control', 'no-store, must-revalidate')
   sendHtml(res, HTML)
 }
 
@@ -183,6 +198,23 @@ async function apiGetSuite(_req: IncomingMessage, res: ServerResponse, params: R
   sendJson(res, 200, { success: true, data: suite })
 }
 
+/** 删除套件：query.deleteSource=1 时连同 datasource 源目录一起删除 */
+async function apiDeleteSuite(_req: IncomingMessage, res: ServerResponse, params: Record<string, string>, query: Record<string, string>): Promise<void> {
+  const suiteId = decodeURIComponent(params.p1)
+  const result = await deleteSuite(suiteId, { deleteSource: query.deleteSource === '1' })
+  if (!result) { sendJson(res, 404, { success: false, message: `suite ${suiteId} not found` }); return }
+  sendJson(res, 200, { success: true, data: result })
+}
+
+/** 删除单个实体（任意 kind），连带清理相关关系 */
+async function apiDeleteEntity(_req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
+  const suiteId = decodeURIComponent(params.p1)
+  const entityId = decodeURIComponent(params.p2)
+  const result = await deleteEntity(suiteId, entityId)
+  if (!result) { sendJson(res, 404, { success: false, message: `entity ${entityId} not found` }); return }
+  sendJson(res, 200, { success: true, data: result })
+}
+
 async function apiImportSuites(req: IncomingMessage, res: ServerResponse): Promise<void> {
   let body: { force?: boolean; framework?: unknown } = {}
   try { body = await readJsonBody(req) as any } catch { /* ignore */ }
@@ -193,6 +225,84 @@ async function apiImportSuites(req: IncomingMessage, res: ServerResponse): Promi
   }
   const result = await importFromDatasource(!!body.force, fwId)
   sendJson(res, 200, { success: true, data: result })
+}
+
+/** 手工创建空套件：写入 datasource 占位 + datastorage 空骨架 */
+async function apiCreateSuite(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const body = await readJsonBody(req) as any
+  const input = {
+    suiteId: typeof body?.suiteId === 'string' ? body.suiteId.trim() : '',
+    domain: typeof body?.domain === 'string' ? body.domain.trim() : '',
+    project: typeof body?.project === 'string' ? body.project.trim() : undefined,
+    frameworkId: typeof body?.frameworkId === 'string' && body.frameworkId.trim() ? body.frameworkId.trim() : undefined,
+  }
+  if (!input.suiteId) { sendJson(res, 400, { success: false, message: 'suiteId 必填' }); return }
+  if (input.frameworkId && !getBuiltinFramework(input.frameworkId)) {
+    sendJson(res, 400, { success: false, message: `unknown framework: ${input.frameworkId}` }); return
+  }
+  try {
+    const suite = await createEmptySuite(input)
+    aiLog('create-suite ok:', JSON.stringify(input))
+    sendJson(res, 200, { success: true, data: { suiteId: suite.meta.suiteId } })
+  } catch (err: any) {
+    aiLog('create-suite failed:', JSON.stringify(input), String(err?.message || err))
+    sendJson(res, 400, { success: false, message: err?.message || '创建失败' })
+  }
+}
+
+/** 从浏览器上传文件夹（manifest + YAMLs + MDs）→ 写入 datasource → 触发 import */
+async function apiUploadSuite(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const body = await readJsonBody(req) as any
+  const filesRaw = Array.isArray(body?.files) ? body.files : null
+  if (!filesRaw) { sendJson(res, 400, { success: false, message: 'files 数组必填' }); return }
+  const files = filesRaw.map((f: any) => ({
+    path: typeof f?.path === 'string' ? String(f.path) : String(f?.name ?? ''),
+    content: typeof f?.content === 'string' ? f.content : '',
+  }))
+  const manifest = body?.manifest && typeof body.manifest === 'object' ? body.manifest : undefined
+  const fwId = typeof body?.frameworkId === 'string' && body.frameworkId.trim() ? body.frameworkId.trim() : undefined
+  if (fwId && !getBuiltinFramework(fwId)) {
+    sendJson(res, 400, { success: false, message: `unknown framework: ${fwId}` }); return
+  }
+  try {
+    const result = await uploadSuiteDatasource({
+      suiteId: typeof body?.suiteId === 'string' ? body.suiteId.trim() : '',
+      manifest, files, frameworkId: fwId,
+    })
+    sendJson(res, 200, { success: true, data: result })
+  } catch (err: any) {
+    sendJson(res, 400, { success: false, message: err?.message || '导入失败' })
+  }
+}
+
+/** 系统模型状态：告知前端当前使用哪个 DSH 默认模型 */
+async function apiGetLlmStatus(_req: IncomingMessage, res: ServerResponse): Promise<void> {
+  sendJson(res, 200, { success: true, data: await getLlmStatus() })
+}
+
+/** 可选模型目录：供生成面板的模型下拉使用 */
+async function apiListModels(_req: IncomingMessage, res: ServerResponse): Promise<void> {
+  sendJson(res, 200, { success: true, data: await listModelCatalog() })
+}
+
+/** 按主题调用系统模型生成套件并导入 */
+async function apiGenerateSuite(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const body = await readJsonBody(req) as any
+  const topic = typeof body?.topic === 'string' ? body.topic : ''
+  const history = Array.isArray(body?.history)
+    ? body.history
+      .filter((m: any) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+      .map((m: any) => ({ role: m.role, content: m.content.slice(0, 4000) }))
+    : []
+  const frameworkId = typeof body?.frameworkId === 'string' && body.frameworkId.trim() ? body.frameworkId.trim() : undefined
+  const provider = typeof body?.provider === 'string' && body.provider.trim() ? body.provider.trim() : undefined
+  const model = typeof body?.model === 'string' && body.model.trim() ? body.model.trim() : undefined
+  try {
+    const result = await generateSuite({ topic, history, frameworkId, provider, model })
+    sendJson(res, 200, { success: true, data: result })
+  } catch (err: any) {
+    sendJson(res, 400, { success: false, message: err?.message || '生成失败' })
+  }
 }
 
 /** 导出套件现场数据包（P5-4）：单文件 .dshont.json（meta+实体+关系+标注+访谈+流程图） */

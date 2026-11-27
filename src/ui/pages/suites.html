@@ -1,11 +1,16 @@
 <!-- Tab: 套件管理（左：套件列表 / 右：实体列表） -->
-<section class="tab-panel split" id="tab-suites">
+<section class="tab-panel split active" id="tab-suites">
   <div class="split-left">
     <div class="suite-bar">
       <label for="suiteSelect">选择套件:</label>
       <select id="suiteSelect"><option value="">— 加载中… —</option></select>
       <button class="btn" id="btnRefresh" title="重新加载套件与覆盖度数据">🔄 刷新</button>
-      <button class="btn" id="btnReimport" title="从 datasource 重新解析并导入（保留标注；已有套件框架保持不变，可在「流程框架」下拉中切换）">📦 重新导入</button>
+      <button class="btn" id="btnReimport" title="从 datasource 重新解析并导入（保留标注；已有套件框架保持不变）">📦 重新导入</button>
+    </div>
+    <div class="suite-create-bar">
+      <button class="btn" id="btnCreateSuite" title="创建空骨架套件（无实体/关系，可手工追加或后续导入 YAML）">➕ 新建空套件</button>
+      <button class="btn" id="btnUploadSuite" title="选择文件夹上传（含 manifest.json + 一组 YAML），自动解析导入">📂 导入文件夹</button>
+      <button class="btn agent-suite" id="btnAgentSuite" title="用大模型按本体方法论生成套件（输入主题即可）">🎨 大模型生成</button>
     </div>
     <div class="pane-head">📦 套件列表 <span class="ph-extra" id="suiteExtra"></span></div>
     <div class="suite-list" id="suiteList"></div>
@@ -13,4 +18,25 @@
   <div class="split-right" id="entityPane">
     <div class="empty-hint"><div><div class="big">📦</div>请在左侧选择一个套件</div></div>
   </div>
+
+  <!-- 右侧：大模型生成对话面板 -->
+  <aside class="gen-panel" id="genPanel" aria-hidden="true">
+    <div class="gen-head">
+      <span class="gen-title">🎨 大模型生成套件</span>
+      <span class="gen-model" id="genModel"></span>
+      <button class="gen-icon" id="genCloseBtn" title="收起面板">✕</button>
+    </div>
+    <div class="gen-log" id="genLog">
+      <div class="gen-tip">
+        输入业务主题（例如「绩效管理」），我会按七模型方法论生成 M1 对象模型 / M2 行为模型 / M3 规则模型，并自动落盘导入。
+      </div>
+    </div>
+    <div class="gen-compose">
+      <textarea id="genInput" rows="3" placeholder="输入套件主题，例如：绩效管理（回车发送，Shift+回车换行）"></textarea>
+      <div class="gen-compose-foot">
+        <select id="genModelSelect" class="gen-model-select" title="选择生成使用的大模型"></select>
+        <button class="btn primary" id="genSend">生成</button>
+      </div>
+    </div>
+  </aside>
 </section>

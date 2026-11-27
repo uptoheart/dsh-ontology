@@ -1,0 +1,11 @@
+model_type: ACTOR
+version: "1.0"
+domain: "预算控制规则配置"
+
+actors:
+  - { actorId: ACTOR-ADMIN, name: 预算管理员, actorType: HUMAN, roles: [ROLE-ADMIN] }
+
+roles:
+  - roleId: ROLE-ADMIN
+    name: 预算管理员
+    permissions: [PERM-RULECFG-CAT-VIEW, PERM-RULECFG-CAT-EDIT, PERM-RULECFG-MODEL-VIEW, PERM-RULECFG-MODEL-EDIT, PERM-RULECFG-STRATEGY-VIEW, PERM-RULECFG-STRATEGY-EDIT, PERM-RULECFG-RULE-VIEW, PERM-RULECFG-RULE-EDIT]

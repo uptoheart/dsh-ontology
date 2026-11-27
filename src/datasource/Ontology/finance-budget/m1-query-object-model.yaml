@@ -1,0 +1,8 @@
+# M1 对象模型 — query 预算查询域（只读域）
+model_type: OBJECT
+version: "2.1"
+domain: "预算查询"
+domain_prefix: "fin_bud_query"
+
+# query 域为只读域，不新增业务对象，查询数据来自 ctrl/rulecfg 域
+aggregates: []

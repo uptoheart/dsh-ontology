@@ -1,0 +1,16 @@
+model_type: UI
+version: "1.0"
+domain: "预算调整"
+
+application:
+  name: 预算管控系统
+  menus:
+    - menuId: menu-adjust
+      name: 预算调整
+      children:
+        - { menuId: menu-adjust-maintain, name: 预算调整, screenRef: frmAdjust }
+        - { menuId: menu-execadjust, name: 预算执行调整, screenRef: frmExecAdjust }
+
+screens:
+  - { screenId: frmAdjust, name: 预算调整, screenType: MASTER_DETAIL_FORM }
+  - { screenId: frmExecAdjust, name: 预算执行调整, screenType: MASTER_DETAIL_FORM }

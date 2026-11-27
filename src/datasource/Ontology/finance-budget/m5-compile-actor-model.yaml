@@ -1,0 +1,11 @@
+model_type: ACTOR
+version: "1.0"
+domain: "预算编制"
+
+actors:
+  - { actorId: ACTOR-ADMIN, name: 预算管理员, actorType: HUMAN, roles: [ROLE-ADMIN] }
+
+roles:
+  - roleId: ROLE-ADMIN
+    name: 预算管理员
+    permissions: [PERM-COMPILE-VIEW, PERM-COMPILE-EDIT]

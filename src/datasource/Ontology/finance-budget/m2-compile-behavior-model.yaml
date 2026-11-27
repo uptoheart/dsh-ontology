@@ -1,0 +1,7 @@
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算编制"
+
+behaviors:
+  - { id: Compile_Import, name: 预算编制导入, ownerEntity: AGG-COMPILE-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [维度组合合法], requiredPermissions: [PERM-COMPILE-EDIT] }
+  - { id: Compile_SyncImport, name: 预算同步导入, ownerEntity: AGG-COMPILE-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-COMPILE-EDIT] }

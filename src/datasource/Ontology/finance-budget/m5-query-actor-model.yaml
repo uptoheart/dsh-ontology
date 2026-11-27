@@ -1,0 +1,15 @@
+model_type: ACTOR
+version: "1.0"
+domain: "预算查询"
+
+actors:
+  - { actorId: ACTOR-OPERATOR, name: 业务操作员, actorType: HUMAN, roles: [ROLE-OPERATOR] }
+  - { actorId: ACTOR-AUDITOR, name: 审计员, actorType: HUMAN, roles: [ROLE-AUDITOR] }
+
+roles:
+  - roleId: ROLE-OPERATOR
+    name: 业务操作员
+    permissions: [PERM-QUERY-EXEC-VIEW, PERM-QUERY-LEDGER-VIEW]
+  - roleId: ROLE-AUDITOR
+    name: 审计员
+    permissions: [PERM-QUERY-EXEC-VIEW, PERM-QUERY-LEDGER-VIEW, PERM-QUERY-MERGE-VIEW]

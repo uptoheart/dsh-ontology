@@ -1,0 +1,5 @@
+model_type: FLOW
+version: "1.0"
+domain: "预算查询"
+
+flows: []

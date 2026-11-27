@@ -1,0 +1,236 @@
+# M7 查询统计与报表模型元文件 - m7-report-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §3.2.5 + 七模型建模基线 §6
+model_type: REPORT
+version: "1.0"
+domain: "预算控制"
+
+query_reports:
+  # ══════════════════════════════════════════════════════════
+  # REP-01 台账余额汇总（AGGREGATION）
+  # ══════════════════════════════════════════════════════════
+  - id: REP-LEDGER-BALANCE
+    name: 台账余额汇总
+    alias: ledgerBalance
+    objectType: AGGREGATION
+    description: 按维度组合分组汇总台账有符号余额，含可用金额计算和超预算筛选
+    behaviorRef: Ledger_Search
+    sourceObjects:
+      - objectRef: AGG-BUDGET-LEDGER-ENTRY-001
+        alias: ledger
+        primary: true
+    parameters:
+      - name: budgetModelId
+        label: 预算模型
+        dataType: String
+        required: true
+        allowedOperators: [EQ]
+        sourceField: ledger.budgetModelCode
+      - name: budgetPeriod
+        label: 预算期间
+        dataType: String
+        required: true
+        allowedOperators: [EQ]
+        sourceField: ledger.budgetPeriod
+      - name: dimensionHash
+        label: 维度哈希
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: ledger.dimensionHash
+      - name: ledgerType
+        label: 台账类型
+        dataType: Enum
+        required: false
+        allowedOperators: [IN]
+        sourceField: ledger.ledgerType
+    resultColumns:
+      - name: dimensionHash
+        label: 维度组合哈希
+        dataType: String
+      - name: sumOccupyAmount
+        label: 占用金额合计
+        dataType: Decimal
+        aggregation: SUM
+        sourceField: ledger.occupyAmount
+      - name: sumActualAmount
+        label: 实际金额合计
+        dataType: Decimal
+        aggregation: SUM
+        sourceField: ledger.actualAmount
+      - name: availableAmount
+        label: 可用金额
+        dataType: Decimal
+        expression: "compile + adjust - sumOccupyAmount - sumActualAmount"
+      - name: isOverBudget
+        label: 是否超预算
+        dataType: Boolean
+        expression: "availableAmount < 0"
+    filters:
+      - "ledger.ledgerStatus == 'VALID'"
+      - "ledger.archived == false"
+    groupByColumns:
+      - dimensionHash
+    havingFilter:
+      description: 超预算筛选
+      expression: "availableAmount < 0"
+      required: false
+
+  # ══════════════════════════════════════════════════════════
+  # REP-02 台账明细穿透（LIST_QUERY）
+  # ══════════════════════════════════════════════════════════
+  - id: REP-LEDGER-DRILL
+    name: 台账明细穿透
+    alias: ledgerDrillDown
+    objectType: LIST_QUERY
+    description: 按维度组合逐单据查询台账流水明细，显示单据号/金额/类型/时间/因果链
+    behaviorRef: Ledger_DrillDown
+    sourceObjects:
+      - objectRef: AGG-BUDGET-LEDGER-ENTRY-001
+        alias: ledger
+        primary: true
+      - objectRef: AGG-EXECUTION-REQUEST-001
+        alias: execReq
+        primary: false
+    joins:
+      - joinId: J01
+        joinType: LEFT
+        leftSource: ledger
+        rightSource: execReq
+        conditionExpression: "ledger.execRequestId == execReq.id"
+    parameters:
+      - name: budgetModelId
+        label: 预算模型
+        dataType: String
+        required: true
+        allowedOperators: [EQ]
+        sourceField: ledger.budgetModelCode
+      - name: dimensionHash
+        label: 维度哈希
+        dataType: String
+        required: true
+        allowedOperators: [EQ]
+        sourceField: ledger.dimensionHash
+      - name: billCode
+        label: 单据号
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: ledger.subjectBillCode
+    resultColumns:
+      - name: factId
+        label: 事实ID
+        dataType: String
+        sourceField: ledger.factId
+      - name: subjectBillCode
+        label: 单据号
+        dataType: String
+        sourceField: ledger.subjectBillCode
+      - name: ledgerType
+        label: 台账类型
+        dataType: Enum
+        sourceField: ledger.ledgerType
+      - name: occupyAmount
+        label: 占用金额
+        dataType: Decimal
+        sourceField: ledger.occupyAmount
+      - name: actualAmount
+        label: 实际金额
+        dataType: Decimal
+        sourceField: ledger.actualAmount
+      - name: budgetPeriod
+        label: 预算期间
+        dataType: String
+        sourceField: ledger.budgetPeriod
+      - name: originLedgerId
+        label: 因果来源台账ID
+        dataType: Long
+        sourceField: ledger.originLedgerId
+      - name: budgetTime
+        label: 记账时间
+        dataType: DateTime
+        sourceField: ledger.createTime
+    filters:
+      - "ledger.ledgerStatus == 'VALID'"
+      - "ledger.archived == false"
+    defaultSort:
+      - field: ledger.createTime
+        direction: DESC
+      - field: ledger.id
+        direction: DESC
+
+  # ══════════════════════════════════════════════════════════
+  # REP-03 执行请求查询（LIST_QUERY）
+  # ══════════════════════════════════════════════════════════
+  - id: REP-EXEC-REQUEST
+    name: 执行请求查询
+    alias: execRequestList
+    objectType: LIST_QUERY
+    description: 按请求ID/单据号/单据ID/来源系统/请求状态查询执行请求
+    behaviorRef: ExecReq_Search
+    sourceObjects:
+      - objectRef: AGG-EXECUTION-REQUEST-001
+        alias: execReq
+        primary: true
+    parameters:
+      - name: requestId
+        label: 请求ID
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: execReq.requestId
+      - name: billCode
+        label: 单据号
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: execReq.billCode
+      - name: formId
+        label: 业务单据ID
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: execReq.formId
+      - name: sourceSystemCode
+        label: 来源系统
+        dataType: String
+        required: false
+        allowedOperators: [EQ]
+        sourceField: execReq.sourceSystemCode
+      - name: requestStatus
+        label: 请求状态
+        dataType: Enum
+        required: false
+        allowedOperators: [IN]
+        sourceField: execReq.requestStatus
+    resultColumns:
+      - name: requestId
+        label: 请求ID
+        dataType: String
+        sourceField: execReq.requestId
+      - name: billCode
+        label: 单据号
+        dataType: String
+        sourceField: execReq.billCode
+      - name: operationTypeCode
+        label: 操作类型
+        dataType: String
+        sourceField: execReq.operationTypeCode
+      - name: requestStatus
+        label: 状态
+        dataType: Enum
+        sourceField: execReq.requestStatus
+      - name: errorCode
+        label: 错误码
+        dataType: String
+        sourceField: execReq.errorCode
+      - name: receivedTime
+        label: 接收时间
+        dataType: DateTime
+        sourceField: execReq.createTime
+    filters:
+      - "execReq.archived == false"
+    defaultSort:
+      - field: execReq.createTime
+        direction: DESC
+      - field: execReq.id
+        direction: DESC

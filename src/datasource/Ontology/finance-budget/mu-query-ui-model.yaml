@@ -1,0 +1,18 @@
+model_type: UI
+version: "1.0"
+domain: "预算查询"
+
+application:
+  name: 预算管控系统
+  menus:
+    - menuId: menu-query
+      name: 预算查询
+      children:
+        - { menuId: menu-merge-rule, name: 预算合并规则查询, screenRef: frmMergeRuleQuery }
+        - { menuId: menu-exec-query, name: 预算执行情况查询, screenRef: frmExecQuery }
+        - { menuId: menu-ledger-query, name: 预算台账查询, screenRef: frmLedgerQuery }
+
+screens:
+  - { screenId: frmMergeRuleQuery, name: 预算合并规则查询, screenType: LIST_QUERY_FORM }
+  - { screenId: frmExecQuery, name: 预算执行情况查询, screenType: LIST_QUERY_FORM }
+  - { screenId: frmLedgerQuery, name: 预算台账查询, screenType: LIST_QUERY_FORM }

@@ -1,0 +1,9 @@
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算调整"
+
+behaviors:
+  - { id: Adjust_Create, name: 新增调整单, ownerEntity: AGG-ADJUST-001, behaviorType: COMMAND, triggerType: USER_ACTION, requiredPermissions: [PERM-ADJUST-EDIT] }
+  - { id: Adjust_Submit, name: 提交调整单, ownerEntity: AGG-ADJUST-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [docStatus == DRAFT], postconditions: [docStatus = APPROVING], requiredPermissions: [PERM-ADJUST-EDIT] }
+  - { id: Adjust_Approve, name: 审批调整单, ownerEntity: AGG-ADJUST-001, behaviorType: COMMAND, triggerType: USER_ACTION, preconditions: [docStatus == APPROVING], postconditions: [docStatus = APPROVED], requiredPermissions: [PERM-ADJUST-EDIT] }
+  - { id: Adjust_Reject, name: 退回调整单, ownerEntity: AGG-ADJUST-001, behaviorType: COMMAND, triggerType: USER_ACTION, postconditions: [docStatus = REJECTED], requiredPermissions: [PERM-ADJUST-EDIT] }

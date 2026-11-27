@@ -1,0 +1,16 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算编制",
+  "domain_abbr": "compile",
+  "source_requirements": "../prd/预算编制-需求规格说明书-V1.md",
+  "model_files": [
+    "m1-compile-object-model.yaml",
+    "m2-compile-behavior-model.yaml",
+    "m3-compile-rule-model.yaml",
+    "m5-compile-actor-model.yaml",
+    "m6-compile-flow-model.yaml",
+    "m7-compile-report-model.yaml",
+    "mu-compile-ui-model.yaml"
+  ]
+}

@@ -1,0 +1,77 @@
+# MU UI 模型 — basecfg 基础配置域
+# 依据: PRD V1 基础配置-需求规格说明书-V1.md §3.1
+model_type: UI
+version: "1.0"
+domain: "预算控制基础配置"
+
+application:
+  name: 预算管控系统
+  menus:
+    - menuId: menu-basecfg
+      name: 基础配置
+      children:
+        - { menuId: menu-budorg, name: 预算组织管理, screenRef: frmBudOrg }
+        - { menuId: menu-orgmap, name: 预算组织映射, screenRef: frmOrgMap }
+        - { menuId: menu-budacct, name: 预算科目管理, screenRef: frmBudAcct }
+        - { menuId: menu-acctmap, name: 预算科目映射, screenRef: frmAcctMap }
+        - { menuId: menu-orgacct, name: 组织科目维护, screenRef: frmOrgAcct }
+        - menuId: menu-dim
+          name: 维度管理
+          children:
+            - { menuId: menu-buddim, name: 预算维度, screenRef: frmBudDim }
+            - { menuId: menu-dimval, name: 预算维值, screenRef: frmDimVal }
+            - { menuId: menu-dimmapp, name: 预算维度映射, screenRef: frmDimMap }
+            - { menuId: menu-dimvalmap, name: 预算维值映射, screenRef: frmDimValMap }
+
+screens:
+  # ═══ 组织树（左树+右表单 CRUD）════
+  - screenId: frmBudOrg
+    name: 预算组织管理
+    screenType: TREE_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────────────┐
+      │ 预算组织管理                                      [导入][导出] │
+      ├─────────────────┬────────────────────────────────────────────┤
+      │ 组织树          │ 组织详情                                    │
+      │ [Tree]          │ 组织编码: [txtOrgCode]                     │
+      │                 │ 组织名称: [txtOrgName]                     │
+      │                 │ 上级组织: [pslParentOrg]                   │
+      │                 │ 使用状态: [cboUseStatus]                   │
+      │                 │ [btnSave] [btnDelete] [btnToggle]          │
+      └─────────────────┴────────────────────────────────────────────┘
+    elements:
+      - { id: txtOrgCode, type: TEXTBOX, label: 组织编码, io: I, required: true, dataBinding: BudOrg.orgCode }
+      - { id: txtOrgName, type: TEXTBOX, label: 组织名称, io: I, required: true, dataBinding: BudOrg.orgName }
+      - { id: pslParentOrg, type: POPUP_SELECT, label: 上级组织, io: I, dataBinding: BudOrg.parentOrgId }
+      - { id: cboUseStatus, type: COMBO, label: 使用状态, io: I, required: true, dataBinding: BudOrg.useStatus }
+
+  # ═══ 组织映射（列表+对照值） ═══
+  - screenId: frmOrgMap
+    name: 预算组织映射
+    screenType: MASTER_DETAIL_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────────────┐
+      │ 预算组织映射                                                  │
+      ├──────────────────────────────────────────────────────────────┤
+      │ 映射编码:[txtMappingCode] 映射名称:[txtMappingName]           │
+      │ 来源维度:[pslSourceDim]  使用状态:[cboUseStatus]              │
+      │ [btnSave] [btnDelete] [btnToggle]                            │
+      ├──────────────────────────────────────────────────────────────┤
+      │ 对照值维护                                                    │
+      │ @grdMapValue                                                  │
+      │ 来源编码 | 来源名称 | 目标组织                                 │
+      │ [btnAddValue] [btnDeleteValue]                               │
+      └──────────────────────────────────────────────────────────────┘
+
+  # ═══ 维度树+维值跳转 ═══
+  - screenId: frmBudDim
+    name: 预算维度管理
+    screenType: SINGLE_TABLE_FORM
+    layout: |
+      ┌──────────────────────────────────────────────────────────────┐
+      │ 预算维度管理                                                  │
+      │ 维度编码:[txtDimCode] 维度名称:[txtDimName]                   │
+      │ [btnSave] [btnDelete] [btnGotoDimVal 跳转维值维护]            │
+      └──────────────────────────────────────────────────────────────┘
+    actionPoints:
+      - { actionId: btnGotoDimVal, label: 跳转维值维护, behaviorRef: DimVal_Create, targetScreen: frmDimVal }

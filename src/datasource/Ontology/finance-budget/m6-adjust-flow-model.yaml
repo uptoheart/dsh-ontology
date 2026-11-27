@@ -1,0 +1,20 @@
+model_type: FLOW
+version: "1.0"
+domain: "预算调整"
+
+flows:
+  - id: FLOW-ADJUST-APPROVAL-001
+    name: 预算调整审批流
+    flowType: APPROVAL
+    description: 调整单提交 → 审批 → 通过/退回
+    businessObjectRefs: [AGG-ADJUST-001]
+    roleRefs: [ROLE-ADMIN]
+    trigger: { triggerType: BEHAVIOR, behaviorRef: Adjust_Submit }
+    startActivity: P01
+    endActivities: [P04, P05]
+    activities:
+      - { activityId: P01, name: 开始, activityType: START, nextActivities: [P02] }
+      - { activityId: P02, name: 审批, activityType: APPROVAL_TASK, roleRef: ROLE-ADMIN, behaviorRef: Adjust_Approve, approvalOutcomes: [APPROVE, REJECT], nextActivities: [P03] }
+      - { activityId: P03, name: 审批判断, activityType: GATEWAY, branches: [{ branchName: 通过, conditionExpression: "outcome == APPROVE", targetActivity: P04, isDefault: true }, { branchName: 退回, conditionExpression: "outcome == REJECT", targetActivity: P05, isDefault: false }] }
+      - { activityId: P04, name: 通过结束, activityType: END, nextActivities: [] }
+      - { activityId: P05, name: 退回结束, activityType: END, nextActivities: [] }

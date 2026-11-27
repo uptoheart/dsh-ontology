@@ -1,0 +1,271 @@
+# M2 行为模型元文件 - m2-behavior-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §3 + 七模型建模基线 §2
+model_type: BEHAVIOR
+version: "1.0"
+domain: "预算控制"
+
+behaviors:
+  # ══════════════════════════════════════════════════════════
+  # 控制对象配置（FUNC-02～FUNC-03）
+  # ══════════════════════════════════════════════════════════
+  - id: CtrlObj_SaveAsDraft
+    name: 保存控制对象草稿
+    ownerEntity: AGG-CONTROL-OBJECT-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "controlObjectCode 在租户内唯一"
+      - "controlObjectName 非空"
+    postconditions:
+      - field: ControlObject.useStatus
+        setValue: "0"
+    requiredPermissions:
+      - PERM-CONTROL-OBJECT-CREATE
+    syncTriggers: []
+
+  - id: CtrlObj_Toggle
+    name: 启用/停用控制对象
+    ownerEntity: AGG-CONTROL-OBJECT-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "控制对象存在且未废弃"
+    postconditions:
+      - field: ControlObject.useStatus
+        setValue: "toggle(0/1)"
+    requiredPermissions:
+      - PERM-CONTROL-OBJECT-TOGGLE
+    syncTriggers: []
+
+  # ══════════════════════════════════════════════════════════
+  # 控制对象模型配置（FUNC-04～FUNC-05）
+  # ══════════════════════════════════════════════════════════
+  - id: CtrlModel_SaveConfig
+    name: 保存控制对象模型配置
+    ownerEntity: AGG-CONTROL-OBJECT-MODEL-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "modelCode 在租户内唯一"
+      - "controlObjectId 指向存在且未废弃的控制对象"
+      - "budgetModelId 非空"
+    postconditions:
+      - field: ControlObjectModel.useStatus
+        setValue: "0"
+    requiredPermissions:
+      - PERM-CONTROL-MODEL-CONFIG
+    syncTriggers: []
+
+  # ══════════════════════════════════════════════════════════
+  # 预算执行核心链（FUNC-01）
+  # ══════════════════════════════════════════════════════════
+  - id: Budget_Execute
+    name: 执行预算
+    ownerEntity: AGG-EXECUTION-REQUEST-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "requestId/formId/billCode/orgCode 非空"
+      - "行数不超过 50"
+      - "控制对象、操作类型、数据对象配置有效"
+    postconditions:
+      - field: ExecutionRequest.requestStatus
+        setValue: "SUCCESS/WARN/REJECT"
+    appliedRules:
+      - RULE-IDEMPOTENT-RESOLVE
+      - RULE-CANONICAL-HASH
+    requiredPermissions:
+      - PERM-BUDGET-EXECUTE
+    syncTriggers:
+      - behaviorRef: BillState_Advance
+        description: 执行成功后同步推进单据最新成功指针
+
+  # ══════════════════════════════════════════════════════════
+  # 执行链内部系统行为（SYSTEM_ACTION，被 Budget_Execute 编排调用）
+  # ══════════════════════════════════════════════════════════
+  - id: ExecReq_Reserve
+    name: 幂等占位
+    ownerEntity: AGG-EXECUTION-REQUEST-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    preconditions:
+      - "未存在相同幂等键的执行请求"
+    postconditions:
+      - field: ExecutionRequest.requestStatus
+        setValue: "RECEIVED"
+    appliedRules:
+      - RULE-CANONICAL-HASH
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: Model_Match
+    name: 控制对象模型匹配
+    ownerEntity: AGG-CONTROL-OBJECT-MODEL-001
+    behaviorType: QUERY
+    triggerType: SYSTEM
+    preconditions:
+      - "已加载数据对象、字段、模型视图、关联、生效条件"
+    postconditions: []
+    appliedRules:
+      - RULE-EFFECT-CONDITION-MATCH
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: Field_Convert
+    name: 运行时字段转换
+    ownerEntity: AGG-CONTROL-OBJECT-MODEL-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    preconditions:
+      - "模型匹配已确定目标预算模型"
+    postconditions:
+      - field: ConvertTemplate.convertedRows
+        setValue: "已生成预算字段/维度数据"
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: Ledger_Record
+    name: 记录台账流水
+    ownerEntity: AGG-BUDGET-LEDGER-ENTRY-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    preconditions:
+      - "预算引擎已返回执行结果"
+      - "factId 唯一"
+    postconditions:
+      - field: BudgetLedgerEntry.ledgerStatus
+        setValue: "VALID"
+    appliedRules:
+      - RULE-DIMENSION-HASH
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: BillState_Advance
+    name: 推进单据成功指针
+    ownerEntity: AGG-BILL-STATE-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    preconditions:
+      - "预算执行成功"
+    postconditions:
+      - field: BillState.latestSuccessExecRequestId
+        setValue: "当前执行请求ID"
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: ExecReq_RecordFailure
+    name: 记录拒绝终态
+    ownerEntity: AGG-EXECUTION-REQUEST-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    preconditions:
+      - "预算执行被拒绝"
+    postconditions:
+      - field: ExecutionRequest.requestStatus
+        setValue: "REJECT"
+    requiredPermissions: []
+    syncTriggers:
+      - behaviorRef: Ledger_Release
+        description: 拒绝终态落定后同步释放本请求产生的占用流水
+
+  - id: Ledger_Release
+    name: 释放占用流水
+    ownerEntity: AGG-BUDGET-LEDGER-ENTRY-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    description: 驳回/拒绝路径下，按操作类型的驳回释放动作(rejectActionCode)生成本请求占用的反向释放流水（ledgerType=RELEASE，有符号负向），只 INSERT 不 UPDATE
+    preconditions:
+      - "执行请求已落定拒绝(REJECT)终态"
+      - "本请求已产生 ledgerStatus=VALID 的占用(OCCUPY)流水"
+    postconditions:
+      - field: BudgetLedgerEntry.ledgerType
+        setValue: "RELEASE"
+      - field: BudgetLedgerEntry.occupyAmount
+        setValue: "原占用流水的有符号反向值"
+    appliedRules:
+      - RULE-DIMENSION-HASH
+    requiredPermissions: []
+    syncTriggers: []
+
+  - id: Budget_DeductEngine
+    name: 调用预算引擎扣减
+    ownerEntity: AGG-EXECUTION-REQUEST-001
+    behaviorType: COMMAND
+    triggerType: SYSTEM
+    description: 按预算模型分组组装 FormVo，调用外部预算引擎执行扣减并解析结果
+    preconditions:
+      - "预算事实已生成且按预算模型分组"
+    postconditions:
+      - field: ExecutionRequest.engineResult
+        setValue: "引擎返回的批次号与明细结果"
+    requiredPermissions: []
+    syncTriggers: []
+
+  # ══════════════════════════════════════════════════════════
+  # 查询行为（Q-01～Q-03，与 M7 一对一）
+  # ══════════════════════════════════════════════════════════
+  - id: Ledger_Search
+    name: 查询台账余额
+    ownerEntity: AGG-BUDGET-LEDGER-ENTRY-001
+    behaviorType: QUERY
+    triggerType: USER_ACTION
+    preconditions: []
+    postconditions: []
+    appliedRules:
+      - RULE-LEDGER-BALANCE
+    requiredPermissions:
+      - PERM-LEDGER-QUERY
+    queryReportRef: REP-LEDGER-BALANCE
+    syncTriggers: []
+
+  - id: Ledger_DrillDown
+    name: 查询台账明细
+    ownerEntity: AGG-BUDGET-LEDGER-ENTRY-001
+    behaviorType: QUERY
+    triggerType: USER_ACTION
+    preconditions: []
+    postconditions: []
+    requiredPermissions:
+      - PERM-LEDGER-QUERY
+    queryReportRef: REP-LEDGER-DRILL
+    syncTriggers: []
+
+  - id: ExecReq_Search
+    name: 查询执行请求
+    ownerEntity: AGG-EXECUTION-REQUEST-001
+    behaviorType: QUERY
+    triggerType: USER_ACTION
+    preconditions: []
+    postconditions: []
+    requiredPermissions:
+      - PERM-EXEC-REQUEST-QUERY
+    queryReportRef: REP-EXEC-REQUEST
+    syncTriggers: []
+
+  # ══════════════════════════════════════════════════════════
+  # 配置维护行为（FUNC-06～FUNC-07，无查询报表一对一）
+  # ══════════════════════════════════════════════════════════
+  - id: OpType_Maintain
+    name: 维护操作类型
+    ownerEntity: AGG-OPERATION-TYPE-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "operationTypeCode 唯一"
+      - "controlActionCode 属于 DICT-CONTROL-ACTION"
+    postconditions: []
+    requiredPermissions:
+      - PERM-CONTROL-MODEL-CONFIG
+    syncTriggers: []
+
+  - id: DataObj_Maintain
+    name: 维护数据对象
+    ownerEntity: AGG-DATA-OBJECT-001
+    behaviorType: COMMAND
+    triggerType: USER_ACTION
+    preconditions:
+      - "dataObjectCode 唯一"
+    postconditions: []
+    requiredPermissions:
+      - PERM-CONTROL-MODEL-CONFIG
+    syncTriggers: []

@@ -1,0 +1,104 @@
+# M3 规则模型元文件 - m3-rule-model.yaml
+# 依据: PRD V1 docs/prd/预算控制-需求规格说明书-V1.md §3.3 + 七模型建模基线 §3
+model_type: RULE
+version: "2.0"
+domain: "预算控制"
+
+rules:
+  - id: RULE-IDEMPOTENT-RESOLVE
+    name: 幂等判定
+    ruleType: VALIDATION
+    description: 根据幂等键 (tenantId, sourceSystemCode, requestId) 和请求哈希判定新请求、重试或参数篡改
+    inputParams:
+      - name: existingRequestStatus
+        type: Enum
+        sourceField: ExecutionRequest.requestStatus
+        required: false
+      - name: existingRequestHash
+        type: String
+        sourceField: ExecutionRequest.requestHash
+        required: false
+      - name: currentRequestHash
+        type: String
+        sourceField: ExecutionRequest.requestHash
+        required: true
+    outputType: Enum
+    expression: |
+      IF existingRequestStatus IS NULL THEN 'NEW_REQUEST'
+      ELSE IF existingRequestStatus IN ('SUCCESS','WARN') AND existingRequestHash == currentRequestHash THEN 'IDEMPOTENT_REPLAY'
+      ELSE IF existingRequestStatus IN ('SUCCESS','WARN') AND existingRequestHash != currentRequestHash THEN 'TAMPERED'
+      ELSE IF existingRequestStatus IN ('REJECT','FAILED') THEN 'RETRYABLE'
+      ELSE IF existingRequestStatus == 'PROCESSING' THEN 'IN_PROGRESS'
+      ELSE 'CONFLICT'
+    reusedBy:
+      - Budget_Execute
+    version: "1.0"
+
+  - id: RULE-EFFECT-CONDITION-MATCH
+    name: 生效条件匹配
+    ruleType: VALIDATION
+    description: 按 conditionGroupNo 分组，组内 AND、组间 OR，判定业务行是否匹配该控制对象模型
+    inputParams:
+      - name: conditionGroups
+        type: String
+        sourceField: ModelEffectCondition
+        required: true
+      - name: rowFieldValues
+        type: String
+        sourceField: SourceRowDto
+        required: true
+    outputType: Boolean
+    expression: |
+      ANY group: ALL(condition in group: rowFieldValues[condition.fieldCode] OP condition.fieldValue)
+    reusedBy:
+      - Model_Match
+    version: "1.0"
+
+  - id: RULE-LEDGER-BALANCE
+    name: 台账余额汇总
+    ruleType: COMPUTATION
+    description: 按维度组合递归汇总有效流水的有符号余额
+    inputParams:
+      - name: ledgerEntries
+        type: String
+        sourceField: BudgetLedgerEntry
+        required: true
+    outputType: Decimal
+    expression: |
+      SUM(entry.occupyAmount) FOR entry IN ledgerEntries WHERE entry.ledgerStatus == 'VALID' AND entry.archived == false
+    reusedBy:
+      - Ledger_Search
+    version: "1.0"
+
+  - id: RULE-DIMENSION-HASH
+    name: 维度哈希计算
+    ruleType: COMPUTATION
+    description: 维度组合（dimCode:dimValueId 字典序排序后拼接）→ SHA-256，作为余额分桶键
+    inputParams:
+      - name: dimensionData
+        type: String
+        sourceField: BudgetLedgerEntry.dimensionJson
+        required: true
+    outputType: String
+    expression: |
+      SHA256(SORT_BY_KEY(dimensionData.dimensionCode:dimensionData.dimensionValueId).JOIN(';'))
+    reusedBy:
+      - Ledger_Record
+    version: "1.0"
+
+  - id: RULE-CANONICAL-HASH
+    name: 规范化请求哈希
+    ruleType: COMPUTATION
+    description: 对请求参数按 TreeMap 字典序排序 + normalize 递归规范化后做 SHA-256，用于区分相同 requestId 的相同请求与参数篡改
+    inputParams:
+      - name: requestParams
+        type: String
+        sourceField: ExecutionRequest.requestBody
+        required: true
+    outputType: String
+    expression: |
+      SHA256(NORMALIZE(SORT_BY_KEY(flattenedParams)))
+    reusedBy:
+      - ExecReq_Reserve
+      - Budget_Execute
+    version: "1.0"
