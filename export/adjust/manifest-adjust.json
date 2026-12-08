@@ -1,0 +1,18 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算调整",
+  "domain_abbr": "adjust",
+  "pcf_code": "hw-style-pcf.7.3",
+  "skeletonGeneratedAt": "2026-11-27T10:15:16.316Z",
+  "skeletonSource": "dsh-ontology",
+  "model_files": [
+    "m1-adjust-object-model.yaml",
+    "m2-adjust-behavior-model.yaml",
+    "m3-adjust-rule-model.yaml",
+    "m5-adjust-actor-model.yaml",
+    "m6-adjust-flow-model.yaml",
+    "m7-adjust-report-model.yaml",
+    "mu-adjust-ui-model.yaml"
+  ]
+}

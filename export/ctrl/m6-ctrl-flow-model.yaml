@@ -1,0 +1,61 @@
+model_type: FLOW
+version: '2.1'
+domain: 预算控制
+flows:
+  - id: FLOW-BUDGET-EXEC-001
+    name: 预算执行全流程
+    flowType: COLLABORATION
+    businessObjectRefs:
+      - AGG-EXECUTION-REQUEST-001
+      - AGG-CONTROL-OBJECT-MODEL-001
+      - AGG-BUDGET-LEDGER-ENTRY-001
+      - AGG-BILL-STATE-001
+    roleRefs:
+      - ROLE-OPERATOR
+      - ROLE-SYSTEM
+    activities:
+      - activityId: A01
+        name: 开始
+        nextActivities:
+          - A02
+      - activityId: A02
+        name: 预算执行（校验+场景+匹配+转换+占位）
+        roleRef: ROLE-ADMIN
+        nextActivities:
+          - A03
+      - activityId: A03
+        name: 幂等结果判断
+        nextActivities:
+          - A04
+          - A05
+          - A09
+      - activityId: A04
+        name: 调用预算引擎扣减
+        nextActivities:
+          - A05
+      - activityId: A05
+        name: 引擎结果判断
+        nextActivities:
+          - A06
+          - A08
+      - activityId: A06
+        name: 台账落库
+        behaviorRef: Ledger_Record
+        nextActivities:
+          - A07
+      - activityId: A07
+        name: 推进单据成功指针
+        behaviorRef: BillState_Advance
+        nextActivities:
+          - A09
+      - activityId: A08
+        name: 独立事务补记拒绝终态
+        behaviorRef: ExecReq_RecordFailure
+        nextActivities:
+          - A10
+      - activityId: A09
+        name: 成功结束
+        nextActivities: []
+      - activityId: A10
+        name: 拒绝结束
+        nextActivities: []

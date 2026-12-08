@@ -1,0 +1,403 @@
+{
+  "domainAbbr": "basecfg",
+  "domainCode": "hw-style-pcf.basecfg",
+  "domainName": "预算控制基础配置",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [
+    {
+      "id": "AGG-BUDORG-001",
+      "name": "预算组织",
+      "alias": "BudOrg",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "主数据",
+        "树形"
+      ]
+    },
+    {
+      "id": "AGG-ORGMAP-001",
+      "name": "预算组织映射",
+      "alias": "OrgMap",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "映射"
+      ]
+    },
+    {
+      "id": "AGG-BUDACCT-001",
+      "name": "预算科目",
+      "alias": "BudAcct",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "主数据",
+        "树形"
+      ]
+    },
+    {
+      "id": "AGG-ACCTMAP-001",
+      "name": "预算科目映射",
+      "alias": "AcctMap",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "映射"
+      ]
+    },
+    {
+      "id": "AGG-ORGACCT-001",
+      "name": "预算组织科目维护",
+      "alias": "OrgAcct",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "关联"
+      ]
+    },
+    {
+      "id": "AGG-BUDDIM-001",
+      "name": "预算维度",
+      "alias": "BudDim",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "主数据"
+      ]
+    },
+    {
+      "id": "AGG-DIMVAL-001",
+      "name": "预算维值",
+      "alias": "DimVal",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "主数据",
+        "树形"
+      ]
+    },
+    {
+      "id": "AGG-DMMAP-001",
+      "name": "预算维度映射",
+      "alias": "DimMap",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "映射"
+      ]
+    },
+    {
+      "id": "AGG-DIMVALMAP-001",
+      "name": "预算维值映射",
+      "alias": "DimValMap",
+      "lifecycle": [
+        "有效",
+        "已归档"
+      ],
+      "tags": [
+        "映射"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "BudOrg_Create",
+      "name": "新增预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudOrg_Update",
+      "name": "编辑预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudOrg_Delete",
+      "name": "删除预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudOrg_Toggle",
+      "name": "启停预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudOrg_Import",
+      "name": "导入预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudOrg_Export",
+      "name": "导出预算组织",
+      "ownerAggregate": "BudOrg",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgMap_Create",
+      "name": "新增组织映射",
+      "ownerAggregate": "OrgMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgMap_Update",
+      "name": "编辑组织映射",
+      "ownerAggregate": "OrgMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgMap_Delete",
+      "name": "删除组织映射",
+      "ownerAggregate": "OrgMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgMap_Toggle",
+      "name": "启停组织映射",
+      "ownerAggregate": "OrgMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgMapValue_Maintain",
+      "name": "维护组织映射对照值",
+      "ownerAggregate": "OrgMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudAcct_Create",
+      "name": "新增预算科目",
+      "ownerAggregate": "BudAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudAcct_Update",
+      "name": "编辑预算科目",
+      "ownerAggregate": "BudAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudAcct_Delete",
+      "name": "删除预算科目",
+      "ownerAggregate": "BudAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudAcct_Toggle",
+      "name": "启停预算科目",
+      "ownerAggregate": "BudAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "AcctMap_Create",
+      "name": "新增科目映射",
+      "ownerAggregate": "AcctMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "AcctMap_Update",
+      "name": "编辑科目映射",
+      "ownerAggregate": "AcctMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "AcctMap_Delete",
+      "name": "删除科目映射",
+      "ownerAggregate": "AcctMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "AcctMapValue_Maintain",
+      "name": "维护科目映射对照值",
+      "ownerAggregate": "AcctMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgAcct_Create",
+      "name": "新增组织科目",
+      "ownerAggregate": "OrgAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OrgAcct_Delete",
+      "name": "删除组织科目",
+      "ownerAggregate": "OrgAcct",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudDim_Create",
+      "name": "新增预算维度",
+      "ownerAggregate": "BudDim",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudDim_Update",
+      "name": "编辑预算维度",
+      "ownerAggregate": "BudDim",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudDim_Delete",
+      "name": "删除预算维度",
+      "ownerAggregate": "BudDim",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimVal_Create",
+      "name": "新增预算维值",
+      "ownerAggregate": "DimVal",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimVal_Update",
+      "name": "编辑预算维值",
+      "ownerAggregate": "DimVal",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimVal_Delete",
+      "name": "删除预算维值",
+      "ownerAggregate": "DimVal",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimMap_Create",
+      "name": "新增维度映射",
+      "ownerAggregate": "DimMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimMap_Update",
+      "name": "编辑维度映射",
+      "ownerAggregate": "DimMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimMap_Delete",
+      "name": "删除维度映射",
+      "ownerAggregate": "DimMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimValMap_Create",
+      "name": "新增维值映射",
+      "ownerAggregate": "DimValMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimValMap_Update",
+      "name": "编辑维值映射",
+      "ownerAggregate": "DimValMap",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DimValMap_Delete",
+      "name": "删除维值映射",
+      "ownerAggregate": "DimValMap",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [
+    {
+      "term": "预算组织",
+      "english": "BudOrg",
+      "scope": "business"
+    },
+    {
+      "term": "预算组织映射",
+      "english": "OrgMap",
+      "scope": "business"
+    },
+    {
+      "term": "预算科目",
+      "english": "BudAcct",
+      "scope": "business"
+    },
+    {
+      "term": "预算科目映射",
+      "english": "AcctMap",
+      "scope": "business"
+    },
+    {
+      "term": "预算组织科目维护",
+      "english": "OrgAcct",
+      "scope": "business"
+    },
+    {
+      "term": "预算维度",
+      "english": "BudDim",
+      "scope": "business"
+    },
+    {
+      "term": "预算维值",
+      "english": "DimVal",
+      "scope": "business"
+    },
+    {
+      "term": "预算维度映射",
+      "english": "DimMap",
+      "scope": "business"
+    },
+    {
+      "term": "预算维值映射",
+      "english": "DimValMap",
+      "scope": "business"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-BASECFG-IMPORT-001",
+      "name": "主数据导入流程",
+      "activitySequence": [
+        {
+          "activityId": "A01",
+          "activityName": "开始"
+        },
+        {
+          "activityId": "A02",
+          "activityName": "上传Excel模板",
+          "behaviorId": "BudOrg_Import",
+          "behaviorName": "导入预算组织",
+          "aggregateAlias": "BudOrg",
+          "aggregateName": "预算组织",
+          "roleId": "ROLE-ADMIN"
+        },
+        {
+          "activityId": "A03",
+          "activityName": "校验编码唯一性"
+        },
+        {
+          "activityId": "A04",
+          "activityName": "批量落库",
+          "behaviorId": "BudOrg_Import",
+          "behaviorName": "导入预算组织",
+          "aggregateAlias": "BudOrg",
+          "aggregateName": "预算组织"
+        },
+        {
+          "activityId": "A05",
+          "activityName": "结束"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算查询",
+  "domain_abbr": "query",
+  "pcf_code": "hw-style-pcf.7.3",
+  "skeletonGeneratedAt": "2026-11-27T10:15:16.345Z",
+  "skeletonSource": "dsh-ontology",
+  "model_files": [
+    "m1-query-object-model.yaml",
+    "m2-query-behavior-model.yaml",
+    "m3-query-rule-model.yaml",
+    "m5-query-actor-model.yaml",
+    "m6-query-flow-model.yaml",
+    "m7-query-report-model.yaml",
+    "mu-query-ui-model.yaml"
+  ]
+}

@@ -1,0 +1,6 @@
+model_type: RULE
+version: '2.1'
+domain: 预算控制
+rules: []
+
+# TODO: 补充业务规则（人工决策，不可从流程推导）

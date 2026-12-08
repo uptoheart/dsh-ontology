@@ -1,0 +1,6 @@
+model_type: REPORT
+version: '2.1'
+domain: 预算编制
+query_reports: []
+
+# TODO: 补充报表（人工决策）

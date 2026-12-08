@@ -1,0 +1,59 @@
+model_type: BEHAVIOR
+version: '2.1'
+domain: 规则配置
+behaviors:
+  - id: BudCat_Create
+    name: 新增预算类别
+    ownerEntity: AGG-BUDCAT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudCat_Update
+    name: 编辑预算类别
+    ownerEntity: AGG-BUDCAT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudCat_Toggle
+    name: 启停预算类别
+    ownerEntity: AGG-BUDCAT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudModel_Create
+    name: 新增预算模型
+    ownerEntity: AGG-BUDMODEL-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudModel_Update
+    name: 编辑预算模型
+    ownerEntity: AGG-BUDMODEL-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: CtrlStrategy_Create
+    name: 新增控制策略
+    ownerEntity: AGG-CTRLSTRATEGY-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: CtrlStrategy_Publish
+    name: 发布控制策略
+    ownerEntity: AGG-CTRLSTRATEGY-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-PUBLISH-CONFLICT
+  - id: CtrlStrategy_Unpublish
+    name: 取消发布
+    ownerEntity: AGG-CTRLSTRATEGY-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: CtrlRule_Create
+    name: 新增控制规则
+    ownerEntity: AGG-CTRLRULE-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []

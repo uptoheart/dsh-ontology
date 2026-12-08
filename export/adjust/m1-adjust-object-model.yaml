@@ -1,0 +1,67 @@
+model_type: OBJECT
+version: '2.1'
+domain: 预算调整
+aggregates:
+  - id: AGG-ADJUST-001
+    name: 预算调整单
+    alias: Adjust
+    description: 预算调整单（追加/调减）
+    tags:
+      - 预算调整
+    lifecycle:
+      - 草稿
+      - 审批中
+      - 审批通过
+      - 已退回
+    attributes:
+      - name: adjustNo
+        label: 调整单号
+        type: String
+        required: true
+        unique: true
+      - name: adjustType
+        label: 调整类型
+        type: Enum
+        enumValues:
+          - INCREASE
+          - DECREASE
+        required: true
+      - name: modelId
+        label: 预算模型
+        type: String
+        required: true
+      - name: orgId
+        label: 预算组织
+        type: String
+        required: true
+      - name: budgetYear
+        label: 预算年度
+        type: String
+        required: true
+      - name: adjustAmount
+        label: 调整金额
+        type: Decimal
+        required: false
+      - name: adjustQuantity
+        label: 调整数量
+        type: Decimal
+        required: false
+      - name: adjustReason
+        label: 调整原因
+        type: String
+        required: false
+      - name: docStatus
+        label: 单据状态
+        type: Enum
+        enumValues:
+          - DRAFT
+          - APPROVING
+          - APPROVED
+          - REJECTED
+        required: true
+        defaultValue: DRAFT
+    entities: []
+    invariants: []
+    tableName: adjust
+data_dictionaries: []
+aggregate_associations: []

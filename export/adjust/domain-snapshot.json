@@ -1,0 +1,88 @@
+{
+  "domainAbbr": "adjust",
+  "domainCode": "hw-style-pcf.adjust",
+  "domainName": "预算调整",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [
+    {
+      "id": "AGG-ADJUST-001",
+      "name": "预算调整单",
+      "alias": "Adjust",
+      "lifecycle": [
+        "草稿",
+        "审批中",
+        "审批通过",
+        "已退回"
+      ],
+      "tags": [
+        "预算调整"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "Adjust_Create",
+      "name": "新增调整单",
+      "ownerAggregate": "Adjust",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Adjust_Submit",
+      "name": "提交调整单",
+      "ownerAggregate": "Adjust",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Adjust_Approve",
+      "name": "审批调整单",
+      "ownerAggregate": "Adjust",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Adjust_Reject",
+      "name": "退回调整单",
+      "ownerAggregate": "Adjust",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [
+    {
+      "term": "预算调整单",
+      "english": "Adjust",
+      "scope": "business"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-ADJUST-APPROVAL-001",
+      "name": "预算调整审批流",
+      "activitySequence": [
+        {
+          "activityId": "P01",
+          "activityName": "开始"
+        },
+        {
+          "activityId": "P02",
+          "activityName": "审批",
+          "behaviorId": "Adjust_Approve",
+          "behaviorName": "审批调整单",
+          "aggregateAlias": "Adjust",
+          "aggregateName": "预算调整单",
+          "roleId": "ROLE-ADMIN"
+        },
+        {
+          "activityId": "P03",
+          "activityName": "审批判断"
+        },
+        {
+          "activityId": "P04",
+          "activityName": "通过结束"
+        },
+        {
+          "activityId": "P05",
+          "activityName": "退回结束"
+        }
+      ]
+    }
+  ]
+}

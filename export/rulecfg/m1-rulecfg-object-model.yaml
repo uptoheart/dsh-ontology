@@ -1,0 +1,221 @@
+model_type: OBJECT
+version: '2.1'
+domain: 规则配置
+aggregates:
+  - id: AGG-BUDCAT-001
+    name: 预算类别
+    alias: BudCat
+    description: 预算分类（费用/资本性）
+    tags:
+      - 规则配置
+    lifecycle:
+      - 启用
+      - 停用
+    attributes:
+      - name: categoryCode
+        label: 类别编码
+        type: String
+        required: true
+        unique: true
+      - name: categoryName
+        label: 类别名称
+        type: String
+        required: true
+        unique: true
+      - name: categoryNature
+        label: 类别性质
+        type: Enum
+        enumValues:
+          - CAPITAL
+          - EXPENSE
+        required: true
+      - name: useStatus
+        label: 使用状态
+        type: Enum
+        enumValues:
+          - '0'
+          - '1'
+        required: true
+        defaultValue: '0'
+    entities: []
+    invariants: []
+    tableName: budcat
+  - id: AGG-BUDMODEL-001
+    name: 预算模型
+    alias: BudModel
+    description: 预算编制/管控模型（维度+度量单位）
+    tags:
+      - 规则配置
+    lifecycle:
+      - 启用
+      - 停用
+    attributes:
+      - name: modelCode
+        label: 模型编码
+        type: String
+        required: true
+        unique: true
+      - name: modelName
+        label: 模型名称
+        type: String
+        required: true
+        unique: true
+      - name: categoryId
+        label: 所属预算类别
+        type: AggregateRootRef
+        targetAggregate: AGG-BUDCAT-001
+        required: true
+      - name: measureUnit
+        label: 度量单位
+        type: Enum
+        enumValues:
+          - '10'
+          - '20'
+          - '30'
+        required: true
+        defaultValue: '20'
+      - name: useStatus
+        label: 使用状态
+        type: Enum
+        enumValues:
+          - '0'
+          - '1'
+        required: true
+        defaultValue: '0'
+    entities:
+      - name: 模型维度关系
+        alias: BudModelDim
+        localId: relationId
+        cardinality: ONE_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: dimId
+            label: 预算维度
+            type: String
+            required: true
+        tableName: budmodel_dim
+    invariants: []
+    tableName: budmodel
+  - id: AGG-CTRLSTRATEGY-001
+    name: 预算控制策略
+    alias: CtrlStrategy
+    description: 管控适用范围+控制方式
+    tags:
+      - 规则配置
+    lifecycle:
+      - 未发布
+      - 已发布
+    attributes:
+      - name: strategyCode
+        label: 策略编码
+        type: String
+        required: true
+        unique: true
+      - name: strategyName
+        label: 策略名称
+        type: String
+        required: true
+        unique: true
+      - name: modelId
+        label: 适用预算模型
+        type: AggregateRootRef
+        targetAggregate: AGG-BUDMODEL-001
+        required: true
+      - name: orgId
+        label: 适用预算组织
+        type: String
+        required: true
+      - name: controlMode
+        label: 控制方式
+        type: Enum
+        enumValues:
+          - RIGID
+          - FLEXIBLE
+        required: true
+        defaultValue: RIGID
+      - name: isControl
+        label: 是否控制
+        type: Enum
+        enumValues:
+          - '0'
+          - '1'
+        required: true
+        defaultValue: '1'
+      - name: warnThreshold
+        label: 预警阈值
+        type: String
+        required: false
+      - name: publishStatus
+        label: 发布状态
+        type: Enum
+        enumValues:
+          - UNPUBLISH
+          - PUBLISHED
+        required: true
+        defaultValue: UNPUBLISH
+    entities: []
+    invariants: []
+    tableName: ctrlstrategy
+  - id: AGG-CTRLRULE-001
+    name: 预算控制规则
+    alias: CtrlRule
+    description: 策略下的具体管控规则
+    tags:
+      - 规则配置
+    lifecycle:
+      - 有效
+      - 已锁定
+    attributes:
+      - name: ruleCode
+        label: 规则编码
+        type: String
+        required: true
+        unique: true
+      - name: ruleName
+        label: 规则名称
+        type: String
+        required: true
+      - name: strategyId
+        label: 所属控制策略
+        type: AggregateRootRef
+        targetAggregate: AGG-CTRLSTRATEGY-001
+        required: true
+      - name: controlAction
+        label: 管控动作
+        type: Enum
+        enumValues:
+          - '1001'
+          - '1002'
+          - '1003'
+          - '1004'
+        required: true
+      - name: matchModelId
+        label: 匹配预算模型
+        type: String
+        required: false
+    entities: []
+    invariants: []
+    tableName: ctrlrule
+data_dictionaries: []
+aggregate_associations:
+  - id: ASSOC-AGG-BUDMODEL-001-AGG-BUDCAT-001
+    sourceAggregate: AGG-BUDMODEL-001
+    targetAggregate: AGG-BUDCAT-001
+    associationType: REFERENCE
+    sourceRole: has 预算类别
+    targetRole: belongs to 预算模型
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-CTRLSTRATEGY-001-AGG-BUDMODEL-001
+    sourceAggregate: AGG-CTRLSTRATEGY-001
+    targetAggregate: AGG-BUDMODEL-001
+    associationType: REFERENCE
+    sourceRole: has 预算模型
+    targetRole: belongs to 预算控制策略
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-CTRLRULE-001-AGG-CTRLSTRATEGY-001
+    sourceAggregate: AGG-CTRLRULE-001
+    targetAggregate: AGG-CTRLSTRATEGY-001
+    associationType: REFERENCE
+    sourceRole: has 预算控制策略
+    targetRole: belongs to 预算控制规则
+    cardinality: ONE_TO_MANY

@@ -1,0 +1,698 @@
+model_type: OBJECT
+version: '2.1'
+domain: 预算控制
+aggregates:
+  - id: AGG-CONTROL-OBJECT-001
+    name: 控制对象
+    alias: ControlObject
+    description: 预算管控的业务入口定义，包含控制对象数据对象（数据对象及其字段），关联操作类型和若干控制对象模型
+    tags:
+      - 核心域
+      - 配置
+    lifecycle:
+      - 启用
+      - 停用
+      - 废弃
+    attributes:
+      - name: controlObjectCode
+        label: 控制对象编码
+        type: String
+        required: true
+        unique: true
+      - name: controlObjectName
+        label: 控制对象名称
+        type: String
+        required: true
+      - name: useStatus
+        label: 使用状态
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-USE-STATUS
+          typeCode: USE_STATUS
+        required: true
+        defaultValue: '0'
+      - name: description
+        label: 说明
+        type: String
+        required: false
+    entities:
+      - name: 控制对象数据对象
+        alias: ControlObjectDataObject
+        localId: dataObjectId
+        description: 控制对象包含的数据对象，数据对象下挂控制数据对象字段
+        cardinality: ONE_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: dataObjectId
+            label: 数据对象
+            type: AggregateRootRef
+            targetAggregate: AGG-DATA-OBJECT-001
+            required: true
+        tableName: object_data_object
+    invariants: []
+    tableName: object
+  - id: AGG-CONTROL-OBJECT-MODEL-001
+    name: 控制对象模型
+    alias: ControlObjectModel
+    description: 控制对象下的模型分组，关联来源视图、生效条件、字段转换模板
+    tags:
+      - 核心域
+      - 配置
+    lifecycle:
+      - 启用
+      - 停用
+    attributes:
+      - name: modelCode
+        label: 模型编码
+        type: String
+        required: true
+        unique: true
+      - name: modelName
+        label: 模型名称
+        type: String
+        required: true
+      - name: controlObjectId
+        label: 所属控制对象
+        type: AggregateRootRef
+        targetAggregate: AGG-CONTROL-OBJECT-001
+        required: true
+      - name: budgetModelId
+        label: 预算模型编码
+        type: String
+        required: true
+      - name: budgetModelCode
+        label: 预算模型编码（兼容列）
+        type: String
+        required: false
+      - name: sourceSystemCode
+        label: 来源业务系统编码
+        type: String
+        required: true
+      - name: useStatus
+        label: 使用状态
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-USE-STATUS
+          typeCode: USE_STATUS
+        required: true
+        defaultValue: '0'
+    entities:
+      - name: 模型来源视图
+        alias: ModelSourceView
+        localId: viewCode
+        description: 控制对象模型的来源视图，由行表(HEAD)和列表(LINE)两类数据对象连接构成
+        cardinality: ONE_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: viewCode
+            label: 视图编码
+            type: String
+            required: true
+          - name: modelId
+            label: 所属模型（兼容列）
+            type: String
+            required: false
+          - name: viewRole
+            label: 视图角色
+            type: Enum
+            enumValues:
+              - HEAD
+              - LINE
+            required: true
+            defaultValue: HEAD
+          - name: mainDataObjectId
+            label: 主数据对象
+            type: AggregateRootRef
+            targetAggregate: AGG-DATA-OBJECT-001
+            required: true
+        tableName: model_source_view
+      - name: 模型生效条件
+        alias: ModelEffectCondition
+        localId: conditionId
+        description: 模型生效条件，按分组序号组织，组内AND、组间OR
+        cardinality: ZERO_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: conditionGroupNo
+            label: 条件分组序号
+            type: Integer
+            required: true
+          - name: modelId
+            label: 所属模型（兼容列）
+            type: String
+            required: false
+          - name: fieldCode
+            label: 字段编码
+            type: String
+            required: true
+          - name: operator
+            label: 操作符
+            type: Enum
+            enumValues:
+              - EQ
+              - NE
+              - GT
+              - LT
+              - IN
+              - LIKE
+            required: true
+          - name: fieldValue
+            label: 条件值
+            type: String
+            required: true
+        tableName: model_effect_cond
+      - name: 字段转换模板
+        alias: ConvertTemplate
+        localId: templateCode
+        description: 字段转换模板，控制对象模型与预算模型 1:1
+        cardinality: ZERO_OR_ONE
+        cascadeDelete: true
+        attributes:
+          - name: templateCode
+            label: 模板编码
+            type: String
+            required: true
+          - name: modelId
+            label: 所属模型（兼容列）
+            type: String
+            required: false
+          - name: sourceModelCode
+            label: 对象模型编码
+            type: String
+            required: true
+          - name: targetBudgetModelCode
+            label: 目标预算模型编码
+            type: String
+            required: true
+        entities:
+          - name: 字段转换定义
+            alias: FieldConvertDefine
+            localId: convertDefineId
+            description: 字段转换定义明细
+            cardinality: ONE_OR_MORE
+            cascadeDelete: true
+            attributes:
+              - name: convertType
+                label: 转换类型
+                type: DictionaryRef
+                dictionaryRef:
+                  dictionaryId: DICT-CONVERT-TYPE
+                  typeCode: CONVERT_TYPE
+                required: true
+              - name: sourceFieldCode
+                label: 来源字段编码
+                type: String
+                required: false
+              - name: templateId
+                label: 所属转换模板（兼容列）
+                type: String
+                required: false
+              - name: targetFieldCode
+                label: 目标字段编码
+                type: String
+                required: true
+            tableName: field_convert_def
+        tableName: convert_template
+    invariants: []
+    tableName: object_model
+  - id: AGG-DATA-OBJECT-001
+    name: 数据对象
+    alias: DataObject
+    description: 业务请求中承载数据的对象（如 headData/lineData 的数据字段集合）
+    tags:
+      - 核心域
+      - 配置
+    lifecycle:
+      - 启用
+      - 停用
+    attributes:
+      - name: dataObjectCode
+        label: 数据对象编码
+        type: String
+        required: true
+        unique: true
+      - name: dataObjectName
+        label: 数据对象名称
+        type: String
+        required: true
+      - name: useStatus
+        label: 使用状态
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-USE-STATUS
+          typeCode: USE_STATUS
+        required: true
+        defaultValue: '0'
+    entities:
+      - name: 数据对象字段
+        alias: DataObjectField
+        localId: fieldCode
+        description: 数据对象字段，含字段标识（ROW_ID/FORM_AMOUNT/CURRENCY/PRE_DOC_NO 等）
+        cardinality: ONE_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: fieldCode
+            label: 字段编码
+            type: String
+            required: true
+          - name: fieldName
+            label: 字段名称
+            type: String
+            required: true
+          - name: fieldSign
+            label: 字段标识
+            type: Enum
+            enumValues:
+              - ROW_ID
+              - FORM_AMOUNT
+              - FORM_QUANTITY
+              - CURRENCY
+              - PRE_DOC_NO
+              - PRE_DOC_LINE_NO
+            required: false
+          - name: required
+            label: 是否必填
+            type: Boolean
+            required: true
+            defaultValue: false
+        tableName: data_object_field
+    invariants: []
+    tableName: data_object
+  - id: AGG-OPERATION-TYPE-001
+    name: 操作类型
+    alias: OperationType
+    description: 业务操作分类（submit/cost/adjust 等），提交映射到占用动作、驳回映射到释放占用动作
+    tags:
+      - 核心域
+      - 配置
+    lifecycle:
+      - 启用
+      - 停用
+    attributes:
+      - name: operationTypeCode
+        label: 操作类型编码
+        type: String
+        required: true
+        unique: true
+      - name: operationTypeName
+        label: 操作类型名称
+        type: String
+        required: true
+      - name: controlActionCode
+        label: 提交管控动作编码
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-CONTROL-ACTION
+          typeCode: CONTROL_ACTION
+        required: true
+      - name: rejectActionCode
+        label: 驳回释放动作编码
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-CONTROL-ACTION
+          typeCode: CONTROL_ACTION
+        required: true
+        defaultValue: '1002'
+      - name: needConvert
+        label: 是否需要字段转换
+        type: Boolean
+        required: true
+        defaultValue: false
+      - name: useStatus
+        label: 使用状态
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-USE-STATUS
+          typeCode: USE_STATUS
+        required: true
+        defaultValue: '0'
+    entities:
+      - name: 操作类型适用范围
+        alias: OperationTypeApplyScope
+        localId: applyScopeId
+        description: 操作类型适用的范围，可应用到控制对象、控制对象模型或通用（全部对象）
+        cardinality: ZERO_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: scopeType
+            label: 适用范围类型
+            type: Enum
+            enumValues:
+              - CONTROL_OBJECT
+              - MODEL
+              - GENERAL
+            required: true
+            defaultValue: CONTROL_OBJECT
+          - name: controlObjectId
+            label: 控制对象
+            type: AggregateRootRef
+            targetAggregate: AGG-CONTROL-OBJECT-001
+            required: false
+          - name: controlObjectModelId
+            label: 控制对象模型
+            type: AggregateRootRef
+            targetAggregate: AGG-CONTROL-OBJECT-MODEL-001
+            required: false
+        tableName: operation_type_apply_scope
+    invariants: []
+    tableName: operation_type
+  - id: AGG-EXECUTION-REQUEST-001
+    name: 执行请求
+    alias: ExecutionRequest
+    description: 一次预算执行请求的完整记录（幂等 + 回放）
+    tags:
+      - 核心域
+      - 执行
+    lifecycle:
+      - 已接收
+      - 处理中
+      - 成功
+      - 预警
+      - 拒绝
+      - 冲突
+      - 失败
+    attributes:
+      - name: requestId
+        label: 请求ID
+        type: String
+        required: true
+      - name: sourceSystemCode
+        label: 来源系统编码
+        type: String
+        required: true
+      - name: tenantId
+        label: 租户ID
+        type: String
+        required: true
+      - name: controlObjectCode
+        label: 控制对象编码
+        type: String
+        required: true
+      - name: formId
+        label: 业务单据ID
+        type: String
+        required: true
+      - name: billCode
+        label: 业务单据号
+        type: String
+        required: true
+      - name: applicantDate
+        label: 申请日期
+        type: DateTime
+        required: true
+      - name: applicantUser
+        label: 申请人
+        type: String
+        required: true
+      - name: operationTypeCode
+        label: 操作类型编码
+        type: String
+        required: true
+      - name: controlAction
+        label: 实际管控动作
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-CONTROL-ACTION
+          typeCode: CONTROL_ACTION
+        required: true
+      - name: requestHash
+        label: 规范化请求哈希
+        type: String
+        required: true
+      - name: requestBody
+        label: 原始请求快照
+        type: String
+        required: true
+      - name: responseBody
+        label: 终态响应快照
+        type: String
+        required: false
+      - name: requestStatus
+        label: 请求状态
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-REQUEST-STATUS
+          typeCode: REQUEST_STATUS
+        required: true
+        defaultValue: RECEIVED
+      - name: errorCode
+        label: 错误码
+        type: String
+        required: false
+      - name: traceId
+        label: 追踪ID
+        type: String
+        required: false
+    entities: []
+    invariants:
+      - name: 幂等键唯一
+        expression: UNIQUE(tenantId, sourceSystemCode, requestId)
+        violationMessage: 同一来源系统下请求ID重复
+        enforcedAt: ON_CREATE
+    tableName: exec_request
+  - id: AGG-BUDGET-LEDGER-ENTRY-001
+    name: 预算台账流水
+    alias: BudgetLedgerEntry
+    description: 追加式预算变动事实记录（有符号变动 + 因果链）
+    tags:
+      - 核心域
+      - 台账
+    lifecycle:
+      - 有效
+      - 已归档
+    attributes:
+      - name: execRequestId
+        label: 产生本流水的执行请求
+        type: AggregateRootRef
+        targetAggregate: AGG-EXECUTION-REQUEST-001
+        required: true
+      - name: factId
+        label: 预算事实ID
+        type: String
+        required: true
+        unique: true
+      - name: subjectBillCode
+        label: 预算归属单据号
+        type: String
+        required: true
+      - name: budgetPeriod
+        label: 预算期间
+        type: String
+        required: true
+      - name: currencyCode
+        label: 币种编码
+        type: String
+        required: true
+      - name: occupyAmount
+        label: 占用金额（有符号）
+        type: Decimal
+        required: false
+      - name: occupyQuantity
+        label: 占用数量（有符号）
+        type: Decimal
+        required: false
+      - name: actualAmount
+        label: 实际金额（有符号）
+        type: Decimal
+        required: false
+      - name: actualQuantity
+        label: 实际数量（有符号）
+        type: Decimal
+        required: false
+      - name: budgetModelCode
+        label: 预算模型编码
+        type: String
+        required: true
+      - name: measureUnit
+        label: 度量单位
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-MEASURE-UNIT
+          typeCode: MEASURE_UNIT
+        required: true
+      - name: ledgerType
+        label: 台账类型
+        type: DictionaryRef
+        dictionaryRef:
+          dictionaryId: DICT-LEDGER-TYPE
+          typeCode: LEDGER_TYPE
+        required: true
+      - name: ledgerStatus
+        label: 有效状态
+        type: Enum
+        enumValues:
+          - VALID
+          - ARCHIVED
+        required: true
+        defaultValue: VALID
+      - name: originLedgerId
+        label: 因果来源台账
+        type: AggregateRootRef
+        targetAggregate: AGG-BUDGET-LEDGER-ENTRY-001
+        required: false
+      - name: dimensionHash
+        label: 维度组合哈希
+        type: String
+        required: true
+      - name: dimensionJson
+        label: 维度完整JSON快照
+        type: String
+        required: false
+      - name: engineBatchId
+        label: 引擎批次号
+        type: String
+        required: false
+    entities: []
+    invariants: []
+    tableName: budget_ledger
+  - id: AGG-BILL-STATE-001
+    name: 单据状态
+    alias: BillState
+    description: 每张业务单据的并发锁和最新成功请求指针
+    tags:
+      - 核心域
+      - 并发
+    lifecycle:
+      - 有效
+    attributes:
+      - name: sourceSystemCode
+        label: 来源系统编码
+        type: String
+        required: true
+      - name: billCode
+        label: 业务单据号
+        type: String
+        required: true
+      - name: formId
+        label: 业务单据平台ID
+        type: String
+        required: false
+      - name: latestSuccessExecRequestId
+        label: 最近成功执行请求
+        type: AggregateRootRef
+        targetAggregate: AGG-EXECUTION-REQUEST-001
+        required: false
+      - name: latestSuccessOperationType
+        label: 最近成功操作类型
+        type: String
+        required: false
+    entities: []
+    invariants:
+      - name: 锁身份唯一
+        expression: UNIQUE(tenantId, sourceSystemCode, billCode)
+        violationMessage: 同一来源系统下单据号重复
+        enforcedAt: ON_CREATE
+    tableName: bill_state
+  - id: AGG-SOURCE-VIEW-JOIN-001
+    name: 连接对象
+    alias: SourceViewJoin
+    description: 模型来源视图的关联对象，定义与右侧数据对象的连接方式（左连接等）
+    tags:
+      - 核心域
+      - 配置
+    lifecycle:
+      - 有效
+    attributes:
+      - name: modelId
+        label: 所属模型
+        type: AggregateRootRef
+        targetAggregate: AGG-CONTROL-OBJECT-MODEL-001
+        required: true
+      - name: joinType
+        label: 连接类型
+        type: Enum
+        enumValues:
+          - LEFT
+          - INNER
+        required: true
+        defaultValue: LEFT
+      - name: rightDataObjectId
+        label: 右侧数据对象
+        type: AggregateRootRef
+        targetAggregate: AGG-DATA-OBJECT-001
+        required: true
+      - name: rightObjectCode
+        label: 右侧对象编码（兼容列）
+        type: String
+        required: false
+    entities:
+      - name: 连接条件
+        alias: JoinCondition
+        localId: conditionNo
+        description: 连接对象的字段连接条件（左字段 操作符 右字段）
+        cardinality: ONE_OR_MORE
+        cascadeDelete: true
+        attributes:
+          - name: conditionNo
+            label: 条件序号
+            type: Integer
+            required: true
+          - name: joinId
+            label: 所属连接（兼容列）
+            type: AggregateRootRef
+            targetAggregate: AGG-SOURCE-VIEW-JOIN-001
+            required: false
+          - name: leftFieldCode
+            label: 左字段编码
+            type: String
+            required: true
+          - name: operator
+            label: 操作符
+            type: Enum
+            enumValues:
+              - EQ
+              - NE
+              - GT
+              - LT
+            required: true
+          - name: rightFieldCode
+            label: 右字段编码
+            type: String
+            required: true
+        tableName: view_join_cond
+    invariants: []
+    tableName: source_view_join
+data_dictionaries: []
+aggregate_associations:
+  - id: ASSOC-AGG-CONTROL-OBJECT-MODEL-001-AGG-CONTROL-OBJECT-001
+    sourceAggregate: AGG-CONTROL-OBJECT-MODEL-001
+    targetAggregate: AGG-CONTROL-OBJECT-001
+    associationType: REFERENCE
+    sourceRole: has 控制对象
+    targetRole: belongs to 控制对象模型
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-BUDGET-LEDGER-ENTRY-001-AGG-EXECUTION-REQUEST-001
+    sourceAggregate: AGG-BUDGET-LEDGER-ENTRY-001
+    targetAggregate: AGG-EXECUTION-REQUEST-001
+    associationType: REFERENCE
+    sourceRole: has 执行请求
+    targetRole: belongs to 预算台账流水
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-BUDGET-LEDGER-ENTRY-001-AGG-BUDGET-LEDGER-ENTRY-001
+    sourceAggregate: AGG-BUDGET-LEDGER-ENTRY-001
+    targetAggregate: AGG-BUDGET-LEDGER-ENTRY-001
+    associationType: REFERENCE
+    sourceRole: has 预算台账流水
+    targetRole: belongs to 预算台账流水
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-BILL-STATE-001-AGG-EXECUTION-REQUEST-001
+    sourceAggregate: AGG-BILL-STATE-001
+    targetAggregate: AGG-EXECUTION-REQUEST-001
+    associationType: REFERENCE
+    sourceRole: has 执行请求
+    targetRole: belongs to 单据状态
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-SOURCE-VIEW-JOIN-001-AGG-CONTROL-OBJECT-MODEL-001
+    sourceAggregate: AGG-SOURCE-VIEW-JOIN-001
+    targetAggregate: AGG-CONTROL-OBJECT-MODEL-001
+    associationType: REFERENCE
+    sourceRole: has 控制对象模型
+    targetRole: belongs to 连接对象
+    cardinality: ONE_TO_MANY
+  - id: ASSOC-AGG-SOURCE-VIEW-JOIN-001-AGG-DATA-OBJECT-001
+    sourceAggregate: AGG-SOURCE-VIEW-JOIN-001
+    targetAggregate: AGG-DATA-OBJECT-001
+    associationType: REFERENCE
+    sourceRole: has 数据对象
+    targetRole: belongs to 连接对象
+    cardinality: ONE_TO_MANY

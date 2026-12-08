@@ -1,0 +1,212 @@
+model_type: BEHAVIOR
+version: '2.1'
+domain: 预算控制基础配置
+behaviors:
+  - id: BudOrg_Create
+    name: 新增预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudOrg_Update
+    name: 编辑预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudOrg_Delete
+    name: 删除预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudOrg_Toggle
+    name: 启停预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudOrg_Import
+    name: 导入预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudOrg_Export
+    name: 导出预算组织
+    ownerEntity: AGG-BUDORG-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: OrgMap_Create
+    name: 新增组织映射
+    ownerEntity: AGG-ORGMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: OrgMap_Update
+    name: 编辑组织映射
+    ownerEntity: AGG-ORGMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-ORGMAP-EDIT-GUARD
+  - id: OrgMap_Delete
+    name: 删除组织映射
+    ownerEntity: AGG-ORGMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-ORGMAP-DELETE-GUARD
+  - id: OrgMap_Toggle
+    name: 启停组织映射
+    ownerEntity: AGG-ORGMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-ORGMAP-DISABLE-GUARD
+  - id: OrgMapValue_Maintain
+    name: 维护组织映射对照值
+    ownerEntity: AGG-ORGMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudAcct_Create
+    name: 新增预算科目
+    ownerEntity: AGG-BUDACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudAcct_Update
+    name: 编辑预算科目
+    ownerEntity: AGG-BUDACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudAcct_Delete
+    name: 删除预算科目
+    ownerEntity: AGG-BUDACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudAcct_Toggle
+    name: 启停预算科目
+    ownerEntity: AGG-BUDACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: AcctMap_Create
+    name: 新增科目映射
+    ownerEntity: AGG-ACCTMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: AcctMap_Update
+    name: 编辑科目映射
+    ownerEntity: AGG-ACCTMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-ACCTMAP-EDIT-GUARD
+  - id: AcctMap_Delete
+    name: 删除科目映射
+    ownerEntity: AGG-ACCTMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: AcctMapValue_Maintain
+    name: 维护科目映射对照值
+    ownerEntity: AGG-ACCTMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: OrgAcct_Create
+    name: 新增组织科目
+    ownerEntity: AGG-ORGACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: OrgAcct_Delete
+    name: 删除组织科目
+    ownerEntity: AGG-ORGACCT-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudDim_Create
+    name: 新增预算维度
+    ownerEntity: AGG-BUDDIM-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudDim_Update
+    name: 编辑预算维度
+    ownerEntity: AGG-BUDDIM-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: BudDim_Delete
+    name: 删除预算维度
+    ownerEntity: AGG-BUDDIM-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: DimVal_Create
+    name: 新增预算维值
+    ownerEntity: AGG-DIMVAL-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: DimVal_Update
+    name: 编辑预算维值
+    ownerEntity: AGG-DIMVAL-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: DimVal_Delete
+    name: 删除预算维值
+    ownerEntity: AGG-DIMVAL-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: DimMap_Create
+    name: 新增维度映射
+    ownerEntity: AGG-DMMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-DIMMAP-VALIDATE
+  - id: DimMap_Update
+    name: 编辑维度映射
+    ownerEntity: AGG-DMMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-DIMMAP-EDIT-GUARD
+  - id: DimMap_Delete
+    name: 删除维度映射
+    ownerEntity: AGG-DMMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-DIMMAP-DELETE-GUARD
+  - id: DimValMap_Create
+    name: 新增维值映射
+    ownerEntity: AGG-DIMVALMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-DIMVALMAP-VALIDATE
+      - RULE-DIMVALMAP-UNIQUE
+  - id: DimValMap_Update
+    name: 编辑维值映射
+    ownerEntity: AGG-DIMVALMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules:
+      - RULE-DIMVALMAP-VALIDATE
+  - id: DimValMap_Delete
+    name: 删除维值映射
+    ownerEntity: AGG-DIMVALMAP-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []

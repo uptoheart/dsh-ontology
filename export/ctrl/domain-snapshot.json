@@ -1,0 +1,323 @@
+{
+  "domainAbbr": "ctrl",
+  "domainCode": "hw-style-pcf.ctrl",
+  "domainName": "预算控制",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [
+    {
+      "id": "AGG-CONTROL-OBJECT-001",
+      "name": "控制对象",
+      "alias": "ControlObject",
+      "lifecycle": [
+        "启用",
+        "停用",
+        "废弃"
+      ],
+      "tags": [
+        "核心域",
+        "配置"
+      ]
+    },
+    {
+      "id": "AGG-CONTROL-OBJECT-MODEL-001",
+      "name": "控制对象模型",
+      "alias": "ControlObjectModel",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "核心域",
+        "配置"
+      ]
+    },
+    {
+      "id": "AGG-DATA-OBJECT-001",
+      "name": "数据对象",
+      "alias": "DataObject",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "核心域",
+        "配置"
+      ]
+    },
+    {
+      "id": "AGG-OPERATION-TYPE-001",
+      "name": "操作类型",
+      "alias": "OperationType",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "核心域",
+        "配置"
+      ]
+    },
+    {
+      "id": "AGG-EXECUTION-REQUEST-001",
+      "name": "执行请求",
+      "alias": "ExecutionRequest",
+      "lifecycle": [
+        "已接收",
+        "处理中",
+        "成功",
+        "预警",
+        "拒绝",
+        "冲突",
+        "失败"
+      ],
+      "tags": [
+        "核心域",
+        "执行"
+      ]
+    },
+    {
+      "id": "AGG-BUDGET-LEDGER-ENTRY-001",
+      "name": "预算台账流水",
+      "alias": "BudgetLedgerEntry",
+      "lifecycle": [
+        "有效",
+        "已归档"
+      ],
+      "tags": [
+        "核心域",
+        "台账"
+      ]
+    },
+    {
+      "id": "AGG-BILL-STATE-001",
+      "name": "单据状态",
+      "alias": "BillState",
+      "lifecycle": [
+        "有效"
+      ],
+      "tags": [
+        "核心域",
+        "并发"
+      ]
+    },
+    {
+      "id": "AGG-SOURCE-VIEW-JOIN-001",
+      "name": "连接对象",
+      "alias": "SourceViewJoin",
+      "lifecycle": [
+        "有效"
+      ],
+      "tags": [
+        "核心域",
+        "配置"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "CtrlObj_SaveAsDraft",
+      "name": "保存控制对象草稿",
+      "ownerAggregate": "ControlObject",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlObj_Toggle",
+      "name": "启用/停用控制对象",
+      "ownerAggregate": "ControlObject",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlModel_SaveConfig",
+      "name": "保存控制对象模型配置",
+      "ownerAggregate": "ControlObjectModel",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Budget_Execute",
+      "name": "执行预算",
+      "ownerAggregate": "ExecutionRequest",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "ExecReq_Reserve",
+      "name": "幂等占位",
+      "ownerAggregate": "ExecutionRequest",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Model_Match",
+      "name": "控制对象模型匹配",
+      "ownerAggregate": "ControlObjectModel",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Field_Convert",
+      "name": "运行时字段转换",
+      "ownerAggregate": "ControlObjectModel",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Ledger_Record",
+      "name": "记录台账流水",
+      "ownerAggregate": "BudgetLedgerEntry",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "BillState_Advance",
+      "name": "推进单据成功指针",
+      "ownerAggregate": "BillState",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "ExecReq_RecordFailure",
+      "name": "记录拒绝终态",
+      "ownerAggregate": "ExecutionRequest",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Ledger_Release",
+      "name": "释放占用流水",
+      "ownerAggregate": "BudgetLedgerEntry",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Budget_DeductEngine",
+      "name": "调用预算引擎扣减",
+      "ownerAggregate": "ExecutionRequest",
+      "triggerType": "SYSTEM"
+    },
+    {
+      "id": "Ledger_Search",
+      "name": "查询台账余额",
+      "ownerAggregate": "BudgetLedgerEntry",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Ledger_DrillDown",
+      "name": "查询台账明细",
+      "ownerAggregate": "BudgetLedgerEntry",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "ExecReq_Search",
+      "name": "查询执行请求",
+      "ownerAggregate": "ExecutionRequest",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "OpType_Maintain",
+      "name": "维护操作类型",
+      "ownerAggregate": "OperationType",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "DataObj_Maintain",
+      "name": "维护数据对象",
+      "ownerAggregate": "DataObject",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [
+    {
+      "term": "控制对象",
+      "english": "ControlObject",
+      "scope": "business"
+    },
+    {
+      "term": "控制对象模型",
+      "english": "ControlObjectModel",
+      "scope": "business"
+    },
+    {
+      "term": "数据对象",
+      "english": "DataObject",
+      "scope": "business"
+    },
+    {
+      "term": "操作类型",
+      "english": "OperationType",
+      "scope": "business"
+    },
+    {
+      "term": "执行请求",
+      "english": "ExecutionRequest",
+      "scope": "business"
+    },
+    {
+      "term": "预算台账流水",
+      "english": "BudgetLedgerEntry",
+      "scope": "business"
+    },
+    {
+      "term": "单据状态",
+      "english": "BillState",
+      "scope": "business"
+    },
+    {
+      "term": "连接对象",
+      "english": "SourceViewJoin",
+      "scope": "business"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-BUDGET-EXEC-001",
+      "name": "预算执行全流程",
+      "activitySequence": [
+        {
+          "activityId": "A01",
+          "activityName": "开始"
+        },
+        {
+          "activityId": "A02",
+          "activityName": "预算执行（校验+场景+匹配+转换+占位）",
+          "roleId": "ROLE-ADMIN"
+        },
+        {
+          "activityId": "A03",
+          "activityName": "幂等结果判断"
+        },
+        {
+          "activityId": "A04",
+          "activityName": "调用预算引擎扣减"
+        },
+        {
+          "activityId": "A05",
+          "activityName": "引擎结果判断"
+        },
+        {
+          "activityId": "A06",
+          "activityName": "台账落库",
+          "behaviorId": "Ledger_Record",
+          "behaviorName": "记录台账流水",
+          "aggregateAlias": "BudgetLedgerEntry",
+          "aggregateName": "预算台账流水"
+        },
+        {
+          "activityId": "A07",
+          "activityName": "推进单据成功指针",
+          "behaviorId": "BillState_Advance",
+          "behaviorName": "推进单据成功指针",
+          "aggregateAlias": "BillState",
+          "aggregateName": "单据状态"
+        },
+        {
+          "activityId": "A08",
+          "activityName": "独立事务补记拒绝终态",
+          "behaviorId": "ExecReq_RecordFailure",
+          "behaviorName": "记录拒绝终态",
+          "aggregateAlias": "ExecutionRequest",
+          "aggregateName": "执行请求"
+        },
+        {
+          "activityId": "A09",
+          "activityName": "成功结束"
+        },
+        {
+          "activityId": "A10",
+          "activityName": "拒绝结束"
+        }
+      ]
+    }
+  ]
+}

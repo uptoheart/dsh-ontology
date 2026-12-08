@@ -1,0 +1,28 @@
+model_type: BEHAVIOR
+version: '2.1'
+domain: 预算调整
+behaviors:
+  - id: Adjust_Create
+    name: 新增调整单
+    ownerEntity: AGG-ADJUST-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: Adjust_Submit
+    name: 提交调整单
+    ownerEntity: AGG-ADJUST-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: Adjust_Approve
+    name: 审批调整单
+    ownerEntity: AGG-ADJUST-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: Adjust_Reject
+    name: 退回调整单
+    ownerEntity: AGG-ADJUST-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []

@@ -1,0 +1,8 @@
+model_type: ACTOR
+version: '2.1'
+domain: 预算查询
+actors: []
+roles: []
+permissions: []
+
+# TODO: 补充角色与权限（人工决策）

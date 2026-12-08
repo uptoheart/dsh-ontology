@@ -1,0 +1,39 @@
+model_type: FLOW
+version: '2.1'
+domain: 预算控制基础配置
+flows:
+  - id: FLOW-BASECFG-IMPORT-001
+    name: 主数据导入流程
+    flowType: COLLABORATION
+    businessObjectRefs:
+      - AGG-BUDORG-001
+      - AGG-BUDACCT-001
+    roleRefs:
+      - ROLE-ADMIN
+    activities:
+      - activityId: A01
+        name: 开始
+        nextActivities:
+          - A02
+      - activityId: A02
+        name: 上传Excel模板
+        behaviorRef: BudOrg_Import
+        roleRef: ROLE-ADMIN
+        nextActivities:
+          - A03
+      - activityId: A03
+        name: 校验编码唯一性
+        nextActivities:
+          - A04
+          - A05
+          - A09
+      - activityId: A04
+        name: 批量落库
+        behaviorRef: BudOrg_Import
+        nextActivities:
+          - A05
+      - activityId: A05
+        name: 结束
+        nextActivities:
+          - A06
+          - A08

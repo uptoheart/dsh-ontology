@@ -1,0 +1,26 @@
+{
+  "domainAbbr": "query",
+  "domainCode": "hw-style-pcf.query",
+  "domainName": "预算查询",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [],
+  "behaviors": [
+    {
+      "id": "Query_ExecSearch",
+      "name": "预算执行情况查询",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Query_LedgerSearch",
+      "name": "预算台账查询",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Query_MergeRuleSearch",
+      "name": "预算合并规则查询",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [],
+  "flows": []
+}

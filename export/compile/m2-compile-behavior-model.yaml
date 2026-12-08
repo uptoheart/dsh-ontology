@@ -1,0 +1,16 @@
+model_type: BEHAVIOR
+version: '2.1'
+domain: 预算编制
+behaviors:
+  - id: Compile_Import
+    name: 预算编制导入
+    ownerEntity: AGG-COMPILE-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []
+  - id: Compile_SyncImport
+    name: 预算同步导入
+    ownerEntity: AGG-COMPILE-001
+    triggerType: USER_ACTION
+    syncTriggers: []
+    appliedRules: []

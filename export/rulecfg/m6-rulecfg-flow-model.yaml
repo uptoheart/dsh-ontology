@@ -1,0 +1,4 @@
+model_type: FLOW
+version: '2.1'
+domain: 规则配置
+flows: []

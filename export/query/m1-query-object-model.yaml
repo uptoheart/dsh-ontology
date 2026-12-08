@@ -1,0 +1,6 @@
+model_type: OBJECT
+version: '2.1'
+domain: 预算查询
+aggregates: []
+data_dictionaries: []
+aggregate_associations: []

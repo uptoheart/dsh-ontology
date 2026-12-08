@@ -1,0 +1,8 @@
+model_type: UI
+version: '2.1'
+domain: 预算控制
+application:
+  menus: []
+screens: []
+
+# TODO: 补充界面（人工决策）

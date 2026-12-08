@@ -1,0 +1,33 @@
+model_type: FLOW
+version: '2.1'
+domain: 预算调整
+flows:
+  - id: FLOW-ADJUST-APPROVAL-001
+    name: 预算调整审批流
+    flowType: APPROVAL
+    businessObjectRefs:
+      - AGG-ADJUST-001
+    roleRefs:
+      - ROLE-ADMIN
+    activities:
+      - activityId: P01
+        name: 开始
+        nextActivities:
+          - P02
+      - activityId: P02
+        name: 审批
+        behaviorRef: Adjust_Approve
+        roleRef: ROLE-ADMIN
+        nextActivities:
+          - P03
+      - activityId: P03
+        name: 审批判断
+        nextActivities:
+          - P04
+          - P05
+      - activityId: P04
+        name: 通过结束
+        nextActivities: []
+      - activityId: P05
+        name: 退回结束
+        nextActivities: []

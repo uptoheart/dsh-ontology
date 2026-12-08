@@ -1,0 +1,135 @@
+{
+  "domainAbbr": "rulecfg",
+  "domainCode": "hw-style-pcf.rulecfg",
+  "domainName": "规则配置",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [
+    {
+      "id": "AGG-BUDCAT-001",
+      "name": "预算类别",
+      "alias": "BudCat",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "规则配置"
+      ]
+    },
+    {
+      "id": "AGG-BUDMODEL-001",
+      "name": "预算模型",
+      "alias": "BudModel",
+      "lifecycle": [
+        "启用",
+        "停用"
+      ],
+      "tags": [
+        "规则配置"
+      ]
+    },
+    {
+      "id": "AGG-CTRLSTRATEGY-001",
+      "name": "预算控制策略",
+      "alias": "CtrlStrategy",
+      "lifecycle": [
+        "未发布",
+        "已发布"
+      ],
+      "tags": [
+        "规则配置"
+      ]
+    },
+    {
+      "id": "AGG-CTRLRULE-001",
+      "name": "预算控制规则",
+      "alias": "CtrlRule",
+      "lifecycle": [
+        "有效",
+        "已锁定"
+      ],
+      "tags": [
+        "规则配置"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "BudCat_Create",
+      "name": "新增预算类别",
+      "ownerAggregate": "BudCat",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudCat_Update",
+      "name": "编辑预算类别",
+      "ownerAggregate": "BudCat",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudCat_Toggle",
+      "name": "启停预算类别",
+      "ownerAggregate": "BudCat",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudModel_Create",
+      "name": "新增预算模型",
+      "ownerAggregate": "BudModel",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "BudModel_Update",
+      "name": "编辑预算模型",
+      "ownerAggregate": "BudModel",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlStrategy_Create",
+      "name": "新增控制策略",
+      "ownerAggregate": "CtrlStrategy",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlStrategy_Publish",
+      "name": "发布控制策略",
+      "ownerAggregate": "CtrlStrategy",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlStrategy_Unpublish",
+      "name": "取消发布",
+      "ownerAggregate": "CtrlStrategy",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "CtrlRule_Create",
+      "name": "新增控制规则",
+      "ownerAggregate": "CtrlRule",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [
+    {
+      "term": "预算类别",
+      "english": "BudCat",
+      "scope": "business"
+    },
+    {
+      "term": "预算模型",
+      "english": "BudModel",
+      "scope": "business"
+    },
+    {
+      "term": "预算控制策略",
+      "english": "CtrlStrategy",
+      "scope": "business"
+    },
+    {
+      "term": "预算控制规则",
+      "english": "CtrlRule",
+      "scope": "business"
+    }
+  ],
+  "flows": []
+}

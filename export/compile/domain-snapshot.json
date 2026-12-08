@@ -1,0 +1,84 @@
+{
+  "domainAbbr": "compile",
+  "domainCode": "hw-style-pcf.compile",
+  "domainName": "预算编制",
+  "pcfAnchor": "hw-style-pcf.7.3",
+  "aggregates": [
+    {
+      "id": "AGG-COMPILE-001",
+      "name": "预算编制",
+      "alias": "Compile",
+      "lifecycle": [
+        "草稿",
+        "生效"
+      ],
+      "tags": [
+        "预算编制"
+      ]
+    },
+    {
+      "id": "AGG-IMPORTLOG-001",
+      "name": "导入日志",
+      "alias": "ImportLog",
+      "lifecycle": [
+        "处理中",
+        "完成"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "Compile_Import",
+      "name": "预算编制导入",
+      "ownerAggregate": "Compile",
+      "triggerType": "USER_ACTION"
+    },
+    {
+      "id": "Compile_SyncImport",
+      "name": "预算同步导入",
+      "ownerAggregate": "Compile",
+      "triggerType": "USER_ACTION"
+    }
+  ],
+  "terms": [
+    {
+      "term": "预算编制",
+      "english": "Compile",
+      "scope": "business"
+    },
+    {
+      "term": "导入日志",
+      "english": "ImportLog",
+      "scope": "business"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FLOW-COMPILE-IMPORT-001",
+      "name": "预算编制导入流程",
+      "activitySequence": [
+        {
+          "activityId": "A01",
+          "activityName": "开始"
+        },
+        {
+          "activityId": "A02",
+          "activityName": "上传/同步",
+          "roleId": "ROLE-ADMIN"
+        },
+        {
+          "activityId": "A03",
+          "activityName": "校验落库",
+          "behaviorId": "Compile_Import",
+          "behaviorName": "预算编制导入",
+          "aggregateAlias": "Compile",
+          "aggregateName": "预算编制"
+        },
+        {
+          "activityId": "A04",
+          "activityName": "结束"
+        }
+      ]
+    }
+  ]
+}

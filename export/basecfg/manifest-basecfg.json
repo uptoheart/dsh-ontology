@@ -1,0 +1,18 @@
+{
+  "model_type": "MANIFEST",
+  "version": "1.0",
+  "domain": "预算控制基础配置",
+  "domain_abbr": "basecfg",
+  "pcf_code": "hw-style-pcf.7.3",
+  "skeletonGeneratedAt": "2026-11-27T10:15:16.327Z",
+  "skeletonSource": "dsh-ontology",
+  "model_files": [
+    "m1-basecfg-object-model.yaml",
+    "m2-basecfg-behavior-model.yaml",
+    "m3-basecfg-rule-model.yaml",
+    "m5-basecfg-actor-model.yaml",
+    "m6-basecfg-flow-model.yaml",
+    "m7-basecfg-report-model.yaml",
+    "mu-basecfg-ui-model.yaml"
+  ]
+}

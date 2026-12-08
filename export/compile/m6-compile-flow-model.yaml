@@ -1,0 +1,32 @@
+model_type: FLOW
+version: '2.1'
+domain: 预算编制
+flows:
+  - id: FLOW-COMPILE-IMPORT-001
+    name: 预算编制导入流程
+    flowType: COLLABORATION
+    businessObjectRefs:
+      - AGG-COMPILE-001
+    roleRefs:
+      - ROLE-ADMIN
+    activities:
+      - activityId: A01
+        name: 开始
+        nextActivities:
+          - A02
+      - activityId: A02
+        name: 上传/同步
+        roleRef: ROLE-ADMIN
+        nextActivities:
+          - A03
+      - activityId: A03
+        name: 校验落库
+        behaviorRef: Compile_Import
+        nextActivities:
+          - A04
+          - A05
+          - A09
+      - activityId: A04
+        name: 结束
+        nextActivities:
+          - A05
