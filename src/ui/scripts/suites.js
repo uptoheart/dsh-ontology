@@ -93,7 +93,6 @@ async function selectSuite(suiteId) {
       api('/api/coverage?suite=' + encodeURIComponent(suiteId) + '&framework=' + fwId),
       api('/api/frameworks/' + fwId),
       api('/api/dictionary?framework=' + fwId),
-      loadInterviewScope(),
     ]);
     state.suite = suite;
     state.frameworks = frameworks;
@@ -101,9 +100,6 @@ async function selectSuite(suiteId) {
     state.coverage = coverage;
     state.framework = framework;
     state.dictionary = dictionary;
-    iv.selectedCode = null; iv.currentId = null;
-    iv.treeExpanded = new Set(); iv.treeQuery = ''; iv.seeded = false;
-    $('#ivTreeSearch').value = '';
     state.flatFw = flattenFramework(framework);
     state.entityFilter = { kind: '', keyword: '' };
     state.entityPage = 1;
@@ -134,12 +130,9 @@ async function deselectSuite() {
   state.frameworks = [];
   state.selectedNode = null;
   state.drawer = null;
-  iv.selectedCode = null; iv.currentId = null;
-  iv.treeExpanded = new Set(); iv.treeQuery = ''; iv.seeded = false;
-  const ivSearch = $('#ivTreeSearch'); if (ivSearch) ivSearch.value = '';
   try {
     await ensureGlobalFramework();
-    await Promise.all([loadInterviewScope(), loadGlobalProcessLinks()]);
+    await loadGlobalProcessLinks();
   } catch (err) { toast('加载全局框架失败：' + err.message, 'err'); }
   $('#cntEntities').textContent = '';
   updateTabLock();

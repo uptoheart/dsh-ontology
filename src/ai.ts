@@ -181,6 +181,24 @@ async function callSystemLlm(system: string, messages: RequestMsg[], override?: 
   return text
 }
 
+export interface ModelMessage { role: 'user' | 'assistant'; content: string }
+
+/**
+ * 通用模型调用入口：供派生插件（fde / safety / jeesite-dev）复用底座已解析的
+ * DSH 默认模型路由。system 为系统提示词，messages 为纯文本多轮消息。
+ */
+export async function callModel(
+  system: string,
+  messages: ModelMessage[],
+  override?: { provider?: string; model?: string },
+): Promise<string> {
+  const req: RequestMsg[] = messages.map(m => ({
+    role: m.role,
+    content: [{ type: 'text' as const, text: m.content }],
+  }))
+  return callSystemLlm(system, req, override)
+}
+
 function tryParseJson(text: string): any {
   const t = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim()
   try { return JSON.parse(t) } catch { /* 继续尝试截取 */ }

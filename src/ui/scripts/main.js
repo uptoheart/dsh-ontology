@@ -20,7 +20,7 @@ function renderAll() {
     } else {
       // 零/多套件冷启动：加载全局缺省框架 + 未分配桶访谈 + 全局关联层，画板/访谈/流程地图立即可工作
       await ensureGlobalFramework();
-      await Promise.all([loadInterviewScope(), loadGlobalProcessLinks()]);
+      await loadGlobalProcessLinks();
       updateTabLock();
     }
     // 冷启动默认激活面板是套件管理（非图谱），无需测量画布或启动模拟

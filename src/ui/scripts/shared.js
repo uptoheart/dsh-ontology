@@ -223,7 +223,6 @@ async function switchFramework(newFwId) {
     renderSuiteFwSwitcher();
     // 如果流程地图 tab 激活，也要刷新
     if ($('#tab-framework').classList.contains('active')) { renderTree(); renderNodeDetail(); }
-    if ($('#tab-interview').classList.contains('active')) renderInterviewTab();
     toast(`已切换到框架「${fwName}」`, 'ok');
   } catch (err) {
     toast('切换框架失败：' + err.message, 'err');
@@ -276,11 +275,8 @@ function switchTab(name) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + panelName));
   if (name === 'framework') { renderTree(); renderNodeDetail(); }
   if (name === 'flowchart') { renderFlowTree(); renderMountSelect(); refreshFlowList(); }
-  if (name === 'interview') renderInterviewTab();
   if (name === 'ontology') { setGraphScope('suite'); sizeCanvas(); ensureSim(false); }
   if (name === 'global') { setGraphScope('global'); sizeCanvas(); ensureSim(false); }
-  if (name === 'agent') renderAgentTab();
-  if (name === 'safety' && typeof initSafety === 'function') initSafety();
 }
 
 /** 设置图谱范围：suite=当前套件局部图谱，global=跨套件合并的世界本体 */
@@ -338,11 +334,11 @@ document.addEventListener('change', (e) => {
 function updateTabLock() {
   const has = !!state.suite;
   const hasFw = !!state.framework;
-  // 仅需全局框架即可工作的 Tab：流程画板、访谈清单、流程地图（浏览模式）
-  const fwOnly = ['flowchart', 'interview', 'framework'];
+  // 仅需全局框架即可工作的 Tab：流程画板、流程地图（浏览模式）
+  const fwOnly = ['flowchart', 'framework'];
   document.querySelectorAll('nav.tabs button').forEach(b => {
-    // suites / safety / global 不依赖当前选中套件（global 跨所有已导入套件）
-    if (b.dataset.tab !== 'suites' && b.dataset.tab !== 'safety' && b.dataset.tab !== 'global') {
+    // suites / global 不依赖当前选中套件（global 跨所有已导入套件）
+    if (b.dataset.tab !== 'suites' && b.dataset.tab !== 'global') {
       b.disabled = fwOnly.includes(b.dataset.tab) ? !hasFw : !has;
     }
   });

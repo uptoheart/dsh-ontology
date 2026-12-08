@@ -83,7 +83,6 @@ export const PCF_APP_PACK: AppPack = {
   views: [
     { id: 'framework', label: '流程地图', kind: 'tree', appId: 'pcf' },
     { id: 'flowchart', label: '流程画板', kind: 'graph', appId: 'pcf' },
-    { id: 'interview', label: '访谈清单', kind: 'table', appId: 'pcf' },
     { id: 'ontology', label: '本体图谱', kind: 'graph', appId: 'pcf' },
     { id: 'coverage', label: '覆盖度', kind: 'dashboard', appId: 'pcf' },
   ],

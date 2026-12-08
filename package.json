@@ -1,7 +1,7 @@
 {
     "name": "dsh-ontology",
-    "version": "0.0.1",
-    "description": "dsh-ontology — personal ontology plugin for DeepSeek Harness.",
+    "version": "1.0.0",
+    "description": "dsh-ontology — 本体建模与知识图谱管理平台（DSH 插件底座）。",
     "license": "MIT",
     "type": "module",
     "main": "./dist/index.js",
@@ -11,7 +11,10 @@
     },
     "exports": {
         ".": "./dist/index.js",
-        "./client": "./dist/client.js"
+        "./client": "./dist/client.js",
+        "./engine": "./dist/engine/index.js",
+        "./types": "./dist/shared-types.js",
+        "./package.json": "./package.json"
     },
     "files": [
         "dist",

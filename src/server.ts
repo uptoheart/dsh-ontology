@@ -1,16 +1,18 @@
-import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import { readFileSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { sendJson, sendHtml, sendOptions, readJsonBody } from './server-utils.js'
+import {
+  createPluginServer, sendJson, readJsonBody,
+  type RouteDef, type RouteHandler,
+} from './server-factory.js'
 import {
   listImportedSuites, loadSuite, loadSuiteWithDerived, saveAnnotations, setSuiteFramework, setSuiteFrameworks,
   importFromDatasource, assembleGraph, computeCoverage, computeProcessCoverage, computeCrudMatrix,
-  listFrameworks, buildExport, createEntitiesBatch, buildFlowDraftFromInterviews,
+  listFrameworks, buildExport, createEntitiesBatch,
   loadUserFrameworksIntoRegistry, saveUserFramework, exportPackage, importPackage,
   listFlowcharts, listFlowchartsForSuite, getFlowchart, saveFlowchart, deleteFlowchart,
   deriveFlowRelations, deriveInterviewRelations,
-  listInterviews, saveInterview, deleteInterview,
+  listInterviews,
   buildGlobalOntology, assembleGlobalGraph,
   createEmptySuite, uploadSuiteDatasource,
   deleteSuite, deleteEntity,
@@ -26,35 +28,14 @@ import { reconcileSuite, applyDomainMappings } from './domain/reconcile.js'
 import { getRegisteredRoutes } from './kernel/route-registry.js'
 import { listAppSummaries } from './kernel/app-registry.js'
 import './apps/index.js'
-import './apps/safety/routes.js'
-import './agent/routes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 type DshContext = Record<string, unknown>
-type Handler = (req: IncomingMessage, res: ServerResponse, params: Record<string, string>, query: Record<string, string>) => Promise<void> | void
 
 // ─────────────── 路由表 ───────────────
-interface RouteDef { method: string; pattern: RegExp; handler: Handler }
-
-function parseUrl(url: string): { path: string; query: Record<string, string> } {
-  const [p, q] = url.split('?')
-  const query: Record<string, string> = {}
-  if (q) for (const [k, v] of new URLSearchParams(q)) query[k] = v
-  return { path: p, query }
-}
-
-function extractParamNames(src: string): string[] {
-  const names: string[] = []
-  let idx = 0
-  for (const ch of src) if (ch === '(') names.push(`p${++idx}`)
-  return names
-}
-
-function matchRoute(method: string, path: string): { handler: Handler; params: Record<string, string> } | null {
-  const routes: RouteDef[] = [
-    { method: 'GET', pattern: /^\/$/,                                    handler: serveHtml },
-    { method: 'GET', pattern: /^\/index\.html$/,                        handler: serveHtml },
+function baseRoutes(): RouteDef[] {
+  return [
     { method: 'GET', pattern: /^\/api\/apps$/,                          handler: apiListApps },
     { method: 'GET', pattern: /^\/api\/suites$/,                        handler: apiListSuites },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)$/,               handler: apiGetSuite },
@@ -77,13 +58,9 @@ function matchRoute(method: string, path: string): { handler: Handler; params: R
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/derived-relations$/, handler: apiDerivedRelations },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/crud-matrix$/,  handler: apiCrudMatrix },
     { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/export$/,       handler: apiExportSuite },
-    { method: 'GET', pattern: /^\/api\/suites\/([^/]+)\/interviews$/,   handler: apiListInterviews },
-    { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/interviews$/,  handler: apiSaveInterview },
-    { method: 'DELETE', pattern: /^\/api\/suites\/([^/]+)\/interviews\/([^/]+)$/, handler: apiDeleteInterview },
     { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/annotations$/, handler: apiSaveAnnotations },
     { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/framework$/,   handler: apiSetSuiteFramework },
     { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/frameworks$/,  handler: apiSetSuiteFrameworks },
-    { method: 'POST', pattern: /^\/api\/suites\/([^/]+)\/flow-draft$/,  handler: apiFlowDraft },
     { method: 'GET', pattern: /^\/api\/frameworks$/,                    handler: apiListFrameworks },
     { method: 'POST', pattern: /^\/api\/frameworks\/import$/,           handler: apiImportFramework },
     { method: 'PUT', pattern: /^\/api\/frameworks\/([^/]+)$/,           handler: apiUpdateFramework },
@@ -100,21 +77,8 @@ function matchRoute(method: string, path: string): { handler: Handler; params: R
     { method: 'DELETE', pattern: /^\/api\/flowcharts\/([^/]+)$/,       handler: apiDeleteFlowchart },
     ...getRegisteredRoutes(),
   ]
-
-  for (const r of routes) {
-    if (r.method !== method) continue
-    const m = path.match(r.pattern)
-    if (m) {
-      const names = extractParamNames(r.pattern.source)
-      const params: Record<string, string> = {}
-      names.forEach((name, i) => { params[name] = m[i + 1] ?? '' })
-      return { handler: r.handler, params }
-    }
-  }
-  return null
 }
 
-let HTML = ''
 let dshCtx: DshContext | null = null
 
 export function setDshCtx(ctx: DshContext): void { dshCtx = ctx }
@@ -122,66 +86,20 @@ export function getDshCtx(): DshContext | null { return dshCtx }
 
 // ─────────────── Server ───────────────
 export async function startServer(port = 17320): Promise<{ url: string; close: () => Promise<void> }> {
-  HTML = readFileSync(resolve(__dirname, 'ui.html'), 'utf-8')
-
   // 用户自定义框架：启动扫描 datastorage/frameworks/ 并注册（免重启可见）
   loadUserFrameworksIntoRegistry().catch(err => console.error('[dsh-ontology] user framework scan failed:', err))
 
   importFromDatasource(false).catch(err => console.error('[dsh-ontology] initial import failed:', err))
 
-  const server = createServer(async (req, res) => {
-    const origin = req.headers.origin ?? '*'
-    res.setHeader('Access-Control-Allow-Origin', origin)
-    res.setHeader('Vary', 'Origin')
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    res.setHeader('Access-Control-Max-Age', '86400')
-
-    const { method = 'GET', url = '/' } = req
-    if (method === 'OPTIONS') { sendOptions(res); return }
-
-    const { path, query } = parseUrl(url)
-    const matched = matchRoute(method, path)
-    if (!matched) { sendJson(res, 404, { error: 'Not found', method, path }); return }
-
-    try {
-      await matched.handler(req, res, matched.params, query)
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error('[dsh-ontology] handler error:', message)
-      sendJson(res, 500, { success: false, message })
-    }
-  })
-
-  return new Promise((resolvePromise, reject) => {
-    const tryListen = (currentPort: number, remaining: number): void => {
-      server.listen(currentPort, '127.0.0.1', () => {
-        const addr = server.address()
-        if (!addr || typeof addr === 'string') { reject(new Error('Failed to start server')); return }
-        resolvePromise({
-          url: `http://127.0.0.1:${addr.port}`,
-          close: () => new Promise<void>(resClose => server.close(() => resClose())),
-        })
-      })
-      server.once('error', (err: NodeJS.ErrnoException) => {
-        if (err.code === 'EADDRINUSE' && remaining > 0) tryListen(currentPort + 1, remaining - 1)
-        else reject(err)
-      })
-    }
-    tryListen(port, 10)
+  return createPluginServer({
+    id: 'dsh-ontology',
+    port,
+    htmlPath: resolve(__dirname, 'ui.html'),
+    routes: baseRoutes(),
   })
 }
 
 // ─────────────── Handler 实现 ───────────────
-
-async function serveHtml(_req: IncomingMessage, res: ServerResponse): Promise<void> {
-  // 每次请求都读磁盘，避免 UI 改动必须重启插件；读取失败时退回启动时缓存
-  try {
-    HTML = readFileSync(resolve(__dirname, 'ui.html'), 'utf-8')
-  } catch { /* 使用缓存 */ }
-  res.setHeader('Cache-Control', 'no-store, must-revalidate')
-  sendHtml(res, HTML)
-}
 
 async function apiListApps(_req: IncomingMessage, res: ServerResponse): Promise<void> {
   sendJson(res, 200, { success: true, data: listAppSummaries() })
@@ -426,67 +344,6 @@ async function apiExportSuite(_req: IncomingMessage, res: ServerResponse, params
     'Content-Disposition': `attachment; filename="${payload.filename}"`,
   })
   res.end(payload.content)
-}
-
-async function apiListInterviews(_req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
-  sendJson(res, 200, { success: true, data: await listInterviews(params.p1) })
-}
-
-async function apiFlowDraft(req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
-  let body: { interviewIds?: unknown } = {}
-  try { body = await readJsonBody(req) as any } catch { /* ignore */ }
-  const interviewIds = Array.isArray(body?.interviewIds)
-    ? body.interviewIds.filter((x): x is string => typeof x === 'string')
-    : undefined
-  const suite = await loadSuite(params.p1)
-  if (!suite) { sendJson(res, 404, { success: false, message: `suite ${params.p1} not found` }); return }
-  const fwId = suite.meta.frameworkId ?? 'apqc-process'
-  const result = await buildFlowDraftFromInterviews(params.p1, fwId, interviewIds)
-  if (!result) { sendJson(res, 404, { success: false, message: 'flow draft failed' }); return }
-  if (!result.draft) {
-    sendJson(res, 400, { success: false, message: '没有可生成草稿的访谈记录' + (result.skipped.length ? `（${result.skipped.map(s => `${s.code} ${s.reason}`).join('；')}）` : '') })
-    return
-  }
-  sendJson(res, 200, { success: true, data: result })
-}
-
-async function apiSaveInterview(req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
-  const body = await readJsonBody(req) as {
-    id?: string; apqcCode?: string; note?: string
-    answers?: { hasRole?: unknown; hasObject?: unknown; hasRule?: unknown; hasBehavior?: unknown }
-  }
-  if (!body || typeof body.apqcCode !== 'string' || !body.apqcCode.trim()) {
-    sendJson(res, 400, { success: false, message: 'apqcCode required' }); return
-  }
-  const answers: Record<string, unknown> = {}
-  for (const key of ['hasRole', 'hasObject', 'hasRule', 'hasBehavior'] as const) {
-    const a = body.answers?.[key]
-    if (a && typeof a === 'object') {
-      answers[key] = {
-        value: Boolean((a as any).value),
-        roleRef: typeof (a as any).roleRef === 'string' ? (a as any).roleRef : undefined,
-        entityId: typeof (a as any).entityId === 'string' ? (a as any).entityId : undefined,
-        entityName: typeof (a as any).entityName === 'string' ? (a as any).entityName : undefined,
-        op: typeof (a as any).op === 'string' ? (a as any).op : undefined,
-        ruleRef: typeof (a as any).ruleRef === 'string' ? (a as any).ruleRef : undefined,
-        behaviorRef: typeof (a as any).behaviorRef === 'string' ? (a as any).behaviorRef : undefined,
-        note: typeof (a as any).note === 'string' ? (a as any).note : undefined,
-      }
-    }
-  }
-  const saved = await saveInterview(params.p1, {
-    id: typeof body.id === 'string' && body.id ? body.id : undefined,
-    apqcCode: body.apqcCode.trim(),
-    answers: answers as any,
-    note: typeof body.note === 'string' ? body.note : undefined,
-  })
-  sendJson(res, 200, { success: true, data: saved })
-}
-
-async function apiDeleteInterview(_req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
-  const ok = await deleteInterview(params.p1, params.p2)
-  if (!ok) { sendJson(res, 404, { success: false, message: 'interview not found' }); return }
-  sendJson(res, 200, { success: true, data: { deleted: params.p2 } })
 }
 
 async function apiSaveAnnotations(req: IncomingMessage, res: ServerResponse, params: Record<string, string>): Promise<void> {
