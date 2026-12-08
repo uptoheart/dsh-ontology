@@ -3,4 +3,4 @@ test-*
 .npmrc
 dist/*
 docs/*
-src/datastorage/flowcharts/*
+src/datastorage/flowcharts/*src/datastorage/jeesite-dev/
